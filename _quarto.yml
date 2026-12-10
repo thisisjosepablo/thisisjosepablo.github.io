@@ -36,6 +36,8 @@ website:
         text: Biblioteca
       - href: aventuras/index.qmd
         text: Aventuras
+      - href: herramientas/index.qmd
+        text: Herramientas
     tools:
       - icon: github
         aria-label: GitHub
@@ -77,6 +79,7 @@ format:
       - recursos/css/notas.css
       - recursos/css/biblioteca.css
       - recursos/css/aventuras.css
+      - recursos/css/herramientas.css
     toc: true
     lang: es
     respect-user-color-scheme: true

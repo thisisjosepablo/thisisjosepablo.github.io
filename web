@@ -8,6 +8,7 @@
   ./web fotos <carpeta>             prepara las fotos de una aventura (quita GPS, optimiza)
   ./web acertijo <carpeta>          cifra la parte secreta de una aventura con la respuesta
   ./web proyecto "Nombre"           crea un proyecto en "Sobre mí"
+  ./web herramienta "Título"        crea una herramienta interactiva (JavaScript en el navegador)
   ./web libro                       añade un libro a la Biblioteca (pregunta los datos)
   ./web portadas                    descarga las portadas de libros que aún son enlaces
   ./web editar <qué>                abre un archivo de datos: trayectoria, formacion,
@@ -293,6 +294,76 @@ categories: []                   # aptitudes/tecnologías: [Python, PyTorch…]
     creado(carpeta / "index.qmd", "rellena el proyecto; aparecerá solo en Sobre mí → Proyectos")
 
 
+def herramienta(a):
+    carpeta = RAIZ / "herramientas" / slug(a.titulo)
+    if carpeta.exists():
+        sys.exit(f"Ya existe {carpeta.relative_to(RAIZ)}/")
+    carpeta.mkdir(parents=True)
+    (carpeta / "logica.js").write_text("""// Los cálculos de la herramienta, sin interfaz: funciones que reciben datos y devuelven resultados.
+// index.qmd las importa y les pone controles. Pruébalas antes en la consola del navegador (F12).
+
+export function cuadrado(x) {
+  return x * x;
+}
+""")
+    (carpeta / "index.qmd").write_text(f"""---
+title: {comillas(a.titulo)}
+description: "TODO: una línea que diga qué se puede explorar."
+date: {HOY:%Y-%m-%d}              # fecha de publicación (el catálogo ordena por título)
+grupo: "TODO: área"              # sección del catálogo (una sola), p. ej. "Privacidad estadística"
+engine: markdown                 # las celdas {{ojs}} se ejecutan en el navegador, no al compilar
+execute:
+  echo: false                    # no mostrar el código de las celdas OJS
+---
+
+TODO: un par de frases de contexto: qué enseña la herramienta y qué conviene probar.
+
+```{{ojs}}
+//| output: false
+import {{cuadrado}} from "./logica.js"
+import {{h, num, deslizador, numero, casillas, selectorArchivo, aviso, cifras, tarjeta,
+        tablaSimple, tablaCruzada}} from "../../recursos/js/herramientas/interfaz.js"
+```
+
+::: {{.column-page .herr-app}}
+
+:::: {{.panel-sidebar}}
+
+```{{ojs}}
+viewof x = deslizador({{etiqueta: "Un número", valor: 3, min: 0, max: 10}})
+```
+
+::::
+
+:::: {{.panel-fill}}
+
+```{{ojs}}
+cifras([{{titulo: "Su cuadrado", valor: num(cuadrado(x))}}])
+```
+
+::::
+
+:::
+
+<!--
+Cómo funciona (ejemplo completo: herramientas/proteccion-de-tablas-estadisticas/):
+- logica.js: los cálculos, sin interfaz. index.qmd solo los conecta con controles y resultados.
+- Las celdas {{ojs}} son JavaScript reactivo: cada una se recalcula sola cuando cambia algo de lo
+  que lee (como los reactive() de Shiny). "viewof x = control" crea un control y su valor x.
+- Controles y tablas con el estilo de la web, comunes a todas las herramientas:
+  recursos/js/herramientas/interfaz.js (deslizador, numero, casillas, selectorArchivo,
+  tablaSimple, tablaCruzada, cifras, tarjeta, aviso).
+- Panel lateral (.panel-sidebar) y principal (.panel-fill). Para pestañas, dentro del principal:
+  ::::: {{.panel-tabset}} con un ## por pestaña.
+- Datos de ejemplo: guárdalos en esta carpeta y léelos con FileAttachment("datos.csv").text().
+- No uses Inputs ni d3 de Observable: se descargan de internet y retrasan la carga.
+- Nombres de archivo: evita los de rastreadores (sdc.js, analytics.js, tracking.js…): los
+  bloqueadores de anuncios no los dejan cargar y la herramienta falla.
+-->
+""")
+    creado(carpeta / "index.qmd", "escribe los cálculos en logica.js y la interfaz en index.qmd; míralo con ./web ver")
+
+
 def portada(isbn, titulo, autor):
     """URL de portada de Open Library: la del ISBN si existe; si no, la de la edición que
     encuentre buscando por título y autor. None si no hay ninguna (o no hay conexión)."""
@@ -508,6 +579,9 @@ def main():
     p = sub.add_parser("proyecto", help="nuevo proyecto")
     p.add_argument("nombre")
     p.set_defaults(fn=proyecto)
+    p = sub.add_parser("herramienta", help="nueva herramienta interactiva (JavaScript)")
+    p.add_argument("titulo")
+    p.set_defaults(fn=herramienta)
     sub.add_parser("libro", help="añadir un libro").set_defaults(fn=libro)
     sub.add_parser("portadas", help="descargar las portadas que aún son enlaces").set_defaults(fn=portadas)
     p = sub.add_parser("editar", help="abrir un archivo de datos")

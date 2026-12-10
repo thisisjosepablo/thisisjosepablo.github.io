@@ -15,6 +15,7 @@ Todo se hace desde la terminal, en la carpeta de la web:
 | Añadir las fotos de una aventura | meterlas en `_originales/` y `./web fotos aventuras/2026/09-nombre` |
 | Esconder una aventura tras un acertijo | `./web aventura "Título" --secreta` y luego `./web acertijo <carpeta> --video <enlace>` |
 | Añadir un proyecto | `./web proyecto "Nombre"` |
+| Crear una herramienta interactiva (JavaScript en el navegador) | `./web herramienta "Título"` |
 | Añadir un libro | `./web libro` (pregunta los datos y descarga la portada) |
 | Cambiar la portada de un libro | pegar su URL en `image:` de `libros.yml` y `./web portadas` |
 | Actualizar trayectoria, formación… | `./web editar trayectoria` (o `formacion`, `publicaciones`, `idiomas`, `reconocimientos`, `libros`) |
@@ -64,8 +65,15 @@ personal_website/
 │       ├── _originales/    ← tus fotos tal cual (no se publican ni se suben a git)
 │       └── fotos/          ← fotos listas para la web (las genera ./web fotos)
 │
+├── herramientas/
+│   ├── index.qmd           ← la lista de herramientas
+│   └── <nombre>/           ← ✏️ cada herramienta
+│       ├── index.qmd       ← texto e interfaz (celdas {ojs})
+│       └── logica.js       ← los cálculos, sin interfaz
+│
 ├── recursos/               ← comunes a toda la web
 │   ├── css/                ← estilos, un archivo por sección (base, inicio, sobre-mi…)
+│   ├── js/                 ← scripts: acertijos y herramientas/interfaz.js (controles de las herramientas)
 │   └── img/                ← logo, favicon, foto de perfil, banner del inicio
 │
 ├── _sistema/               ← motor de la web (rara vez hace falta tocarlo)
@@ -95,6 +103,14 @@ Los ✏️ son los únicos sitios que se editan en el día a día.
   Cada vez que cambies `_secreto.md`, el vídeo o la respuesta, vuelve a ejecutarlo. La respuesta no se guarda en
   ningún sitio; quien visita solo ve el contenido si la acierta (da igual tildes, mayúsculas y espacios).
   Ni el título ni el nombre de la carpeta deben delatar la respuesta.
+- **Herramientas**: cada una es JavaScript que corre en el navegador de quien visita la web, sin servidor
+  ni instalación: abre al momento. Los cálculos van en `logica.js` y la interfaz en celdas `{ojs}` de
+  `index.qmd`, que se recalculan solas cuando cambia algo (como `reactive()` en Shiny). Los controles y las
+  tablas con el estilo de la web son comunes: `recursos/js/herramientas/interfaz.js`. No uses `Inputs` ni
+  `d3` de Observable: se descargan de internet y retrasan la carga. En el catálogo se agrupan por el campo
+  `grupo` de la cabecera. Ejemplo completo: `herramientas/proteccion-de-tablas-estadisticas/`.
+  Evita nombres de archivo de rastreadores (`sdc.js`, `analytics.js`, `tracking.js`…): los bloqueadores de
+  anuncios no los dejan cargar y la herramienta falla con "Failed to fetch dynamically imported module".
 
 ## Puesta en marcha (una sola vez)
 

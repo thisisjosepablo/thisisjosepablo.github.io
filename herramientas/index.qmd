@@ -1,0 +1,26 @@
+---
+title: "Herramientas"
+subtitle: "Demos interactivas: mueve los controles y mira qué pasa."
+toc: true
+toc-location: left
+toc-title: "En esta página"
+migas: false          # la lista de la sección no lleva migas de pan (las heredaría de _metadata.yml)
+# Cada herramienta es una carpeta herramientas/<nombre>/ con su index.qmd (crea una con: ./web herramienta "Título").
+# Se agrupan por su campo "grupo" (un área por herramienta), en orden alfabético.
+listing:
+  contents: "*/index.qmd"
+  template: ../_sistema/plantillas/herramientas.ejs
+  sort: "title"
+  fields: [title, description, grupo]
+  sort-ui: false
+  filter-ui: false
+---
+
+<!-- Este ## hace falta: Quarto solo crea el índice "En esta página" si el .qmd tiene algún encabezado.
+     Las áreas del catálogo las añade al índice un script de _sistema/plantillas/herramientas.ejs -->
+
+## Cómo funcionan
+
+Cada herramienta funciona entera en tu navegador: no hay que instalar nada, abre al momento y **los
+cálculos se hacen en tu ordenador**, así que ningún dato que uses sale de tu equipo. Pulsa el nombre de
+cualquier herramienta para abrirla.

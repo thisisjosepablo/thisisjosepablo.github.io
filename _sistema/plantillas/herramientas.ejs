@@ -1,0 +1,65 @@
+<%
+  // Herramientas en forma de catálogo: una sección por área ("grupo") con su número de
+  // herramientas y, en cada una, el nombre enlazado y su descripción. Cada herramienta está
+  // en una sola área. Lee el front matter de cada herramientas/<nombre>/index.qmd:
+  //   title, description, grupo
+  // Las secciones se escriben en Markdown (## …) para que salgan en el índice "En esta página".
+  const SIN_GRUPO = "Otras herramientas";
+  const grupos = {};
+  for (const item of items) (grupos[item.grupo || SIN_GRUPO] ??= []).push(item);
+  const areas = Object.keys(grupos).sort((a, b) => a.localeCompare(b, "es"));
+  const ancla = (texto) => texto.normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cuantas = (n) => n === 1 ? "1 herramienta" : `${n} herramientas`;
+%>
+<% if (items.length === 0) { %>
+```{=html}
+<div class="herramientas-vacio">
+  <i class="bi bi-tools"></i>
+  <p>Todavía no hay herramientas publicadas.<br>La primera está en el taller.</p>
+</div>
+```
+<% } else { %>
+```{=html}
+<p class="herramientas-total">El catálogo reúne <strong><%= cuantas(items.length) %></strong>
+<%= areas.length === 1 ? "en 1 área" : `en ${areas.length} áreas` %>.</p>
+```
+<% } %>
+<% for (const area of areas) { %>
+
+## <%= area %> [<%= grupos[area].length %>]{.herramientas-cuenta} {#<%= ancla(area) %> .herramientas-area}
+
+```{=html}
+<div class="herramientas-grupo">
+<% for (const item of grupos[area]) { %>
+  <article class="herramienta">
+    <h3 class="herramienta-titulo"><a href="<%- item.path %>"><%= item.title %></a></h3>
+    <% if (item.description) { %><p class="herramienta-resumen"><%= item.description %></p><% } %>
+  </article>
+<% } %>
+</div>
+```
+<% } %>
+
+```{=html}
+<script>
+  // Las áreas salen de esta plantilla y Quarto no las incluye en el índice "En esta página"
+  // (solo recoge los ## escritos en herramientas/index.qmd). Las añadimos aquí, tras las entradas
+  // que ya tenga. Se ejecuta antes de que Quarto prepare el índice, así que también se resaltan
+  // al desplazarse por la página.
+  (function () {
+    var indice = document.querySelector("#TOC > ul");
+    if (!indice) return;
+    document.querySelectorAll("section.herramientas-area").forEach(function (seccion) {
+      var enlace = document.createElement("a");
+      enlace.href = "#" + seccion.id;
+      enlace.className = "nav-link";
+      enlace.setAttribute("data-scroll-target", "#" + seccion.id);
+      enlace.textContent = seccion.querySelector("h2").firstChild.textContent.trim();
+      var elemento = document.createElement("li");
+      elemento.appendChild(enlace);
+      indice.appendChild(elemento);
+    });
+  })();
+</script>
+```

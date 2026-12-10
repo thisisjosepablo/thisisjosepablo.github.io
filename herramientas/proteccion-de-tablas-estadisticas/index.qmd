@@ -1,0 +1,213 @@
+---
+title: "Protección de tablas estadísticas"
+description: "Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan."
+date: 2026-12-09                 # fecha de publicación (el catálogo ordena por título)
+grupo: "Privacidad estadística"  # sección del catálogo (una sola)
+engine: markdown                 # las celdas {ojs} se ejecutan en el navegador, no al compilar
+execute:
+  echo: false                    # no mostrar el código de las celdas OJS
+---
+
+Al publicar una tabla de sumas (ventas por sector y región, por ejemplo), algunas celdas pueden revelar el
+dato de una sola empresa o persona. Esta herramienta aplica dos reglas clásicas para encontrar esas celdas
+sensibles, las oculta y comprueba con programación lineal si alguien podría deducirlas a partir de los totales.
+
+## Cómo usarla
+
+1. Ajusta las reglas en el panel lateral: la frecuencia mínima (n) y la regla p% (p).
+2. En **Tabla publicada** verás las celdas sensibles ocultas (en rojo) y, en el diagnóstico, si cada una
+   queda protegida.
+3. Si alguna no lo está, marca celdas en **Supresión secundaria** hasta proteger todas. El reto: conseguirlo
+   ocultando el menor valor posible.
+
+## Tus datos
+
+Por defecto usa una tabla de ejemplo con 24 registros. Puedes subir tu propio CSV: una fila por unidad
+(empresa, persona…), con dos columnas categóricas y una numérica sin negativos. El archivo se procesa en
+tu navegador y no se envía a ningún sitio.
+
+<!--
+Cómo está hecha: celdas OJS (JavaScript reactivo de Quarto) que se ejecutan en el navegador.
+  logica.js    la lógica: lectura del CSV, tablas, reglas, programación lineal (equivale a funciones.R)
+  data.csv     los datos de ejemplo
+  Los controles y las tablas (equivale a la ui de app.R) son comunes a todas las herramientas:
+  recursos/js/herramientas/interfaz.js
+Cada celda se recalcula sola cuando cambia algo de lo que lee, como los reactive() de Shiny.
+-->
+
+```{ojs}
+//| output: false
+import {leerCSV, tiposColumnas, aRegistros, tablaMagnitud, intervalosProteccion, candidatasSecundarias,
+        intervalosFactibilidad, diagnostico, resumen} from "./logica.js"
+import {h, num, intervalo, selectorArchivo, numero, deslizador, casillas, aviso, tablaCruzada,
+        tablaSimple, cifras, tarjeta} from "../../recursos/js/herramientas/interfaz.js"
+
+textoEjemplo = FileAttachment("data.csv").text()
+
+// Los datos: el CSV subido o, si no hay, el de ejemplo. Los errores se guardan para mostrarlos.
+carga = {
+  try {
+    const texto = archivo ? await archivo.text() : textoEjemplo;
+    const datos = leerCSV(texto), tipos = tiposColumnas(datos);
+    return {ok: true, tipos, registros: aRegistros(datos, tipos), nombre: archivo ? archivo.name : null};
+  } catch (error) {
+    return {ok: false, error: error.message};
+  }
+}
+
+tabla = carga.ok ? tablaMagnitud(carga.registros) : null
+sensibles = carga.ok ? intervalosProteccion(tabla, {nMin, q, p}) : []
+candidatas = carga.ok ? candidatasSecundarias(tabla, sensibles) : []
+
+// Las casillas marcadas sobreviven cuando cambian las candidatas (no es reactivo a propósito)
+memoria = ({marcadas: []})
+
+suprimidas = [
+  ...sensibles.map((s) => ({fila: s.fila, columna: s.columna, tipo: "primaria"})),
+  ...candidatas.filter((c) => secundarias.includes(c.clave))
+               .map((c) => ({fila: c.fila, columna: c.columna, tipo: "secundaria"}))
+]
+
+calculo = {
+  if (!carga.ok) return null;
+  try {
+    const diag = diagnostico(sensibles, intervalosFactibilidad(tabla, suprimidas));
+    return {ok: true, diag, resumen: resumen(diag, suprimidas, tabla)};
+  } catch (error) {
+    return {ok: false, error: error.message};
+  }
+}
+```
+
+::: {.column-page .herr-app}
+
+:::: {.panel-sidebar}
+
+```{ojs}
+viewof archivo = selectorArchivo({
+  etiqueta: "Tus datos (CSV)",
+  ayuda: "Una fila por unidad (empresa, persona…), no la tabla ya agregada. Tres columnas: dos " +
+         "categóricas (texto) y una numérica (sin negativos). Una columna llamada id se ignora. " +
+         "Separador: coma o punto y coma."
+})
+```
+
+```{ojs}
+carga.ok
+  ? h("p", {class: "sdc-detectadas"},
+      h("strong", {}, carga.nombre ?? "Datos de ejemplo"), h("br"),
+      `Filas: ${carga.tipos.categoricas[0]} · Columnas: ${carga.tipos.categoricas[1]} · ` +
+      `Valor: ${carga.tipos.numerica} (${num(carga.registros.length)} registros)`)
+  : aviso(carga.error)
+```
+
+```{ojs}
+viewof nMin = numero({etiqueta: "Frecuencia mínima (n)", valor: 3})
+viewof q = deslizador({etiqueta: "Intervalo de la regla de frecuencia (q)", valor: 10, min: 0, max: 50, sufijo: " %"})
+viewof p = deslizador({etiqueta: "Regla p% (p)", valor: 20, min: 0, max: 100})
+```
+
+```{ojs}
+viewof secundarias = {
+  const vigentes = memoria.marcadas.filter((k) => candidatas.some((c) => c.clave === k));
+  const control = casillas({
+    etiqueta: "Supresión secundaria", opciones: candidatas, marcadas: vigentes,
+    ayuda: "Marca celdas para ocultarlas también y mira el diagnóstico.",
+    vacio: "No hay celdas que se puedan añadir."
+  });
+  control.addEventListener("input", () => { memoria.marcadas = control.value; });
+  return control;
+}
+```
+
+::::
+
+:::: {.panel-fill}
+
+::::: {.panel-tabset}
+
+## Datos
+
+```{ojs}
+!carga.ok ? aviso(carga.error)
+  : h("div", {class: "herr-desplazable"},
+      h("p", {class: "small"},
+        `${num(carga.registros.length)} registros ${carga.nombre ? `de ${carga.nombre}` : "de ejemplo"}. ` +
+        "Cada fila es una unidad y su valor suma en una celda de la tabla."),
+      tablaSimple([
+        {titulo: carga.tipos.categoricas[0], valor: (r) => r.fila},
+        {titulo: carga.tipos.categoricas[1], valor: (r) => r.columna},
+        {titulo: carga.tipos.numerica, valor: (r) => num(r.valor), clase: "text-end"}
+      ], carga.registros))
+```
+
+## Magnitud
+
+```{ojs}
+carga.ok ? tablaCruzada(tabla, {contenido: (f, c) => num(tabla.valor(f, c))}) : aviso(carga.error)
+```
+
+## Frecuencias
+
+```{ojs}
+carga.ok
+  ? tablaCruzada({
+      filas: tabla.filas, columnas: tabla.columnas, total: carga.registros.length,
+      totalFila: (f) => tabla.columnas.reduce((s, c) => s + tabla.frecuencia(f, c), 0),
+      totalColumna: (c) => tabla.filas.reduce((s, f) => s + tabla.frecuencia(f, c), 0)
+    }, {contenido: (f, c) => num(tabla.frecuencia(f, c))})
+  : aviso(carga.error)
+```
+
+## Celdas sensibles
+
+```{ojs}
+!carga.ok ? aviso(carga.error)
+  : sensibles.length === 0 ? aviso("No hay celdas sensibles con estos parámetros.", "info")
+  : tablaSimple([
+      {titulo: "Celda", valor: (s) => `${s.fila} · ${s.columna}`},
+      {titulo: "Valor", valor: (s) => num(s.valor), clase: "text-end"},
+      {titulo: "Regla", valor: (s) => s.regla},
+      {titulo: "Intervalo de protección", valor: (s) => intervalo(s.inferior, s.superior)}
+    ], sensibles)
+```
+
+## Tabla publicada
+
+```{ojs}
+{
+  if (!carga.ok) return aviso(carga.error);
+  if (!calculo.ok) return aviso(calculo.error);
+  const tipo = new Map(suprimidas.map((s) => [`${s.fila}\u0000${s.columna}`, s.tipo]));
+  const marca = (f, c) => tipo.get(`${f}\u0000${c}`);
+  const publicada = tablaCruzada(tabla, {
+    contenido: (f, c) => (marca(f, c) ? "x" : num(tabla.valor(f, c))),
+    clase: (f, c) => ({primaria: "sdc-primaria", secundaria: "sdc-secundaria"})[marca(f, c)]
+  });
+  const diag = calculo.diag.length === 0
+    ? aviso("No hay celdas sensibles con estos parámetros.", "info")
+    : tablaSimple([
+        {titulo: "Celda", valor: (d) => `${d.fila} · ${d.columna}`},
+        {titulo: "Protección", valor: (d) => intervalo(d.inferior, d.superior)},
+        {titulo: "Factibilidad", valor: (d) => intervalo(d.minimo, d.maximo)},
+        {titulo: "¿Protegida?", valor: (d) => (d.protegida ? "Sí" : "No")}
+      ], calculo.diag);
+  const r = calculo.resumen;
+  return h("div", {},
+    cifras([
+      {titulo: "Celdas protegidas", valor: `${r.protegidas} de ${r.sensibles}`},
+      {titulo: "Celdas suprimidas", valor: num(r.suprimidas)},
+      {titulo: "Valor oculto", valor: num(r.valorOculto)}
+    ]),
+    h("div", {class: "row g-3"},
+      h("div", {class: "col-lg-5"}, tarjeta("Tabla publicada", publicada,
+        h("p", {class: "small sdc-leyenda mb-0"}, "Rojo: supresión primaria · Amarillo: supresión secundaria"))),
+      h("div", {class: "col-lg-7"}, tarjeta("Diagnóstico", diag))));
+}
+```
+
+:::::
+
+::::
+
+:::

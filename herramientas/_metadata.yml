@@ -1,0 +1,7 @@
+# Opciones comunes a todas las herramientas (herramientas/<nombre>/index.qmd)
+toc: false
+template-partials:
+  - ../_sistema/parciales/title-block.html
+migas:
+  - texto: Herramientas
+    enlace: /herramientas/index.qmd
