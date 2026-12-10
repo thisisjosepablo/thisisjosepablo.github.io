@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan.">
+
+<title>Protección de tablas estadísticas – José Pablo Soriano Torres</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../recursos/img/logo/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-506406f22cad9077ff1f3fb6b29de2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-f8f6686829d5e02c630e3722c85dcac8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-506406f22cad9077ff1f3fb6b29de2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../recursos/css/base.css">
+<link rel="stylesheet" href="../../recursos/css/inicio.css">
+<link rel="stylesheet" href="../../recursos/css/sobre-mi.css">
+<link rel="stylesheet" href="../../recursos/css/notas.css">
+<link rel="stylesheet" href="../../recursos/css/biblioteca.css">
+<link rel="stylesheet" href="../../recursos/css/aventuras.css">
+<link rel="stylesheet" href="../../recursos/css/herramientas.css">
+<meta property="og:title" content="Protección de tablas estadísticas – José Pablo Soriano Torres">
+<meta property="og:description" content="Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan.">
+<meta property="og:image" content="https://thisisjosepablo.github.io/recursos/img/logo/og-exlibris.png">
+<meta property="og:site_name" content="José Pablo Soriano Torres">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sitio web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">José Pablo Soriano Torres</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../sobre-mi/index.html"> 
+<span class="menu-text">Sobre mí</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../notas/index.html"> 
+<span class="menu-text">Notas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../biblioteca/index.html"> 
+<span class="menu-text">Biblioteca</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../aventuras/index.html"> 
+<span class="menu-text">Aventuras</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../herramientas/index.html"> 
+<span class="menu-text">Herramientas</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/thisisjosepablo" title="" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://x.com/thisisjosepablo" title="" class="quarto-navigation-tool px-1" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+    <a href="https://www.youtube.com/@thisisjosepablo" title="" class="quarto-navigation-tool px-1" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+    <a href="../../#email" title="" class="quarto-navigation-tool px-1" aria-label="Email"><i class="bi bi-envelope"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+<!-- Copia del title-block.html de Quarto con migas de pan al principio.
+     Las migas se definen con "migas" (lista de {texto, enlace}) en el _metadata.yml de cada carpeta.
+     En las aventuras muestra también lugar, coordenadas y datos si están en la cabecera;
+     en los proyectos, el tipo y los botones de código, demo y web. -->
+<header id="title-block-header" class="quarto-title-block default">
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+        <li><a href="../../herramientas/index.html">Herramientas</a></li>
+        <li aria-current="page">Protección de tablas estadísticas</li>
+  </ol>
+</nav>
+<div class="quarto-title">
+<h1 class="title">Protección de tablas estadísticas</h1>
+</div>
+
+<div>
+  <div class="description">
+    Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan.
+  </div>
+</div>
+
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">9 de diciembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Al publicar una tabla de sumas (ventas por sector y región, por ejemplo), algunas celdas pueden revelar el dato de una sola empresa o persona. Esta herramienta aplica dos reglas clásicas para encontrar esas celdas sensibles, las oculta y comprueba con programación lineal si alguien podría deducirlas a partir de los totales.</p>
+<section id="cómo-usarla" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-usarla">Cómo usarla</h2>
+<ol type="1">
+<li>Ajusta las reglas en el panel lateral: la frecuencia mínima (n) y la regla p% (p).</li>
+<li>En <strong>Tabla publicada</strong> verás las celdas sensibles ocultas (en rojo) y, en el diagnóstico, si cada una queda protegida.</li>
+<li>Si alguna no lo está, marca celdas en <strong>Supresión secundaria</strong> hasta proteger todas. El reto: conseguirlo ocultando el menor valor posible.</li>
+</ol>
+</section>
+<section id="tus-datos" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="tus-datos">Tus datos</h2>
+<p>Por defecto usa una tabla de ejemplo con 24 registros. Puedes subir tu propio CSV: una fila por unidad (empresa, persona…), con dos columnas categóricas y una numérica sin negativos. El archivo se procesa en tu navegador y no se envía a ningún sitio.</p>
+<!--
+Cómo está hecha: celdas OJS (JavaScript reactivo de Quarto) que se ejecutan en el navegador.
+  logica.js    la lógica: lectura del CSV, tablas, reglas, programación lineal (equivale a funciones.R)
+  data.csv     los datos de ejemplo
+  Los controles y las tablas (equivale a la ui de app.R) son comunes a todas las herramientas:
+  recursos/js/herramientas/interfaz.js
+Cada celda se recalcula sola cuando cambia algo de lo que lee, como los reactive() de Shiny.
+-->
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="40" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {leerCSV<span class="op">,</span> tiposColumnas<span class="op">,</span> aRegistros<span class="op">,</span> tablaMagnitud<span class="op">,</span> intervalosProteccion<span class="op">,</span> candidatasSecundarias<span class="op">,</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        intervalosFactibilidad<span class="op">,</span> diagnostico<span class="op">,</span> resumen} <span class="im">from</span> <span class="st">"./logica.js"</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {h<span class="op">,</span> num<span class="op">,</span> intervalo<span class="op">,</span> selectorArchivo<span class="op">,</span> numero<span class="op">,</span> deslizador<span class="op">,</span> casillas<span class="op">,</span> aviso<span class="op">,</span> tablaCruzada<span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        tablaSimple<span class="op">,</span> cifras<span class="op">,</span> tarjeta} <span class="im">from</span> <span class="st">"../../recursos/js/herramientas/interfaz.js"</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>textoEjemplo <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data.csv"</span>)<span class="op">.</span><span class="fu">text</span>()</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co">// Los datos: el CSV subido o, si no hay, el de ejemplo. Los errores se guardan para mostrarlos.</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>carga <span class="op">=</span> {</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> texto <span class="op">=</span> archivo <span class="op">?</span> <span class="cf">await</span> archivo<span class="op">.</span><span class="fu">text</span>() <span class="op">:</span> textoEjemplo<span class="op">;</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> datos <span class="op">=</span> <span class="fu">leerCSV</span>(texto)<span class="op">,</span> tipos <span class="op">=</span> <span class="fu">tiposColumnas</span>(datos)<span class="op">;</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">ok</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> tipos<span class="op">,</span> <span class="dt">registros</span><span class="op">:</span> <span class="fu">aRegistros</span>(datos<span class="op">,</span> tipos)<span class="op">,</span> <span class="dt">nombre</span><span class="op">:</span> archivo <span class="op">?</span> archivo<span class="op">.</span><span class="at">name</span> <span class="op">:</span> <span class="kw">null</span>}<span class="op">;</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">ok</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">error</span><span class="op">:</span> error<span class="op">.</span><span class="at">message</span>}<span class="op">;</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>tabla <span class="op">=</span> carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">tablaMagnitud</span>(carga<span class="op">.</span><span class="at">registros</span>) <span class="op">:</span> <span class="kw">null</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>sensibles <span class="op">=</span> carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">intervalosProteccion</span>(tabla<span class="op">,</span> {nMin<span class="op">,</span> q<span class="op">,</span> p}) <span class="op">:</span> []</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>candidatas <span class="op">=</span> carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">candidatasSecundarias</span>(tabla<span class="op">,</span> sensibles) <span class="op">:</span> []</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="co">// Las casillas marcadas sobreviven cuando cambian las candidatas (no es reactivo a propósito)</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>memoria <span class="op">=</span> ({<span class="dt">marcadas</span><span class="op">:</span> []})</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>suprimidas <span class="op">=</span> [</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>sensibles<span class="op">.</span><span class="fu">map</span>((s) <span class="kw">=&gt;</span> ({<span class="dt">fila</span><span class="op">:</span> s<span class="op">.</span><span class="at">fila</span><span class="op">,</span> <span class="dt">columna</span><span class="op">:</span> s<span class="op">.</span><span class="at">columna</span><span class="op">,</span> <span class="dt">tipo</span><span class="op">:</span> <span class="st">"primaria"</span>}))<span class="op">,</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="op">...</span>candidatas<span class="op">.</span><span class="fu">filter</span>((c) <span class="kw">=&gt;</span> secundarias<span class="op">.</span><span class="fu">includes</span>(c<span class="op">.</span><span class="at">clave</span>))</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>               <span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> ({<span class="dt">fila</span><span class="op">:</span> c<span class="op">.</span><span class="at">fila</span><span class="op">,</span> <span class="dt">columna</span><span class="op">:</span> c<span class="op">.</span><span class="at">columna</span><span class="op">,</span> <span class="dt">tipo</span><span class="op">:</span> <span class="st">"secundaria"</span>}))</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>calculo <span class="op">=</span> {</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>carga<span class="op">.</span><span class="at">ok</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> diag <span class="op">=</span> <span class="fu">diagnostico</span>(sensibles<span class="op">,</span> <span class="fu">intervalosFactibilidad</span>(tabla<span class="op">,</span> suprimidas))<span class="op">;</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">ok</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> diag<span class="op">,</span> <span class="dt">resumen</span><span class="op">:</span> <span class="fu">resumen</span>(diag<span class="op">,</span> suprimidas<span class="op">,</span> tabla)}<span class="op">;</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (error) {</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">ok</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">error</span><span class="op">:</span> error<span class="op">.</span><span class="at">message</span>}<span class="op">;</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-1-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="column-page herr-app">
+<div class="panel-grid layout-sidebar ms-md-0 layout-sidebar-left">
+<div class="panel-sidebar card bg-light p-2 g-col-24 g-col-lg-7">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="86" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 85;"><span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>viewof archivo <span class="op">=</span> <span class="fu">selectorArchivo</span>({</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>  <span class="dt">etiqueta</span><span class="op">:</span> <span class="st">"Tus datos (CSV)"</span><span class="op">,</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>  <span class="dt">ayuda</span><span class="op">:</span> <span class="st">"Una fila por unidad (empresa, persona…), no la tabla ya agregada. Tres columnas: dos "</span> <span class="op">+</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>         <span class="st">"categóricas (texto) y una numérica (sin negativos). Una columna llamada id se ignora. "</span> <span class="op">+</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Separador: coma o punto y coma."</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="95" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 94;"><span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>carga<span class="op">.</span><span class="at">ok</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">h</span>(<span class="st">"p"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"sdc-detectadas"</span>}<span class="op">,</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h</span>(<span class="st">"strong"</span><span class="op">,</span> {}<span class="op">,</span> carga<span class="op">.</span><span class="at">nombre</span> <span class="op">??</span> <span class="st">"Datos de ejemplo"</span>)<span class="op">,</span> <span class="fu">h</span>(<span class="st">"br"</span>)<span class="op">,</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`Filas: </span><span class="sc">${</span>carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">categoricas</span>[<span class="dv">0</span>]<span class="sc">}</span><span class="vs"> · Columnas: </span><span class="sc">${</span>carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">categoricas</span>[<span class="dv">1</span>]<span class="sc">}</span><span class="vs"> · `</span> <span class="op">+</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`Valor: </span><span class="sc">${</span>carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">numerica</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span><span class="fu">num</span>(carga<span class="op">.</span><span class="at">registros</span><span class="op">.</span><span class="at">length</span>)<span class="sc">}</span><span class="vs"> registros)`</span>)</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="105" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 104;"><span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>viewof nMin <span class="op">=</span> <span class="fu">numero</span>({<span class="dt">etiqueta</span><span class="op">:</span> <span class="st">"Frecuencia mínima (n)"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="dv">3</span>})</span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>viewof q <span class="op">=</span> <span class="fu">deslizador</span>({<span class="dt">etiqueta</span><span class="op">:</span> <span class="st">"Intervalo de la regla de frecuencia (q)"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span> <span class="dt">sufijo</span><span class="op">:</span> <span class="st">" %"</span>})</span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>viewof p <span class="op">=</span> <span class="fu">deslizador</span>({<span class="dt">etiqueta</span><span class="op">:</span> <span class="st">"Regla p% (p)"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">min</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">max</span><span class="op">:</span> <span class="dv">100</span>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="110" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 109;"><span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>viewof secundarias <span class="op">=</span> {</span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> vigentes <span class="op">=</span> memoria<span class="op">.</span><span class="at">marcadas</span><span class="op">.</span><span class="fu">filter</span>((k) <span class="kw">=&gt;</span> candidatas<span class="op">.</span><span class="fu">some</span>((c) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">clave</span> <span class="op">===</span> k))<span class="op">;</span></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> control <span class="op">=</span> <span class="fu">casillas</span>({</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>    <span class="dt">etiqueta</span><span class="op">:</span> <span class="st">"Supresión secundaria"</span><span class="op">,</span> <span class="dt">opciones</span><span class="op">:</span> candidatas<span class="op">,</span> <span class="dt">marcadas</span><span class="op">:</span> vigentes<span class="op">,</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ayuda</span><span class="op">:</span> <span class="st">"Marca celdas para ocultarlas también y mira el diagnóstico."</span><span class="op">,</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>    <span class="dt">vacio</span><span class="op">:</span> <span class="st">"No hay celdas que se puedan añadir."</span></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>  control<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> { memoria<span class="op">.</span><span class="at">marcadas</span> <span class="op">=</span> control<span class="op">.</span><span class="at">value</span><span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> control<span class="op">;</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="panel-fill panel-grid g-col-24 g-col-lg-17 pt-3 pt-lg-0">
+<div class="g-col-24">
+<div class="panel-fill">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Datos</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Magnitud</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Frecuencias</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Celdas sensibles</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">Tabla publicada</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="131" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 130;"><span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">h</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"herr-desplazable"</span>}<span class="op">,</span></span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h</span>(<span class="st">"p"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"small"</span>}<span class="op">,</span></span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>        <span class="vs">`</span><span class="sc">${</span><span class="fu">num</span>(carga<span class="op">.</span><span class="at">registros</span><span class="op">.</span><span class="at">length</span>)<span class="sc">}</span><span class="vs"> registros </span><span class="sc">${</span>carga<span class="op">.</span><span class="at">nombre</span> <span class="op">?</span> <span class="vs">`de </span><span class="sc">${</span>carga<span class="op">.</span><span class="at">nombre</span><span class="sc">}</span><span class="vs">`</span> <span class="op">:</span> <span class="st">"de ejemplo"</span><span class="sc">}</span><span class="vs">. `</span> <span class="op">+</span></span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Cada fila es una unidad y su valor suma en una celda de la tabla."</span>)<span class="op">,</span></span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tablaSimple</span>([</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">categoricas</span>[<span class="dv">0</span>]<span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">fila</span>}<span class="op">,</span></span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">categoricas</span>[<span class="dv">1</span>]<span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">columna</span>}<span class="op">,</span></span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> carga<span class="op">.</span><span class="at">tipos</span><span class="op">.</span><span class="at">numerica</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (r) <span class="kw">=&gt;</span> <span class="fu">num</span>(r<span class="op">.</span><span class="at">valor</span>)<span class="op">,</span> <span class="dt">clase</span><span class="op">:</span> <span class="st">"text-end"</span>}</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>      ]<span class="op">,</span> carga<span class="op">.</span><span class="at">registros</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="146" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 145;"><span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">tablaCruzada</span>(tabla<span class="op">,</span> {<span class="dt">contenido</span><span class="op">:</span> (f<span class="op">,</span> c) <span class="kw">=&gt;</span> <span class="fu">num</span>(tabla<span class="op">.</span><span class="fu">valor</span>(f<span class="op">,</span> c))}) <span class="op">:</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="152" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 151;"><span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>carga<span class="op">.</span><span class="at">ok</span></span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">tablaCruzada</span>({</span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a>      <span class="dt">filas</span><span class="op">:</span> tabla<span class="op">.</span><span class="at">filas</span><span class="op">,</span> <span class="dt">columnas</span><span class="op">:</span> tabla<span class="op">.</span><span class="at">columnas</span><span class="op">,</span> <span class="dt">total</span><span class="op">:</span> carga<span class="op">.</span><span class="at">registros</span><span class="op">.</span><span class="at">length</span><span class="op">,</span></span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a>      <span class="dt">totalFila</span><span class="op">:</span> (f) <span class="kw">=&gt;</span> tabla<span class="op">.</span><span class="at">columnas</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> c) <span class="kw">=&gt;</span> s <span class="op">+</span> tabla<span class="op">.</span><span class="fu">frecuencia</span>(f<span class="op">,</span> c)<span class="op">,</span> <span class="dv">0</span>)<span class="op">,</span></span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a>      <span class="dt">totalColumna</span><span class="op">:</span> (c) <span class="kw">=&gt;</span> tabla<span class="op">.</span><span class="at">filas</span><span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> f) <span class="kw">=&gt;</span> s <span class="op">+</span> tabla<span class="op">.</span><span class="fu">frecuencia</span>(f<span class="op">,</span> c)<span class="op">,</span> <span class="dv">0</span>)</span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span> {<span class="dt">contenido</span><span class="op">:</span> (f<span class="op">,</span> c) <span class="kw">=&gt;</span> <span class="fu">num</span>(tabla<span class="op">.</span><span class="fu">frecuencia</span>(f<span class="op">,</span> c))})</span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="164" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 163;"><span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>carga<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)</span>
+<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> sensibles<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="fu">aviso</span>(<span class="st">"No hay celdas sensibles con estos parámetros."</span><span class="op">,</span> <span class="st">"info"</span>)</span>
+<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">tablaSimple</span>([</span>
+<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Celda"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (s) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>s<span class="op">.</span><span class="at">fila</span><span class="sc">}</span><span class="vs"> · </span><span class="sc">${</span>s<span class="op">.</span><span class="at">columna</span><span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Valor"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (s) <span class="kw">=&gt;</span> <span class="fu">num</span>(s<span class="op">.</span><span class="at">valor</span>)<span class="op">,</span> <span class="dt">clase</span><span class="op">:</span> <span class="st">"text-end"</span>}<span class="op">,</span></span>
+<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Regla"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (s) <span class="kw">=&gt;</span> s<span class="op">.</span><span class="at">regla</span>}<span class="op">,</span></span>
+<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Intervalo de protección"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (s) <span class="kw">=&gt;</span> <span class="fu">intervalo</span>(s<span class="op">.</span><span class="at">inferior</span><span class="op">,</span> s<span class="op">.</span><span class="at">superior</span>)}</span>
+<span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span> sensibles)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="177" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 176;"><span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>carga<span class="op">.</span><span class="at">ok</span>) <span class="cf">return</span> <span class="fu">aviso</span>(carga<span class="op">.</span><span class="at">error</span>)<span class="op">;</span></span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>calculo<span class="op">.</span><span class="at">ok</span>) <span class="cf">return</span> <span class="fu">aviso</span>(calculo<span class="op">.</span><span class="at">error</span>)<span class="op">;</span></span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> tipo <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>(suprimidas<span class="op">.</span><span class="fu">map</span>((s) <span class="kw">=&gt;</span> [<span class="vs">`</span><span class="sc">${</span>s<span class="op">.</span><span class="at">fila</span><span class="sc">}\u0000${</span>s<span class="op">.</span><span class="at">columna</span><span class="sc">}</span><span class="vs">`</span><span class="op">,</span> s<span class="op">.</span><span class="at">tipo</span>]))<span class="op">;</span></span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> marca <span class="op">=</span> (f<span class="op">,</span> c) <span class="kw">=&gt;</span> tipo<span class="op">.</span><span class="fu">get</span>(<span class="vs">`</span><span class="sc">${</span>f<span class="sc">}\u0000${</span>c<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> publicada <span class="op">=</span> <span class="fu">tablaCruzada</span>(tabla<span class="op">,</span> {</span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a>    <span class="dt">contenido</span><span class="op">:</span> (f<span class="op">,</span> c) <span class="kw">=&gt;</span> (<span class="fu">marca</span>(f<span class="op">,</span> c) <span class="op">?</span> <span class="st">"x"</span> <span class="op">:</span> <span class="fu">num</span>(tabla<span class="op">.</span><span class="fu">valor</span>(f<span class="op">,</span> c)))<span class="op">,</span></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a>    <span class="dt">clase</span><span class="op">:</span> (f<span class="op">,</span> c) <span class="kw">=&gt;</span> ({<span class="dt">primaria</span><span class="op">:</span> <span class="st">"sdc-primaria"</span><span class="op">,</span> <span class="dt">secundaria</span><span class="op">:</span> <span class="st">"sdc-secundaria"</span>})[<span class="fu">marca</span>(f<span class="op">,</span> c)]</span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> diag <span class="op">=</span> calculo<span class="op">.</span><span class="at">diag</span><span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> <span class="fu">aviso</span>(<span class="st">"No hay celdas sensibles con estos parámetros."</span><span class="op">,</span> <span class="st">"info"</span>)</span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> <span class="fu">tablaSimple</span>([</span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Celda"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">fila</span><span class="sc">}</span><span class="vs"> · </span><span class="sc">${</span>d<span class="op">.</span><span class="at">columna</span><span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Protección"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> <span class="fu">intervalo</span>(d<span class="op">.</span><span class="at">inferior</span><span class="op">,</span> d<span class="op">.</span><span class="at">superior</span>)}<span class="op">,</span></span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Factibilidad"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> <span class="fu">intervalo</span>(d<span class="op">.</span><span class="at">minimo</span><span class="op">,</span> d<span class="op">.</span><span class="at">maximo</span>)}<span class="op">,</span></span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a>        {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"¿Protegida?"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> (d) <span class="kw">=&gt;</span> (d<span class="op">.</span><span class="at">protegida</span> <span class="op">?</span> <span class="st">"Sí"</span> <span class="op">:</span> <span class="st">"No"</span>)}</span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>      ]<span class="op">,</span> calculo<span class="op">.</span><span class="at">diag</span>)<span class="op">;</span></span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> calculo<span class="op">.</span><span class="at">resumen</span><span class="op">;</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">h</span>(<span class="st">"div"</span><span class="op">,</span> {}<span class="op">,</span></span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cifras</span>([</span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Celdas protegidas"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span>r<span class="op">.</span><span class="at">protegidas</span><span class="sc">}</span><span class="vs"> de </span><span class="sc">${</span>r<span class="op">.</span><span class="at">sensibles</span><span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Celdas suprimidas"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="fu">num</span>(r<span class="op">.</span><span class="at">suprimidas</span>)}<span class="op">,</span></span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">titulo</span><span class="op">:</span> <span class="st">"Valor oculto"</span><span class="op">,</span> <span class="dt">valor</span><span class="op">:</span> <span class="fu">num</span>(r<span class="op">.</span><span class="at">valorOculto</span>)}</span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a>    ])<span class="op">,</span></span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a>    <span class="fu">h</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"row g-3"</span>}<span class="op">,</span></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"col-lg-5"</span>}<span class="op">,</span> <span class="fu">tarjeta</span>(<span class="st">"Tabla publicada"</span><span class="op">,</span> publicada<span class="op">,</span></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a>        <span class="fu">h</span>(<span class="st">"p"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"small sdc-leyenda mb-0"</span>}<span class="op">,</span> <span class="st">"Rojo: supresión primaria · Amarillo: supresión secundaria"</span>)))<span class="op">,</span></span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a>      <span class="fu">h</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"col-lg-7"</span>}<span class="op">,</span> <span class="fu">tarjeta</span>(<span class="st">"Diagnóstico"</span><span class="op">,</span> diag))))<span class="op">;</span></span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  // Los enlaces que terminan en "#email" se convierten en mailto: al cargar la página.
+  // Así la dirección no aparece completa en el HTML y los bots de spam no la encuentran.
+  (function () {
+    var usuario = "sorianotorresjosepablo";
+    var dominio = ["com", "gmail"].reverse().join(".");
+    document.querySelectorAll('a[href$="#email"]').forEach(function (a) {
+      a.href = "mailto:" + usuario + "@" + dominio;
+    });
+  })();
+</script>
+<!-- =====================================================================
+  🎄 NAVIDAD 2026 · decoración temporal
+  ---------------------------------------------------------------------
+  · Gorro de Papá Noel sobre la cartela JPST del navbar.
+  · Easter egg: con cada clic hay un 0,2 % de probabilidad de que unos
+    renos crucen la parte de abajo de la pantalla con Papá Noel corriendo
+    detrás, como si se le hubieran escapado.
+  · Solo se activa del 1 de noviembre al 25 de diciembre (hora local del
+    visitante): a partir del 26 desaparece sola aunque no se quite.
+  · Premio secreto: con cada clic hay además 1 posibilidad entre N (por
+    defecto 5000) de que Papá Noel, en vez de "¡Volved!", diga un código.
+    El código va cifrado con un boleto ganador al azar: el navegador saca un
+    boleto por clic e intenta abrir la caja. Ni el código ni el boleto están
+    en el repositorio; se cifra con:  python3 _sistema/navidad_premio.py
+    Mientras PREMIO sea null (más abajo), no hay premio y solo salen los renos.
+  · Vista previa: añade ?renos a cualquier URL para lanzar la escena al cargar,
+    o ?renos=premio para ver cómo se ve el premio (con un código de ejemplo).
+
+  CÓMO QUITARLO: borra este archivo, _sistema/navidad_premio.py y la línea
+  de _quarto.yml (include-after-body, marcada con 🎄). No hay nada más.
+===================================================================== -->
+<style>
+  /* Todo cuelga de la clase .navidad-2026, que el script pone en <html> solo en fechas */
+  .navidad-2026 .navbar-brand { position: relative; overflow: visible; }
+  .navidad-gorro {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.95rem;
+    width: 2.1rem;
+    height: auto;
+    transform: rotate(16deg);
+    transform-origin: 30% 80%;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+    transition: transform 0.3s ease;
+  }
+  .navidad-2026 .navbar-brand:hover .navidad-gorro { transform: rotate(8deg) translateY(-1px); }
+
+  /* Escena de los renos */
+  .navidad-estampida {
+    position: fixed;
+    left: 0;
+    bottom: 0.4rem;
+    z-index: 1080;
+    width: clamp(260px, 42vw, 440px);
+    pointer-events: none;
+    animation: navidad-cruzar 7s linear forwards;
+  }
+  .navidad-estampida svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @keyframes navidad-cruzar {
+    from { transform: translateX(-105%); }
+    to   { transform: translateX(100vw); }
+  }
+
+  /* Galope: patas que oscilan y cuerpos que botan */
+  .navidad-estampida .pata {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: navidad-pata 0.32s ease-in-out infinite alternate;
+  }
+  .navidad-estampida .pata.b { animation-delay: -0.32s; }
+  .navidad-estampida .bota { animation: navidad-bote 0.32s ease-in-out infinite alternate; }
+  .navidad-estampida .bota.b { animation-delay: -0.16s; }
+  .navidad-estampida .brazo {
+    transform-box: fill-box;
+    transform-origin: 10% 10%;
+    animation: navidad-brazo 0.32s ease-in-out infinite alternate;
+  }
+  .navidad-estampida .brazo.b { animation-delay: -0.32s; }
+  .navidad-estampida .bocadillo { animation: navidad-latido 0.64s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 20% 100%; }
+  @keyframes navidad-pata  { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+  @keyframes navidad-bote  { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes navidad-brazo { from { transform: rotate(-35deg); } to { transform: rotate(25deg); } }
+  @keyframes navidad-latido { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+  /* Aviso que queda en pantalla cuando sale el premio */
+  .navidad-aviso {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1090;
+    width: min(22rem, calc(100vw - 2rem));
+    padding: 1.1rem 1.2rem 1rem;
+    border-radius: 0.9rem;
+    background: var(--sendero-card, #fffefb);
+    color: var(--sendero-text, #1a3017);
+    border: 2px solid #d42a2a;
+    box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .navidad-aviso h2 { font-size: 1.05rem; margin: 0 1.8rem 0.4rem 0; border: 0; padding: 0; }
+  .navidad-aviso p { margin: 0 0 0.6rem; }
+  .navidad-aviso .codigo {
+    display: block;
+    margin: 0.5rem 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(212, 42, 42, 0.08);
+    font: 700 1.25rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.06em;
+    text-align: center;
+    user-select: all;
+    word-break: break-all;
+  }
+  .navidad-aviso .acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .navidad-aviso button {
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .navidad-aviso button.principal { background: #d42a2a; border-color: #d42a2a; color: #fff; }
+  .navidad-aviso .cerrar {
+    position: absolute; top: 0.45rem; right: 0.45rem;
+    min-height: 0; width: 2.2rem; height: 2.2rem; padding: 0;
+    border: 0; font-size: 1.3rem; line-height: 1;
+  }
+
+  @media print { .navidad-gorro, .navidad-estampida, .navidad-aviso { display: none !important; } }
+</style>
+
+<script>
+  (function () {
+    // ---- Fechas: del 1 de noviembre al 25 de diciembre, ambos incluidos ----
+    var hoy = new Date();
+    var mes = hoy.getMonth();                        // 0 = enero … 11 = diciembre
+    var enFechas = mes === 10 || (mes === 11 && hoy.getDate() <= 25);
+    var forzar = /[?&]renos\b/.test(window.location.search);
+    if (!enFechas && !forzar) return;
+
+    document.documentElement.classList.add("navidad-2026");
+
+    // ---- Gorro sobre la cartela JPST ----
+    var GORRO =
+      '<svg class="navidad-gorro" viewBox="0 0 64 54" aria-hidden="true" focusable="false">' +
+        '<path d="M8 40 C10 22 22 7 38 6 C50 5 58 13 59 26 C55 21 50 19 45 21 C47 27 49 33 50 40 Z" fill="#d42a2a"/>' +
+        '<path d="M38 6 C50 5 58 13 59 26 C55 21 50 19 45 21 C44 14 41 9 38 6 Z" fill="#a91d22"/>' +
+        '<rect x="3" y="36" width="52" height="13" rx="6.5" fill="#fbfbf7"/>' +
+        '<path d="M8 44 h42" stroke="#dcdcd4" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>' +
+        '<circle cx="58" cy="29" r="6" fill="#fbfbf7"/>' +
+      '</svg>';
+    document.querySelectorAll(".navbar-brand").forEach(function (marca) {
+      marca.insertAdjacentHTML("beforeend", GORRO);
+    });
+
+    // ---- Escena: Papá Noel persigue a los renos que se le han escapado ----
+    var reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var PROBABILIDAD = 0.2;                        // 20 % por clic
+    var enCurso = false;
+
+    function reno(x, nariz, fase) {
+      // Reno mirando a la derecha; (0,0) arriba a la izquierda de una caja de 90 × 84
+      return '<g transform="translate(' + x + ' 32)"><g class="bota' + fase + '">' +
+        // patas traseras y delanteras, alternadas
+        '<g stroke="#6b4426" stroke-width="4" stroke-linecap="round">' +
+          '<line class="pata" x1="24" y1="42" x2="24" y2="64"/>' +
+          '<line class="pata b" x1="30" y1="42" x2="30" y2="64"/>' +
+          '<line class="pata b" x1="52" y1="42" x2="52" y2="64"/>' +
+          '<line class="pata" x1="58" y1="42" x2="58" y2="64"/>' +
+        '</g>' +
+        '<ellipse cx="14" cy="32" rx="5" ry="4" fill="#f1e6d2"/>' +                     // cola
+        '<ellipse cx="40" cy="38" rx="25" ry="12" fill="#8b5a2f"/>' +                   // cuerpo
+        '<ellipse cx="42" cy="44" rx="16" ry="5" fill="#c9a77a"/>' +                    // tripa
+        '<path d="M54 34 L62 12 L71 15 L65 38 Z" fill="#8b5a2f"/>' +                     // cuello
+        '<path d="M56 30 L66 32" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round"/>' + // collar
+        '<circle cx="62" cy="35" r="2.6" fill="#e2b33c"/>' +                             // cascabel
+        '<g stroke="#5a3a1c" stroke-width="2.4" stroke-linecap="round" fill="none">' +  // cornamenta
+          '<path d="M66 6 L61 -4 L55 -8 M61 -4 L62 -11"/>' +
+          '<path d="M70 6 L73 -4 L79 -8 M73 -4 L71 -11"/>' +
+        '</g>' +
+        '<ellipse cx="64" cy="7" rx="2.6" ry="4.5" transform="rotate(-35 64 7)" fill="#6b4426"/>' + // oreja
+        '<ellipse cx="73" cy="12" rx="10" ry="6.5" transform="rotate(12 73 12)" fill="#9a6838"/>' + // cabeza
+        '<circle cx="73" cy="9.5" r="1.4" fill="#1d1d1b"/>' +                            // ojo
+        '<circle cx="83" cy="15" r="' + (nariz ? '3.4' : '2.4') + '" fill="' + (nariz ? '#e0302a' : '#2b2018') + '"/>' +
+        (nariz ? '<circle cx="83" cy="15" r="5.5" fill="#e0302a" opacity=".25"/>' : '') +
+      '</g></g>';
+    }
+
+    function escapar(t) {
+      return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+    }
+
+    // Bocadillo: "¡Volved!" normalmente; con premio, el código en dos líneas
+    function bocadillo(codigo) {
+      var w = codigo ? Math.max(84, codigo.length * 8.2 + 26) : 60;
+      var h = codigo ? 40 : 28;
+      var y = 28 - h, x = 44;
+      var texto = codigo
+        ? '<text x="' + (x + w / 2) + '" y="' + (y + 15) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#b3201f">¡Psst! Toma:</text>' +
+          '<text x="' + (x + w / 2) + '" y="' + (y + 31) + '" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1d1d1b">' + escapar(codigo) + '</text>'
+        : '<text x="' + (x + w / 2) + '" y="18.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#b3201f">¡Volved!</text>';
+      return '<g class="bocadillo">' +
+        '<path d="M' + (x + 8) + ' ' + y + ' h' + (w - 16) + ' a8 8 0 0 1 8 8 v' + (h - 16) + ' a8 8 0 0 1 -8 8 h' + -(w - 20) +
+          ' l-9 8 l2 -8 h-1 a8 8 0 0 1 -8 -8 v' + -(h - 16) + ' a8 8 0 0 1 8 -8 z" fill="#fffdf6" stroke="#d42a2a" stroke-width="1.5"/>' +
+        texto + '</g>';
+    }
+
+    function papaNoel(codigo) { return (
+      '<g transform="translate(0 0)"><g class="bota b">' +
+        bocadillo(codigo) +
+        // piernas y botas
+        '<g stroke-linecap="round">' +
+          '<g class="pata"><line x1="28" y1="78" x2="26" y2="94" stroke="#c62828" stroke-width="7"/><line x1="26" y1="95" x2="33" y2="96" stroke="#1d1d1b" stroke-width="6"/></g>' +
+          '<g class="pata b"><line x1="40" y1="78" x2="42" y2="94" stroke="#a91d22" stroke-width="7"/><line x1="42" y1="95" x2="49" y2="96" stroke="#1d1d1b" stroke-width="6"/></g>' +
+        '</g>' +
+        // brazo de atrás
+        '<g class="brazo b"><line x1="24" y1="58" x2="10" y2="68" stroke="#a91d22" stroke-width="6.5" stroke-linecap="round"/><circle cx="9" cy="69" r="3.6" fill="#1d1d1b"/></g>' +
+        // cuerpo
+        '<ellipse cx="34" cy="64" rx="17" ry="17" fill="#d42a2a"/>' +
+        '<rect x="17" y="66" width="34" height="5.5" rx="2" fill="#1d1d1b"/>' +
+        '<rect x="31" y="65.5" width="7" height="6.5" rx="1" fill="#e2b33c"/>' +
+        '<rect x="34" y="47" width="3.5" height="32" rx="1.7" fill="#fbfbf7"/>' +
+        // cabeza, barba y gorro
+        '<circle cx="38" cy="40" r="9" fill="#f2c6a0"/>' +
+        '<path d="M28 41 C28 52 34 56 40 56 C46 56 50 50 49 41 C45 45 32 45 28 41 Z" fill="#fbfbf7"/>' +
+        '<ellipse cx="42" cy="43" rx="5" ry="2.2" fill="#fbfbf7"/>' +
+        '<circle cx="46" cy="40.5" r="1.8" fill="#e58c7a"/>' +
+        '<circle cx="42" cy="37" r="1.2" fill="#1d1d1b"/>' +
+        '<path d="M28 34 C29 24 38 21 47 26 C42 26 36 28 33 31 C30 27 24 26 20 30 Z" fill="#d42a2a"/>' +
+        '<circle cx="19" cy="31" r="3.4" fill="#fbfbf7"/>' +
+        '<rect x="27" y="31" width="22" height="5" rx="2.5" fill="#fbfbf7"/>' +
+        // brazo de delante, estirado hacia los renos
+        '<g class="brazo"><line x1="44" y1="56" x2="60" y2="48" stroke="#d42a2a" stroke-width="6.5" stroke-linecap="round"/><circle cx="62" cy="47" r="3.6" fill="#1d1d1b"/></g>' +
+      '</g></g>');
+    }
+
+    function escena(codigo) { return (
+      '<svg viewBox="0 -22 430 124" aria-hidden="true" focusable="false">' +
+        papaNoel(codigo) +
+        // riendas sueltas que se arrastran detrás del último reno
+        '<path d="M190 66 C 176 70 168 86 150 92 S 120 96 104 94" stroke="#7a4a22" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+        reno(150, false, "") +
+        reno(240, false, " b") +
+        reno(330, true, "") +
+      '</svg>');
+    }
+
+    function lanzar(codigo) {
+      if (enCurso || reducirMovimiento) return;
+      enCurso = true;
+      var capa = document.createElement("div");
+      capa.className = "navidad-estampida";
+      capa.setAttribute("aria-hidden", "true");
+      capa.innerHTML = escena(codigo);
+      capa.addEventListener("animationend", function (e) {
+        if (e.target !== capa) return;
+        capa.remove();
+        enCurso = false;
+      });
+      document.body.appendChild(capa);
+    }
+
+    // ---- Premio secreto --------------------------------------------------
+    // Lo rellena "python3 _sistema/navidad_premio.py". null = sin premio.
+    // premio:inicio
+    var PREMIO = {"iteraciones":300000,"sal":"l38HycBYnd1px5SxclYycg==","cifra":"07jUA1RPU6N0BNE=","sello":"XuuG+JMLQKbBVTm9lbItMj2AjGLA41oXnGuginelM78=","boletos":10000};
+    // premio:fin
+
+    var GUARDADO = "navidad-2026-premio";
+    var EJEMPLO = "EJEMPLO-2026";
+    var ocupado = false;
+    var b64 = function (t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); };
+
+    function guardado(valor) {
+      try {
+        if (valor === undefined) return localStorage.getItem(GUARDADO);
+        if (valor === null) localStorage.removeItem(GUARDADO); else localStorage.setItem(GUARDADO, valor);
+      } catch (e) { return null; }
+    }
+
+    function claveHmac(bytes, uso) {
+      return crypto.subtle.importKey("raw", bytes, { name: "HMAC", hash: "SHA-256" }, false, [uso]);
+    }
+
+    // Mismo esquema que recursos/js/acertijo.js: PBKDF2-SHA256 → flujo HMAC-CTR + sello HMAC.
+    // Devuelve el código si el boleto es el ganador; si no, null.
+    async function abrir(boleto) {
+      var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(boleto), "PBKDF2", false, ["deriveBits"]);
+      var bits = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: "PBKDF2", hash: "SHA-256", salt: b64(PREMIO.sal), iterations: PREMIO.iteraciones }, base, 512));
+      var cifra = b64(PREMIO.cifra);
+      var sello = await claveHmac(bits.slice(32), "verify");
+      if (!(await crypto.subtle.verify("HMAC", sello, b64(PREMIO.sello), cifra))) return null;
+      var flujo = await claveHmac(bits.slice(0, 32), "sign");
+      var claro = new Uint8Array(cifra.length);
+      for (var i = 0; i * 32 < cifra.length; i++) {
+        var contador = new Uint8Array(4);
+        new DataView(contador.buffer).setUint32(0, i);
+        var bloque = new Uint8Array(await crypto.subtle.sign("HMAC", flujo, contador));
+        for (var j = 0; j < 32 && i * 32 + j < cifra.length; j++) claro[i * 32 + j] = cifra[i * 32 + j] ^ bloque[j];
+      }
+      return new TextDecoder().decode(claro);
+    }
+
+    // Un boleto al azar por clic (se saca al instante; comprobarlo tarda ~0,1 s)
+    function nuevoBoleto() {
+      if (!PREMIO || !(window.crypto && crypto.subtle)) return null;
+      var r = new Uint32Array(1);
+      crypto.getRandomValues(r);
+      return String(r[0] % PREMIO.boletos);
+    }
+
+    // Mientras se comprueba un boleto, los clics siguientes no sacan otro
+    async function comprobar(boleto) {
+      if (boleto === null || ocupado) return null;
+      ocupado = true;
+      try { return await abrir(boleto); } catch (e) { return null; } finally { ocupado = false; }
+    }
+
+    function resolver(boleto, renos) {
+      comprobar(boleto).then(function (codigo) {
+        if (codigo) ganar(codigo, false);
+        else if (renos) lanzar();
+      });
+    }
+
+    function enlaceCorreo() {
+      var a = document.querySelector('a[href^="mailto:"]');
+      return a ? a.getAttribute("href") : null;
+    }
+
+    function mostrarAviso(codigo, deEjemplo) {
+      var viejo = document.querySelector(".navidad-aviso");
+      if (viejo) viejo.remove();
+      var correo = enlaceCorreo();
+      var aviso = document.createElement("section");
+      aviso.className = "navidad-aviso";
+      aviso.setAttribute("role", "dialog");
+      aviso.setAttribute("aria-labelledby", "navidad-aviso-titulo");
+      aviso.innerHTML =
+        '<button type="button" class="cerrar" aria-label="Cerrar">×</button>' +
+        '<h2 id="navidad-aviso-titulo">🎁 ¡Has encontrado el secreto de Navidad!</h2>' +
+        (deEjemplo ? '<p><em>Vista previa: este código es de ejemplo.</em></p>' : '') +
+        '<p>A Papá Noel se le ha escapado esto:</p>' +
+        '<code class="codigo">' + escapar(codigo) + '</code>' +
+        '<p>Envíamelo por <a href="https://x.com/thisisjosepablo">X</a>' +
+        (correo ? ' o por <a href="' + escapar(correo) + '">correo</a>' : '') +
+        '. Si eres la primera persona, el premio es tuyo.</p>' +
+        '<div class="acciones">' +
+          '<button type="button" class="principal copiar">Copiar código</button>' +
+          '<button type="button" class="enviado">Ya lo he enviado</button>' +
+        '</div>';
+      aviso.querySelector(".cerrar").addEventListener("click", function () { aviso.remove(); });
+      aviso.querySelector(".enviado").addEventListener("click", function () {
+        if (!deEjemplo) guardado(null);
+        aviso.remove();
+      });
+      aviso.querySelector(".copiar").addEventListener("click", function (e) {
+        var boton = e.currentTarget;
+        (navigator.clipboard ? navigator.clipboard.writeText(codigo) : Promise.reject())
+          .then(function () { boton.textContent = "¡Copiado!"; })
+          .catch(function () { boton.textContent = "Selecciónalo y cópialo"; });
+      });
+      document.body.appendChild(aviso);
+      aviso.querySelector(".copiar").focus({ preventScroll: true });
+    }
+
+    function ganar(codigo, deEjemplo) {
+      if (!deEjemplo) guardado(codigo);   // por si cierra la pestaña sin apuntarlo
+      lanzar(codigo);
+      mostrarAviso(codigo, deEjemplo);
+    }
+
+    // Los clics en enlaces de la propia web cambian de página al instante y la escena se
+    // perdería: en ese caso el sorteo se hace igual y se resuelve al cargar la página siguiente.
+    var PENDIENTE = "navidad-2026-pendiente";
+    function navegaDentro(e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return false;
+      if ((a.target && a.target !== "_self") || a.hasAttribute("download") || a.origin !== location.origin) return false;
+      return a.pathname !== location.pathname || a.search !== location.search;   // un #ancla no cambia de página
+    }
+
+    // Clic dentro del propio aviso: no cuenta como intento
+    document.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".navidad-aviso")) return;
+      var boleto = ocupado ? null : nuevoBoleto();
+      var renos = Math.random() < PROBABILIDAD;
+      if (navegaDentro(e)) {
+        if (boleto !== null || renos) {
+          try { sessionStorage.setItem(PENDIENTE, JSON.stringify({ boleto: boleto, renos: renos })); } catch (err) {}
+        }
+        return;
+      }
+      resolver(boleto, renos);
+    }, { passive: true });
+
+    try {
+      var pendiente = JSON.parse(sessionStorage.getItem(PENDIENTE) || "null");
+      sessionStorage.removeItem(PENDIENTE);
+      if (pendiente) setTimeout(function () { resolver(pendiente.boleto, pendiente.renos); }, 400);
+    } catch (err) {}
+
+    // Quien ya lo encontró lo vuelve a ver al cargar hasta que marque "Ya lo he enviado"
+    var yaGanado = guardado();
+    if (yaGanado && PREMIO) mostrarAviso(yaGanado, false);
+
+    if (/[?&]renos=premio\b/.test(window.location.search)) ganar(EJEMPLO, true);
+    else if (forzar) lanzar();
+  })();
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7bGVlckNTViwgdGlwb3NDb2x1bW5hcywgYVJlZ2lzdHJvcywgdGFibGFNYWduaXR1ZCwgaW50ZXJ2YWxvc1Byb3RlY2Npb24sIGNhbmRpZGF0YXNTZWN1bmRhcmlhcyxcbiAgICAgICAgaW50ZXJ2YWxvc0ZhY3RpYmlsaWRhZCwgZGlhZ25vc3RpY28sIHJlc3VtZW59IGZyb20gXCIuL2xvZ2ljYS5qc1wiXG5pbXBvcnQge2gsIG51bSwgaW50ZXJ2YWxvLCBzZWxlY3RvckFyY2hpdm8sIG51bWVybywgZGVzbGl6YWRvciwgY2FzaWxsYXMsIGF2aXNvLCB0YWJsYUNydXphZGEsXG4gICAgICAgIHRhYmxhU2ltcGxlLCBjaWZyYXMsIHRhcmpldGF9IGZyb20gXCIuLi8uLi9yZWN1cnNvcy9qcy9oZXJyYW1pZW50YXMvaW50ZXJmYXouanNcIlxuXG50ZXh0b0VqZW1wbG8gPSBGaWxlQXR0YWNobWVudChcImRhdGEuY3N2XCIpLnRleHQoKVxuXG4vLyBMb3MgZGF0b3M6IGVsIENTViBzdWJpZG8gbywgc2kgbm8gaGF5LCBlbCBkZSBlamVtcGxvLiBMb3MgZXJyb3JlcyBzZSBndWFyZGFuIHBhcmEgbW9zdHJhcmxvcy5cbmNhcmdhID0ge1xuICB0cnkge1xuICAgIGNvbnN0IHRleHRvID0gYXJjaGl2byA/IGF3YWl0IGFyY2hpdm8udGV4dCgpIDogdGV4dG9FamVtcGxvO1xuICAgIGNvbnN0IGRhdG9zID0gbGVlckNTVih0ZXh0byksIHRpcG9zID0gdGlwb3NDb2x1bW5hcyhkYXRvcyk7XG4gICAgcmV0dXJuIHtvazogdHJ1ZSwgdGlwb3MsIHJlZ2lzdHJvczogYVJlZ2lzdHJvcyhkYXRvcywgdGlwb3MpLCBub21icmU6IGFyY2hpdm8gPyBhcmNoaXZvLm5hbWUgOiBudWxsfTtcbiAgfSBjYXRjaCAoZXJyb3IpIHtcbiAgICByZXR1cm4ge29rOiBmYWxzZSwgZXJyb3I6IGVycm9yLm1lc3NhZ2V9O1xuICB9XG59XG5cbnRhYmxhID0gY2FyZ2Eub2sgPyB0YWJsYU1hZ25pdHVkKGNhcmdhLnJlZ2lzdHJvcykgOiBudWxsXG5zZW5zaWJsZXMgPSBjYXJnYS5vayA/IGludGVydmFsb3NQcm90ZWNjaW9uKHRhYmxhLCB7bk1pbiwgcSwgcH0pIDogW11cbmNhbmRpZGF0YXMgPSBjYXJnYS5vayA/IGNhbmRpZGF0YXNTZWN1bmRhcmlhcyh0YWJsYSwgc2Vuc2libGVzKSA6IFtdXG5cbi8vIExhcyBjYXNpbGxhcyBtYXJjYWRhcyBzb2JyZXZpdmVuIGN1YW5kbyBjYW1iaWFuIGxhcyBjYW5kaWRhdGFzIChubyBlcyByZWFjdGl2byBhIHByb3DDs3NpdG8pXG5tZW1vcmlhID0gKHttYXJjYWRhczogW119KVxuXG5zdXByaW1pZGFzID0gW1xuICAuLi5zZW5zaWJsZXMubWFwKChzKSA9PiAoe2ZpbGE6IHMuZmlsYSwgY29sdW1uYTogcy5jb2x1bW5hLCB0aXBvOiBcInByaW1hcmlhXCJ9KSksXG4gIC4uLmNhbmRpZGF0YXMuZmlsdGVyKChjKSA9PiBzZWN1bmRhcmlhcy5pbmNsdWRlcyhjLmNsYXZlKSlcbiAgICAgICAgICAgICAgIC5tYXAoKGMpID0+ICh7ZmlsYTogYy5maWxhLCBjb2x1bW5hOiBjLmNvbHVtbmEsIHRpcG86IFwic2VjdW5kYXJpYVwifSkpXG5dXG5cbmNhbGN1bG8gPSB7XG4gIGlmICghY2FyZ2Eub2spIHJldHVybiBudWxsO1xuICB0cnkge1xuICAgIGNvbnN0IGRpYWcgPSBkaWFnbm9zdGljbyhzZW5zaWJsZXMsIGludGVydmFsb3NGYWN0aWJpbGlkYWQodGFibGEsIHN1cHJpbWlkYXMpKTtcbiAgICByZXR1cm4ge29rOiB0cnVlLCBkaWFnLCByZXN1bWVuOiByZXN1bWVuKGRpYWcsIHN1cHJpbWlkYXMsIHRhYmxhKX07XG4gIH0gY2F0Y2ggKGVycm9yKSB7XG4gICAgcmV0dXJuIHtvazogZmFsc2UsIGVycm9yOiBlcnJvci5tZXNzYWdlfTtcbiAgfVxufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0yIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIGFyY2hpdm8gPSBzZWxlY3RvckFyY2hpdm8oe1xuICBldGlxdWV0YTogXCJUdXMgZGF0b3MgKENTVilcIixcbiAgYXl1ZGE6IFwiVW5hIGZpbGEgcG9yIHVuaWRhZCAoZW1wcmVzYSwgcGVyc29uYeKApiksIG5vIGxhIHRhYmxhIHlhIGFncmVnYWRhLiBUcmVzIGNvbHVtbmFzOiBkb3MgXCIgK1xuICAgICAgICAgXCJjYXRlZ8OzcmljYXMgKHRleHRvKSB5IHVuYSBudW3DqXJpY2EgKHNpbiBuZWdhdGl2b3MpLiBVbmEgY29sdW1uYSBsbGFtYWRhIGlkIHNlIGlnbm9yYS4gXCIgK1xuICAgICAgICAgXCJTZXBhcmFkb3I6IGNvbWEgbyBwdW50byB5IGNvbWEuXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjYXJnYS5va1xuICA/IGgoXCJwXCIsIHtjbGFzczogXCJzZGMtZGV0ZWN0YWRhc1wifSxcbiAgICAgIGgoXCJzdHJvbmdcIiwge30sIGNhcmdhLm5vbWJyZSA/PyBcIkRhdG9zIGRlIGVqZW1wbG9cIiksIGgoXCJiclwiKSxcbiAgICAgIGBGaWxhczogJHtjYXJnYS50aXBvcy5jYXRlZ29yaWNhc1swXX0gwrcgQ29sdW1uYXM6ICR7Y2FyZ2EudGlwb3MuY2F0ZWdvcmljYXNbMV19IMK3IGAgK1xuICAgICAgYFZhbG9yOiAke2NhcmdhLnRpcG9zLm51bWVyaWNhfSAoJHtudW0oY2FyZ2EucmVnaXN0cm9zLmxlbmd0aCl9IHJlZ2lzdHJvcylgKVxuICA6IGF2aXNvKGNhcmdhLmVycm9yKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIG5NaW4gPSBudW1lcm8oe2V0aXF1ZXRhOiBcIkZyZWN1ZW5jaWEgbcOtbmltYSAobilcIiwgdmFsb3I6IDN9KVxudmlld29mIHEgPSBkZXNsaXphZG9yKHtldGlxdWV0YTogXCJJbnRlcnZhbG8gZGUgbGEgcmVnbGEgZGUgZnJlY3VlbmNpYSAocSlcIiwgdmFsb3I6IDEwLCBtaW46IDAsIG1heDogNTAsIHN1ZmlqbzogXCIgJVwifSlcbnZpZXdvZiBwID0gZGVzbGl6YWRvcih7ZXRpcXVldGE6IFwiUmVnbGEgcCUgKHApXCIsIHZhbG9yOiAyMCwgbWluOiAwLCBtYXg6IDEwMH0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2Ygc2VjdW5kYXJpYXMgPSB7XG4gIGNvbnN0IHZpZ2VudGVzID0gbWVtb3JpYS5tYXJjYWRhcy5maWx0ZXIoKGspID0+IGNhbmRpZGF0YXMuc29tZSgoYykgPT4gYy5jbGF2ZSA9PT0gaykpO1xuICBjb25zdCBjb250cm9sID0gY2FzaWxsYXMoe1xuICAgIGV0aXF1ZXRhOiBcIlN1cHJlc2nDs24gc2VjdW5kYXJpYVwiLCBvcGNpb25lczogY2FuZGlkYXRhcywgbWFyY2FkYXM6IHZpZ2VudGVzLFxuICAgIGF5dWRhOiBcIk1hcmNhIGNlbGRhcyBwYXJhIG9jdWx0YXJsYXMgdGFtYmnDqW4geSBtaXJhIGVsIGRpYWduw7NzdGljby5cIixcbiAgICB2YWNpbzogXCJObyBoYXkgY2VsZGFzIHF1ZSBzZSBwdWVkYW4gYcOxYWRpci5cIlxuICB9KTtcbiAgY29udHJvbC5hZGRFdmVudExpc3RlbmVyKFwiaW5wdXRcIiwgKCkgPT4geyBtZW1vcmlhLm1hcmNhZGFzID0gY29udHJvbC52YWx1ZTsgfSk7XG4gIHJldHVybiBjb250cm9sO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC02IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiIWNhcmdhLm9rID8gYXZpc28oY2FyZ2EuZXJyb3IpXG4gIDogaChcImRpdlwiLCB7Y2xhc3M6IFwiaGVyci1kZXNwbGF6YWJsZVwifSxcbiAgICAgIGgoXCJwXCIsIHtjbGFzczogXCJzbWFsbFwifSxcbiAgICAgICAgYCR7bnVtKGNhcmdhLnJlZ2lzdHJvcy5sZW5ndGgpfSByZWdpc3Ryb3MgJHtjYXJnYS5ub21icmUgPyBgZGUgJHtjYXJnYS5ub21icmV9YCA6IFwiZGUgZWplbXBsb1wifS4gYCArXG4gICAgICAgIFwiQ2FkYSBmaWxhIGVzIHVuYSB1bmlkYWQgeSBzdSB2YWxvciBzdW1hIGVuIHVuYSBjZWxkYSBkZSBsYSB0YWJsYS5cIiksXG4gICAgICB0YWJsYVNpbXBsZShbXG4gICAgICAgIHt0aXR1bG86IGNhcmdhLnRpcG9zLmNhdGVnb3JpY2FzWzBdLCB2YWxvcjogKHIpID0+IHIuZmlsYX0sXG4gICAgICAgIHt0aXR1bG86IGNhcmdhLnRpcG9zLmNhdGVnb3JpY2FzWzFdLCB2YWxvcjogKHIpID0+IHIuY29sdW1uYX0sXG4gICAgICAgIHt0aXR1bG86IGNhcmdhLnRpcG9zLm51bWVyaWNhLCB2YWxvcjogKHIpID0+IG51bShyLnZhbG9yKSwgY2xhc2U6IFwidGV4dC1lbmRcIn1cbiAgICAgIF0sIGNhcmdhLnJlZ2lzdHJvcykpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjYXJnYS5vayA/IHRhYmxhQ3J1emFkYSh0YWJsYSwge2NvbnRlbmlkbzogKGYsIGMpID0+IG51bSh0YWJsYS52YWxvcihmLCBjKSl9KSA6IGF2aXNvKGNhcmdhLmVycm9yKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiY2FyZ2Eub2tcbiAgPyB0YWJsYUNydXphZGEoe1xuICAgICAgZmlsYXM6IHRhYmxhLmZpbGFzLCBjb2x1bW5hczogdGFibGEuY29sdW1uYXMsIHRvdGFsOiBjYXJnYS5yZWdpc3Ryb3MubGVuZ3RoLFxuICAgICAgdG90YWxGaWxhOiAoZikgPT4gdGFibGEuY29sdW1uYXMucmVkdWNlKChzLCBjKSA9PiBzICsgdGFibGEuZnJlY3VlbmNpYShmLCBjKSwgMCksXG4gICAgICB0b3RhbENvbHVtbmE6IChjKSA9PiB0YWJsYS5maWxhcy5yZWR1Y2UoKHMsIGYpID0+IHMgKyB0YWJsYS5mcmVjdWVuY2lhKGYsIGMpLCAwKVxuICAgIH0sIHtjb250ZW5pZG86IChmLCBjKSA9PiBudW0odGFibGEuZnJlY3VlbmNpYShmLCBjKSl9KVxuICA6IGF2aXNvKGNhcmdhLmVycm9yKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiIWNhcmdhLm9rID8gYXZpc28oY2FyZ2EuZXJyb3IpXG4gIDogc2Vuc2libGVzLmxlbmd0aCA9PT0gMCA/IGF2aXNvKFwiTm8gaGF5IGNlbGRhcyBzZW5zaWJsZXMgY29uIGVzdG9zIHBhcsOhbWV0cm9zLlwiLCBcImluZm9cIilcbiAgOiB0YWJsYVNpbXBsZShbXG4gICAgICB7dGl0dWxvOiBcIkNlbGRhXCIsIHZhbG9yOiAocykgPT4gYCR7cy5maWxhfSDCtyAke3MuY29sdW1uYX1gfSxcbiAgICAgIHt0aXR1bG86IFwiVmFsb3JcIiwgdmFsb3I6IChzKSA9PiBudW0ocy52YWxvciksIGNsYXNlOiBcInRleHQtZW5kXCJ9LFxuICAgICAge3RpdHVsbzogXCJSZWdsYVwiLCB2YWxvcjogKHMpID0+IHMucmVnbGF9LFxuICAgICAge3RpdHVsbzogXCJJbnRlcnZhbG8gZGUgcHJvdGVjY2nDs25cIiwgdmFsb3I6IChzKSA9PiBpbnRlcnZhbG8ocy5pbmZlcmlvciwgcy5zdXBlcmlvcil9XG4gICAgXSwgc2Vuc2libGVzKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgaWYgKCFjYXJnYS5vaykgcmV0dXJuIGF2aXNvKGNhcmdhLmVycm9yKTtcbiAgaWYgKCFjYWxjdWxvLm9rKSByZXR1cm4gYXZpc28oY2FsY3Vsby5lcnJvcik7XG4gIGNvbnN0IHRpcG8gPSBuZXcgTWFwKHN1cHJpbWlkYXMubWFwKChzKSA9PiBbYCR7cy5maWxhfVxcdTAwMDAke3MuY29sdW1uYX1gLCBzLnRpcG9dKSk7XG4gIGNvbnN0IG1hcmNhID0gKGYsIGMpID0+IHRpcG8uZ2V0KGAke2Z9XFx1MDAwMCR7Y31gKTtcbiAgY29uc3QgcHVibGljYWRhID0gdGFibGFDcnV6YWRhKHRhYmxhLCB7XG4gICAgY29udGVuaWRvOiAoZiwgYykgPT4gKG1hcmNhKGYsIGMpID8gXCJ4XCIgOiBudW0odGFibGEudmFsb3IoZiwgYykpKSxcbiAgICBjbGFzZTogKGYsIGMpID0+ICh7cHJpbWFyaWE6IFwic2RjLXByaW1hcmlhXCIsIHNlY3VuZGFyaWE6IFwic2RjLXNlY3VuZGFyaWFcIn0pW21hcmNhKGYsIGMpXVxuICB9KTtcbiAgY29uc3QgZGlhZyA9IGNhbGN1bG8uZGlhZy5sZW5ndGggPT09IDBcbiAgICA/IGF2aXNvKFwiTm8gaGF5IGNlbGRhcyBzZW5zaWJsZXMgY29uIGVzdG9zIHBhcsOhbWV0cm9zLlwiLCBcImluZm9cIilcbiAgICA6IHRhYmxhU2ltcGxlKFtcbiAgICAgICAge3RpdHVsbzogXCJDZWxkYVwiLCB2YWxvcjogKGQpID0+IGAke2QuZmlsYX0gwrcgJHtkLmNvbHVtbmF9YH0sXG4gICAgICAgIHt0aXR1bG86IFwiUHJvdGVjY2nDs25cIiwgdmFsb3I6IChkKSA9PiBpbnRlcnZhbG8oZC5pbmZlcmlvciwgZC5zdXBlcmlvcil9LFxuICAgICAgICB7dGl0dWxvOiBcIkZhY3RpYmlsaWRhZFwiLCB2YWxvcjogKGQpID0+IGludGVydmFsbyhkLm1pbmltbywgZC5tYXhpbW8pfSxcbiAgICAgICAge3RpdHVsbzogXCLCv1Byb3RlZ2lkYT9cIiwgdmFsb3I6IChkKSA9PiAoZC5wcm90ZWdpZGEgPyBcIlPDrVwiIDogXCJOb1wiKX1cbiAgICAgIF0sIGNhbGN1bG8uZGlhZyk7XG4gIGNvbnN0IHIgPSBjYWxjdWxvLnJlc3VtZW47XG4gIHJldHVybiBoKFwiZGl2XCIsIHt9LFxuICAgIGNpZnJhcyhbXG4gICAgICB7dGl0dWxvOiBcIkNlbGRhcyBwcm90ZWdpZGFzXCIsIHZhbG9yOiBgJHtyLnByb3RlZ2lkYXN9IGRlICR7ci5zZW5zaWJsZXN9YH0sXG4gICAgICB7dGl0dWxvOiBcIkNlbGRhcyBzdXByaW1pZGFzXCIsIHZhbG9yOiBudW0oci5zdXByaW1pZGFzKX0sXG4gICAgICB7dGl0dWxvOiBcIlZhbG9yIG9jdWx0b1wiLCB2YWxvcjogbnVtKHIudmFsb3JPY3VsdG8pfVxuICAgIF0pLFxuICAgIGgoXCJkaXZcIiwge2NsYXNzOiBcInJvdyBnLTNcIn0sXG4gICAgICBoKFwiZGl2XCIsIHtjbGFzczogXCJjb2wtbGctNVwifSwgdGFyamV0YShcIlRhYmxhIHB1YmxpY2FkYVwiLCBwdWJsaWNhZGEsXG4gICAgICAgIGgoXCJwXCIsIHtjbGFzczogXCJzbWFsbCBzZGMtbGV5ZW5kYSBtYi0wXCJ9LCBcIlJvam86IHN1cHJlc2nDs24gcHJpbWFyaWEgwrcgQW1hcmlsbG86IHN1cHJlc2nDs24gc2VjdW5kYXJpYVwiKSkpLFxuICAgICAgaChcImRpdlwiLCB7Y2xhc3M6IFwiY29sLWxnLTdcIn0sIHRhcmpldGEoXCJEaWFnbsOzc3RpY29cIiwgZGlhZykpKSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2FyY2hpdm8nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbk1pbicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdxJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3AnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2VjdW5kYXJpYXMnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../herramientas/proteccion-de-tablas-estadisticas";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alternar modo oscuro");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alternar modo oscuro");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/thisisjosepablo\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 José Pablo Soriano Torres</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="../../biblioteca/index.html" class="exlibris-pie">Ex libris de José Pablo Soriano Torres</a></p>
+</div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
