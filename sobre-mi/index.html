@@ -172,6 +172,28 @@ ul.task-list li input[type="checkbox"] {
   
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-certificaciones .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-entidad','listing-fecha','listing-credencial','listing-logo','listing-description','listing-aptitudes',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-entidad","listing-fecha","listing-credencial","listing-logo","listing-description","listing-aptitudes"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-certificaciones'] = new List('listing-certificaciones', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
     const listingTargetEl = window.document.querySelector('#listing-idiomas .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
@@ -506,6 +528,7 @@ window.Quarto = {
   <li><a href="#formación" id="toc-formación" class="nav-link" data-scroll-target="#formación">Formación</a></li>
   <li><a href="#proyectos" id="toc-proyectos" class="nav-link" data-scroll-target="#proyectos">Proyectos</a></li>
   <li><a href="#publicaciones" id="toc-publicaciones" class="nav-link" data-scroll-target="#publicaciones">Publicaciones</a></li>
+  <li><a href="#licencias-y-certificaciones" id="toc-licencias-y-certificaciones" class="nav-link" data-scroll-target="#licencias-y-certificaciones">Licencias y certificaciones</a></li>
   <li><a href="#idiomas" id="toc-idiomas" class="nav-link" data-scroll-target="#idiomas">Idiomas</a></li>
   <li><a href="#reconocimientos-y-premios" id="toc-reconocimientos-y-premios" class="nav-link" data-scroll-target="#reconocimientos-y-premios">Reconocimientos y premios</a></li>
   </ul>
@@ -746,7 +769,7 @@ window.Quarto = {
 
 <div class="list perfil-lista">
 
-  <div class="perfil-entrada " data-index="0" data-categories="U2lzdGVtYSUyMGRlJTIwcmVjb21lbmRhY2klQzMlQjNuJTJDUHJvZHVjdG8lMjBkaWdpdGFsJTJDQ29tdW5pZGFkJTJDUnVubmluZw==" data-listing-file-modified-sort="1796921829020" data-listing-reading-time-sort="2" data-listing-word-count-sort="201">
+  <div class="perfil-entrada " data-index="0" data-categories="U2lzdGVtYSUyMGRlJTIwcmVjb21lbmRhY2klQzMlQjNuJTJDUHJvZHVjdG8lMjBkaWdpdGFsJTJDQ29tdW5pZGFkJTJDUnVubmluZw==" data-listing-file-modified-sort="1797334132594" data-listing-reading-time-sort="2" data-listing-word-count-sort="201">
     
       <img class="perfil-logo" src="../sobre-mi/proyectos/radar-de-carreras/../../imagenes/logos/radar.webp" alt="" loading="lazy">
     
@@ -770,7 +793,7 @@ window.Quarto = {
     </div>
   </div>
 
-  <div class="perfil-entrada sin-logo" data-index="1" data-categories="UHl0aG9uJTJDTGFuZ0NoYWluJTJDQ2hyb21hREIlMkNMTE0=" data-listing-date-sort="1789948800000" data-listing-file-modified-sort="1796921829020" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="122">
+  <div class="perfil-entrada sin-logo" data-index="1" data-categories="UHl0aG9uJTJDTGFuZ0NoYWluJTJDQ2hyb21hREIlMkNMTE0=" data-listing-date-sort="1789948800000" data-listing-file-modified-sort="1797334132594" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="122">
     
     <div class="perfil-entrada-cuerpo">
       <div class="perfil-entrada-titulo listing-title"><a href="../sobre-mi/proyectos/rag-langchain/index.html">Sistema RAG con LangChain</a></div>
@@ -792,7 +815,7 @@ window.Quarto = {
     </div>
   </div>
 
-  <div class="perfil-entrada sin-logo" data-index="2" data-categories="UHl0aG9uJTJDUG9ldHJ5JTJDSW52ZXN0aWdhY2klQzMlQjNu" data-listing-date-sort="1785369600000" data-listing-file-modified-sort="1796921829020" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="64">
+  <div class="perfil-entrada sin-logo" data-index="2" data-categories="UHl0aG9uJTJDUG9ldHJ5JTJDSW52ZXN0aWdhY2klQzMlQjNu" data-listing-date-sort="1785369600000" data-listing-file-modified-sort="1797334132594" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="64">
     
     <div class="perfil-entrada-cuerpo">
       <div class="perfil-entrada-titulo listing-title"><a href="../sobre-mi/proyectos/papers2code/index.html">Papers2Code</a></div>
@@ -866,6 +889,29 @@ window.Quarto = {
 <div class="listing-no-matching d-none">No hay resultados</div>
 </div>
 <p><a href="https://orcid.org/0009-0008-3150-2528" class="perfil-ver-todo">Ver todas mis publicaciones en ORCID →</a></p>
+</section>
+<section id="licencias-y-certificaciones" class="level2 perfil-card">
+<h2 class="anchored" data-anchor-id="licencias-y-certificaciones">Licencias y certificaciones</h2>
+<div id="listing-certificaciones" class="quarto-listing quarto-listing-container-custom">
+
+<div class="list perfil-lista" id="certificaciones-lista">
+
+  <div class="perfil-entrada  " data-index="0">
+    <img class="perfil-logo" src="imagenes/logos/ibm-quantum-basics.webp" alt="" loading="lazy">
+    <div class="perfil-entrada-cuerpo">
+      <div class="perfil-entrada-titulo listing-title">Basics of Quantum Information</div>
+      <div class="perfil-entrada-entidad">IBM</div>
+      <div class="perfil-entrada-meta">Expedición: dic. 2026</div>
+      
+      <p class="perfil-entrada-texto">Curso de IBM Quantum (nivel Foundational) sobre los fundamentos de la información cuántica.</p>
+      <div class="perfil-aptitudes"><i class="bi bi-gem"></i> <strong>Aptitudes:</strong> Computación cuántica · Información cuántica</div>
+      <div class="perfil-botones-entrada"><a class="btn perfil-boton-sec" href="https://www.credly.com/badges/266cf848-ee0d-4c70-a9e8-85b77f8888a0" target="_blank" rel="noopener">Mostrar credencial <i class="bi bi-box-arrow-up-right"></i></a></div>
+    </div>
+  </div>
+</div>
+
+<div class="listing-no-matching d-none">No hay resultados</div>
+</div>
 </section>
 <section id="idiomas" class="level2 perfil-card">
 <h2 class="anchored" data-anchor-id="idiomas">Idiomas</h2>

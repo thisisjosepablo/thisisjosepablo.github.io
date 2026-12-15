@@ -289,6 +289,42 @@ img.perfil-logo {
   margin-bottom: 0;
 }
 
+/* Licencias y certificaciones: las que pasan de 3 quedan plegadas tras "Mostrar N más",
+   con el mismo aspecto que el enlace "Mostrar todos los proyectos" */
+.perfil-lista.plegada > .perfil-extra {
+  display: none;
+}
+
+.perfil-mas {
+  display: block;
+  width: calc(100% + 3rem);
+  margin: 0 -1.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-top: 1px solid var(--sendero-border);
+  background: none;
+  color: var(--sendero-primary);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.perfil-mas[hidden] {
+  display: none;
+}
+
+.perfil-mas::after {
+  content: " ↓";
+}
+
+.perfil-mas[aria-expanded="true"]::after {
+  content: " ↑";
+}
+
+.perfil-mas:hover {
+  text-decoration: underline;
+}
+
 /* Publicaciones: autores (tu nombre en negrita), DOI y acceso abierto */
 .perfil-autores {
   line-height: 1.45;
