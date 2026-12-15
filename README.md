@@ -18,7 +18,7 @@ Todo se hace desde la terminal, en la carpeta de la web:
 | Crear una herramienta interactiva (JavaScript en el navegador) | `./web herramienta "Título"` |
 | Añadir un libro | `./web libro` (pregunta los datos y descarga la portada) |
 | Cambiar la portada de un libro | pegar su URL en `image:` de `libros.yml` y `./web portadas` |
-| Actualizar trayectoria, formación… | `./web editar trayectoria` (o `formacion`, `publicaciones`, `idiomas`, `reconocimientos`, `libros`) |
+| Actualizar trayectoria, formación… | `./web editar trayectoria` (o `formacion`, `certificaciones`, `publicaciones`, `idiomas`, `reconocimientos`, `libros`) |
 | Comprobar que todo compila | `./web comprobar` (con la vista previa cerrada) |
 | **Publicar** | `./web publicar "Mensaje opcional"` |
 
@@ -43,7 +43,7 @@ personal_website/
 │
 ├── sobre-mi/
 │   ├── index.qmd           ← la página (perfil)
-│   ├── datos/              ← ✏️ trayectoria.yml · formacion.yml · publicaciones.yml · idiomas.yml · reconocimientos.yml
+│   ├── datos/              ← ✏️ trayectoria.yml · formacion.yml · certificaciones.yml · publicaciones.yml · idiomas.yml · reconocimientos.yml
 │   ├── proyectos/          ← ✏️ un proyecto por carpeta: proyectos/<nombre>/index.qmd
 │   └── imagenes/           ← imágenes de la sección (portada de la sierra, logos…)
 │
