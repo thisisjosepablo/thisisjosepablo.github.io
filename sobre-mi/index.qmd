@@ -24,6 +24,10 @@ listing:
     contents: datos/publicaciones.yml
     template: ../_sistema/plantillas/perfil-entrada.ejs
     sort: false
+  - id: certificaciones
+    contents: datos/certificaciones.yml
+    template: ../_sistema/plantillas/perfil-certificaciones.ejs
+    sort: false
   - id: idiomas
     contents: datos/idiomas.yml
     template: ../_sistema/plantillas/perfil-idiomas.ejs
@@ -101,6 +105,13 @@ Hoy soy investigador en la Universidad de Jaén, en un proyecto sobre modelos de
 :::
 
 [Ver todas mis publicaciones en ORCID →](https://orcid.org/0009-0008-3150-2528){.perfil-ver-todo}
+:::
+
+::: {.perfil-card}
+## Licencias y certificaciones
+
+::: {#certificaciones}
+:::
 :::
 
 ::: {.perfil-card}

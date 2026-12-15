@@ -1,0 +1,21 @@
+# Licencias y certificaciones (cursos, insignias…), de la más reciente a la más antigua.
+# Van aparte de la Formación para que los títulos (grado, máster) no queden tapados.
+# La tarjeta muestra las 3 primeras; el resto queda plegado tras "Mostrar N más".
+# Campos:
+#   title:       nombre del curso o certificación
+#   entidad:     quién la expide (IBM, Google, Coursera…)
+#   fecha:       fecha de expedición, "AAAA-MM" (o "AAAA")
+#   caduca:      opcional, "AAAA-MM" si la credencial vence
+#   id:          opcional, ID de la credencial
+#   credencial:  enlace para verificarla (Credly, Coursera…); añade el botón "Mostrar credencial"
+#   logo:        insignia o logo (ruta desde sobre-mi/); siglas: texto si no hay logo
+#   description: breve descripción (opcional)
+#   aptitudes:   lista de habilidades (opcional)
+
+- title: "Basics of Quantum Information"
+  entidad: "IBM"
+  fecha: "2026-12"
+  credencial: https://www.credly.com/badges/266cf848-ee0d-4c70-a9e8-85b77f8888a0
+  logo: imagenes/logos/ibm-quantum-basics.webp
+  description: "Curso de IBM Quantum (nivel Foundational) sobre los fundamentos de la información cuántica."
+  aptitudes: [Computación cuántica, Información cuántica]

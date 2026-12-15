@@ -12,7 +12,7 @@
   ./web libro                       añade un libro a la Biblioteca (pregunta los datos)
   ./web portadas                    descarga las portadas de libros que aún son enlaces
   ./web editar <qué>                abre un archivo de datos: trayectoria, formacion,
-                                    publicaciones, idiomas, reconocimientos, libros
+                                    certificaciones, publicaciones, idiomas, reconocimientos, libros
   ./web comprobar                   compila la web entera para ver que no hay errores
   ./web publicar ["mensaje"]        guarda los cambios y los sube: la web se publica sola
 
@@ -41,6 +41,7 @@ HOY = dt.date.today()
 DATOS = {
     "trayectoria": "sobre-mi/datos/trayectoria.yml",
     "formacion": "sobre-mi/datos/formacion.yml",
+    "certificaciones": "sobre-mi/datos/certificaciones.yml",
     "publicaciones": "sobre-mi/datos/publicaciones.yml",
     "idiomas": "sobre-mi/datos/idiomas.yml",
     "reconocimientos": "sobre-mi/datos/reconocimientos.yml",

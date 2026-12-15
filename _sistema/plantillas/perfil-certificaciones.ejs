@@ -1,0 +1,59 @@
+```{=html}
+<%
+  // Licencias y certificaciones al estilo LinkedIn. Se ven las VISIBLES primeras; el resto queda
+  // plegado tras un botón "Mostrar N más" (sin JavaScript se ven todas).
+  const VISIBLES = 3;
+  const MESES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."];
+  const fecha = (s) => {
+    const m = /^(\d{4})(?:-(\d{1,2}))?$/.exec(String(s ?? "").trim());
+    if (!m) return s ?? "";
+    return m[2] ? `${MESES[+m[2] - 1]} ${m[1]}` : m[1];
+  };
+  const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const entrada = (item, extra) => {
+    const logo = item.logo
+      ? `<img class="perfil-logo" src="${esc(item.logo)}" alt="" loading="lazy">`
+      : item.siglas ? `<div class="perfil-logo perfil-siglas" aria-hidden="true">${esc(item.siglas)}</div>` : "";
+    const meta = [item.fecha ? `Expedición: ${fecha(item.fecha)}` : "", item.caduca ? `Vencimiento: ${fecha(item.caduca)}` : ""]
+      .filter(Boolean).join(" · ");
+    return `
+  <div class="perfil-entrada ${logo ? "" : "sin-logo"} ${extra ? "perfil-extra" : ""}" ${metadataAttrs(item)}>
+    ${logo}
+    <div class="perfil-entrada-cuerpo">
+      <div class="perfil-entrada-titulo listing-title">${esc(item.title)}</div>
+      ${item.entidad ? `<div class="perfil-entrada-entidad">${esc(item.entidad)}</div>` : ""}
+      ${meta ? `<div class="perfil-entrada-meta">${meta}</div>` : ""}
+      ${item.id ? `<div class="perfil-entrada-meta">ID de la credencial: ${esc(item.id)}</div>` : ""}
+      ${item.description ? `<p class="perfil-entrada-texto">${esc(item.description)}</p>` : ""}
+      ${item.aptitudes && item.aptitudes.length
+        ? `<div class="perfil-aptitudes"><i class="bi bi-gem"></i> <strong>Aptitudes:</strong> ${item.aptitudes.map(esc).join(" · ")}</div>` : ""}
+      ${item.credencial
+        ? `<div class="perfil-botones-entrada"><a class="btn perfil-boton-sec" href="${esc(item.credencial)}" target="_blank" rel="noopener">Mostrar credencial <i class="bi bi-box-arrow-up-right"></i></a></div>` : ""}
+    </div>
+  </div>`;
+  };
+  const resto = items.length - VISIBLES;
+%>
+<div class="list perfil-lista" id="certificaciones-lista">
+<% items.forEach((item, i) => { %><%= entrada(item, i >= VISIBLES) %><% }) %>
+</div>
+<% if (resto > 0) { %>
+<button type="button" class="perfil-mas" aria-controls="certificaciones-lista" aria-expanded="false" hidden
+  data-cerrado="Mostrar <%= resto %> <%= resto === 1 ? 'certificación más' : 'certificaciones más' %>" data-abierto="Mostrar menos"></button>
+<script>
+  (function () {
+    var boton = document.querySelector(".perfil-mas[aria-controls='certificaciones-lista']");
+    var lista = document.getElementById("certificaciones-lista");
+    if (!boton || !lista) return;
+    function pintar(abierto) {
+      lista.classList.toggle("plegada", !abierto);
+      boton.setAttribute("aria-expanded", abierto);
+      boton.textContent = boton.dataset[abierto ? "abierto" : "cerrado"];
+    }
+    boton.hidden = false;
+    pintar(false);
+    boton.addEventListener("click", function () { pintar(boton.getAttribute("aria-expanded") !== "true"); });
+  })();
+</script>
+<% } %>
+```
