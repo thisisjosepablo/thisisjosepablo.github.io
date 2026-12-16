@@ -2,6 +2,9 @@
 title: "Anexo 22: la primera norma GMP europea sobre inteligencia artificial"
 description: "Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 4
 categories: [IA, regulación, salud]
 ---
 

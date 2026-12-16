@@ -2,7 +2,7 @@
 """Herramienta para gestionar la web desde la terminal.
 
   ./web ver                         abre la vista previa en el navegador
-  ./web nota "Título"               crea una nota nueva
+  ./web nota "Título"               crea una nota nueva (--grupo Vivencias, --serie "Nombre")
   ./web aventura "Título"           crea una aventura nueva (con su carpeta de fotos)
                                     con --secreta, una aventura que se abre resolviendo un acertijo
   ./web fotos <carpeta>             prepara las fotos de una aventura (quita GPS, optimiza)
@@ -96,7 +96,30 @@ def ver(_):
     os.execvp("quarto", ["quarto", "preview"])
 
 
+def grupos_notas():
+    """Grupos de las notas (los botones de la lista), definidos en notas/index.qmd."""
+    m = re.search(r"^ *grupos: *\[(.*?)\]", (RAIZ / "notas/index.qmd").read_text(), re.M)
+    return [g.strip(" \"'") for g in m.group(1).split(",")] if m else []
+
+
+def siguiente_en_serie(serie):
+    """Posición de una nota nueva al final de la serie (1 si la serie no existe todavía)."""
+    ultimo = 0
+    for qmd in (RAIZ / "notas").glob("20*/*/index.qmd"):
+        cabecera = qmd.read_text().split("\n---", 1)[0]
+        de_la_serie = re.search(r"^serie: *(.+?) *$", cabecera, re.M)
+        orden = re.search(r"^orden: *(\d+)", cabecera, re.M)
+        if de_la_serie and orden and de_la_serie.group(1).strip("\"'") == serie:
+            ultimo = max(ultimo, int(orden.group(1)))
+    return ultimo + 1
+
+
 def nota(a):
+    grupos = grupos_notas()
+    grupo = next((g for g in grupos if g.lower() == a.grupo.lower()), None)
+    if grupos and not grupo:
+        sys.exit(f"No existe el grupo «{a.grupo}». Usa uno de: {', '.join(grupos)} (se definen en notas/index.qmd)")
+    serie = f"serie: {comillas(a.serie)}\norden: {siguiente_en_serie(a.serie)}\n" if a.serie else ""
     carpeta = carpeta_fechada("notas", a.titulo)
     carpeta.mkdir(parents=True)
     etiquetas = ", ".join(e.strip() for e in a.etiquetas.split(",") if e.strip())
@@ -104,7 +127,8 @@ def nota(a):
 title: {comillas(a.titulo)}
 description: "TODO: una línea de resumen."
 date: {HOY:%Y-%m-%d}
-categories: [{etiquetas}]
+grupo: {grupo or a.grupo}
+{serie}categories: [{etiquetas}]
 ---
 
 Escribe aquí la nota.
@@ -559,6 +583,8 @@ def main():
     sub.add_parser("ver", help="vista previa").set_defaults(fn=ver)
     p = sub.add_parser("nota", help="nueva nota")
     p.add_argument("titulo")
+    p.add_argument("--grupo", default="Apuntes", help="Apuntes (por defecto), Vivencias o Curiosidades")
+    p.add_argument("--serie", help="la añade al final de una serie (o empieza una nueva)")
     p.add_argument("--etiquetas", default="", help='separadas por comas: "datos, salud"')
     p.set_defaults(fn=nota)
     p = sub.add_parser("aventura", help="nueva aventura")

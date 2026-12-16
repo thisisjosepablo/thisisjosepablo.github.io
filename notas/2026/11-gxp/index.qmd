@@ -2,6 +2,9 @@
 title: "GxP: la familia de las «buenas prácticas»"
 description: "Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 1
 categories: [regulación, salud, datos]
 ---
 

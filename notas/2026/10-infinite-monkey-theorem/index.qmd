@@ -2,6 +2,7 @@
 title: "Teorema del mono infinito"
 description: "No conocía este 'teorema' y me pareció bastante curioso"
 date: 2026-10-15
+grupo: Curiosidades
 categories: [stuff, mono]
 ---
 

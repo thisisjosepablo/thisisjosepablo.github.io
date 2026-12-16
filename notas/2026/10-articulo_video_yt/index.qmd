@@ -2,6 +2,7 @@
 title: "Usando Manim para estudiar"
 description: "Estudiando un artículo del máster a través de la creación de un vídeo explicativo"
 date: 2026-10-04
+grupo: Apuntes
 categories: [master]
 ---
 

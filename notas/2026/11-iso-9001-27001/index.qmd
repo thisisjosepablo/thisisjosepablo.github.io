@@ -2,6 +2,9 @@
 title: "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información"
 description: "Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 5
 categories: [calidad, seguridad, regulación]
 ---
 

@@ -2,6 +2,9 @@
 title: "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial"
 description: "La primera norma certificable para gestionar la IA de forma responsable dentro de una organización."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 6
 categories: [IA, calidad, regulación]
 ---
 

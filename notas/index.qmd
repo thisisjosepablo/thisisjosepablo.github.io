@@ -8,7 +8,13 @@ listing:
   contents: "20*/*/index.qmd"
   template: ../_sistema/plantillas/notas.ejs
   sort: "date desc"
-  fields: [date, title, description, categories]
+  fields: [date, title, description, categories, grupo, serie, orden]
+  template-params:
+    # Botones de la lista, en este orden. Cada nota lleva uno de ellos en "grupo"
+    grupos: [Apuntes, Vivencias, Curiosidades]
+    # Resumen de cada serie (las notas con el mismo "serie" salen juntas en una entrada)
+    series:
+      "Regulación en salud": "Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud."
   categories: true
   filter-ui: true
   sort-ui: false

@@ -2,6 +2,7 @@
 title: "Participación en CAEPIA 26"
 description: "Comunicación del trabajo sobre calidad y particionamiento de fotografías clínicas."
 date: 2026-11-24
+grupo: Vivencias
 categories: [conferencia, IA, salud, datos]
 ---
 

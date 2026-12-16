@@ -2,6 +2,9 @@
 title: "Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión)"
 description: "Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 3
 categories: [regulación, datos, calidad]
 ---
 

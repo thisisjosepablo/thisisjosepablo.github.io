@@ -2,6 +2,9 @@
 title: "ALCOA++: los diez principios para que un dato sea fiable"
 description: "Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud)."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 2
 categories: [datos, salud, regulación]
 ---
 

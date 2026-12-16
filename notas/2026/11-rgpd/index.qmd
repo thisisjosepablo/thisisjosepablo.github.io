@@ -2,6 +2,9 @@
 title: "RGPD: proteger los datos personales (sobre todo los de salud)"
 description: "Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud."
 date: 2026-11-28
+grupo: Apuntes
+serie: "Regulación en salud"
+orden: 7
 categories: [privacidad, datos, salud, regulación]
 ---
 

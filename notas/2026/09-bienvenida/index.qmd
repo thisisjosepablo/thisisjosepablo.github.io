@@ -2,6 +2,7 @@
 title: "Bienvenida"
 description: "Primera nota: por qué he creado esta web."
 date: 2026-09-24
+grupo: Vivencias
 categories: [personal]
 ---
 

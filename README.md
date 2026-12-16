@@ -10,7 +10,8 @@ Todo se hace desde la terminal, en la carpeta de la web:
 | Quiero… | Orden |
 |---|---|
 | Ver la web mientras edito | `./web ver` |
-| Escribir una nota | `./web nota "Título" --etiquetas "datos, salud"` |
+| Escribir una nota | `./web nota "Título" --grupo Apuntes --etiquetas "datos, salud"` |
+| Añadir una nota a una serie | `./web nota "Título" --serie "Regulación en salud"` |
 | Contar una aventura | `./web aventura "Título" --lugar "Segura de la Sierra"` |
 | Añadir las fotos de una aventura | meterlas en `_originales/` y `./web fotos aventuras/2026/09-nombre` |
 | Esconder una aventura tras un acertijo | `./web aventura "Título" --secreta` y luego `./web acertijo <carpeta> --video <enlace>` |
@@ -73,7 +74,7 @@ personal_website/
 │
 ├── recursos/               ← comunes a toda la web
 │   ├── css/                ← estilos, un archivo por sección (base, inicio, sobre-mi…)
-│   ├── js/                 ← scripts: acertijos y herramientas/interfaz.js (controles de las herramientas)
+│   ├── js/                 ← scripts: acertijos, notas.js (botones y series) y herramientas/interfaz.js (controles)
 │   └── img/                ← logo, favicon, foto de perfil, banner del inicio
 │
 ├── _sistema/               ← motor de la web (rara vez hace falta tocarlo)
@@ -98,6 +99,10 @@ Los ✏️ son los únicos sitios que se editan en el día a día.
 - **Fotos**: nunca se suben los originales. `./web fotos` quita el GPS, las gira, corrige el color y las
   comprime a WebP (máx. 1600 px); además añade la galería a la aventura y activa su portada.
 - **Vídeos**: `{{< video https://youtu.be/ID >}}` en cualquier página.
+- **Notas**: cada una lleva un solo `grupo` (Apuntes, Vivencias o Curiosidades), que es el botón de la lista
+  donde aparece. Si varias tratan del mismo tema, ponles la misma `serie`: salen juntas en una entrada
+  desplegable, por el número de `orden`, y deben tener el mismo `grupo`. Los grupos y el resumen de cada
+  serie se definen en `notas/index.qmd`.
 - **Aventuras secretas**: el acertijo y sus pistas (`::: {.pista}`) van a la vista en `index.qmd`; la crónica
   (`_secreto.md`, que no se sube a git) y el vídeo se publican **cifrados con la respuesta** por `./web acertijo`.
   Cada vez que cambies `_secreto.md`, el vídeo o la respuesta, vuelve a ejecutarlo. La respuesta no se guarda en

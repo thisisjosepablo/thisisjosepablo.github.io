@@ -63,10 +63,155 @@ h3.nota-titulo {
   border-color: var(--sendero-primary);
 }
 
+/* Botones de grupo (Todas, Apuntes, Vivencias…), encima de la lista */
+.notas-grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 1rem 0 0.5rem;
+  border-bottom: 1px solid var(--sendero-border);
+}
+
+.notas-grupos button {
+  padding: 0.5rem 0;
+  margin-bottom: -1px;            /* la línea del activo tapa la del contenedor */
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+}
+
+.notas-grupos button span {
+  font-size: 0.8rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.notas-grupos button:hover {
+  color: var(--sendero-primary);
+}
+
+.notas-grupos button[aria-pressed="true"] {
+  border-bottom-color: var(--sendero-primary);
+  color: var(--sendero-primary);
+  font-weight: 600;
+}
+
+.notas-grupos button:focus-visible {
+  outline: 2px solid var(--sendero-primary);
+  outline-offset: 2px;
+}
+
+/* Buscador de la lista, a la derecha de los botones */
+.quarto-listing:has(> .notas-grupos) .quarto-listing-filter .input-group-text {
+  background: none;               /* en modo oscuro Quarto deja el icono sobre un cuadro blanco */
+  color: inherit;
+}
+
+.quarto-listing:has(> .notas-grupos) .quarto-listing-filter :is(.input-group-text, .form-control) {
+  border-color: var(--sendero-border);
+}
+
+@media (min-width: 768px) {
+  .quarto-listing:has(> .notas-grupos) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .quarto-listing:has(> .notas-grupos) > * {
+    grid-column: 1 / -1;
+  }
+
+  .quarto-listing:has(> .notas-grupos) > .notas-grupos {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+
+  .quarto-listing:has(> .notas-grupos) > .listing-actions-group {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+}
+
+/* Serie: varias notas del mismo tema en una sola entrada, que se despliega en orden de lectura */
+.nota-serie details {
+  margin: 0;
+}
+
+.nota-serie summary {
+  list-style: none;               /* sin el triángulo del navegador: la flecha va junto a la cuenta */
+  cursor: pointer;
+  color: inherit;                 /* Quarto pone los desplegables en gris */
+}
+
+.nota-serie summary::-webkit-details-marker {
+  display: none;
+}
+
+.nota-serie summary:hover .nota-titulo {
+  color: var(--sendero-primary);
+}
+
+.serie-cuenta {
+  font-size: 0.85rem;
+  color: var(--sendero-primary);
+}
+
+.serie-cuenta .bi {
+  display: inline-block;
+  font-size: 0.75rem;
+  transition: transform 0.15s;
+}
+
+.nota-serie details[open] .serie-cuenta .bi {
+  transform: rotate(90deg);
+}
+
+.serie-notas {
+  margin: 1rem 0 0;
+  padding-left: 1.75rem;
+}
+
+.serie-nota {
+  margin-bottom: 0.75rem;
+}
+
+.serie-nota::marker {
+  color: var(--sendero-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.serie-nota a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.serie-nota a:hover {
+  color: var(--sendero-primary);
+}
+
+.serie-nota .nota-resumen {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 575.98px) {
   .nota {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+
+  /* los botones de grupo, en una sola fila: sin la cuenta y algo más juntos */
+  .notas-grupos {
+    gap: 0 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .notas-grupos button span {
+    display: none;
   }
 }
 
