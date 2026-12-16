@@ -113,9 +113,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-autor','listing-image','listing-categories','listing-date','listing-description','listing-rating',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      valueNames: ['listing-title','listing-autor','listing-image','listing-categories','listing-description',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-autor","listing-image","listing-categories","listing-date","listing-description","listing-rating"],
+      searchColumns: ["listing-title","listing-autor","listing-image","listing-categories","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -434,9 +434,10 @@ window.Quarto = {
 
 
 <p><span class="exlibris-cabecera" role="img" aria-label="Ex libris de José Pablo Soriano Torres">Ex libris de José Pablo Soriano Torres</span></p>
-<section id="biblioteca-bajo-construcción" class="level2" style="text-align: center; padding: 2.5rem;  margin: 2rem 0;">
-<h2 class="anchored" data-anchor-id="biblioteca-bajo-construcción">🚧 Biblioteca bajo construcción 🚧</h2>
-</section>
+<!-- El 24 de septiembre de 2026 es el día del primer commit y de la nota de bienvenida -->
+<div class="biblioteca-origen">
+<p><span class="bi bi-cake2" aria-hidden="true"></span> Estantería abierta el <strong>24 de septiembre de 2026</strong>, el día que nació esta web. Solo guarda lo que he ido leyendo desde entonces.</p>
+</div>
 <section id="leyendo-ahora" class="level2">
 <h2 class="anchored" data-anchor-id="leyendo-ahora">📖 Leyendo ahora</h2>
 <div id="listing-leyendo" class="quarto-listing quarto-listing-container-custom">
@@ -468,26 +469,7 @@ window.Quarto = {
 <div id="listing-leidos" class="quarto-listing quarto-listing-container-custom">
 <div class="list books-grid">
 
-  <div class="book-card" data-index="0" data-categories="bGVpZG8=" data-listing-date-sort="1790553600000">
-    
-      <img class="book-cover" src="datos/imgs/reina-roja.webp" alt="Portada de Reina Roja" loading="lazy">
-    
-    <div class="book-body">
-      <div class="book-title listing-title">Reina Roja</div>
-      <div class="book-author">Juan Gómez Jurado</div>
-      
-        <div class="book-rating" title="5/5">★★★★★</div>
-      
-      
-        <div class="book-desc">Engancha la historia y sobretodo el persona principal</div>
-      
-      
-        <div class="book-date listing-date">28 sept 2026</div>
-      
-    </div>
-  </div>
-
-  <div class="book-card" data-index="1" data-categories="bGVpZG8=" data-listing-date-sort="1785196800000">
+  <div class="book-card" data-index="0" data-categories="bGVpZG8=">
     
       <img class="book-cover" src="datos/imgs/patria.webp" alt="Portada de Patria" loading="lazy">
     
@@ -496,76 +478,6 @@ window.Quarto = {
       <div class="book-author">Fernando Aramburu</div>
       
       
-      
-        <div class="book-date listing-date">28 jul 2026</div>
-      
-    </div>
-  </div>
-
-  <div class="book-card" data-index="2" data-categories="bGVpZG8=" data-listing-date-sort="1767225600000">
-    
-      <img class="book-cover" src="datos/imgs/la-asistenta.webp" alt="Portada de La asistenta" loading="lazy">
-    
-    <div class="book-body">
-      <div class="book-title listing-title">La asistenta</div>
-      <div class="book-author">Freida McFadden</div>
-      
-        <div class="book-rating" title="5/5">★★★★★</div>
-      
-      
-      
-        <div class="book-date listing-date">1 ene 2026</div>
-      
-    </div>
-  </div>
-
-  <div class="book-card" data-index="3" data-categories="bGVpZG8=" data-listing-date-sort="1767225600000">
-    
-      <img class="book-cover" src="datos/imgs/el-secreto-de-la-asistenta.webp" alt="Portada de El secreto de la asistenta" loading="lazy">
-    
-    <div class="book-body">
-      <div class="book-title listing-title">El secreto de la asistenta</div>
-      <div class="book-author">Freida McFadden</div>
-      
-        <div class="book-rating" title="4/5">★★★★☆</div>
-      
-      
-      
-        <div class="book-date listing-date">1 ene 2026</div>
-      
-    </div>
-  </div>
-
-  <div class="book-card" data-index="4" data-categories="bGVpZG8=" data-listing-date-sort="1767225600000">
-    
-      <img class="book-cover" src="datos/imgs/la-asistenta-te-vigila.webp" alt="Portada de La asistenta te vigila" loading="lazy">
-    
-    <div class="book-body">
-      <div class="book-title listing-title">La asistenta te vigila</div>
-      <div class="book-author">Freida McFadden</div>
-      
-        <div class="book-rating" title="3/5">★★★☆☆</div>
-      
-      
-      
-        <div class="book-date listing-date">1 ene 2026</div>
-      
-    </div>
-  </div>
-
-  <div class="book-card" data-index="5" data-categories="bGVpZG8=" data-listing-date-sort="1748822400000">
-    
-      <img class="book-cover" src="datos/imgs/habitos-atomicos.webp" alt="Portada de Hábitos atómicos" loading="lazy">
-    
-    <div class="book-body">
-      <div class="book-title listing-title">Hábitos atómicos</div>
-      <div class="book-author">James Clear</div>
-      
-        <div class="book-rating" title="3/5">★★★☆☆</div>
-      
-      
-      
-        <div class="book-date listing-date">2 jun 2025</div>
       
     </div>
   </div>

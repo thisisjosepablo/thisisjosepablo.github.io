@@ -92,9 +92,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-description','listing-categories','listing-grupo','listing-serie','listing-orden',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-website","listing-brand","listing-execute","listing-format","listing-engines","listing-language","listing-author","listing-template-partials","listing-migas","listing-title","listing-description","listing-date","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-resources"],
+      searchColumns: ["listing-project","listing-website","listing-brand","listing-execute","listing-format","listing-engines","listing-language","listing-author","listing-template-partials","listing-migas","listing-title","listing-description","listing-date","listing-grupo","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-resources","listing-serie","listing-orden"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -443,158 +443,70 @@ window.Quarto = {
       <input type="text" class="search form-control" placeholder="Filtro">
     </div>
 </div>
+<div class="notas-grupos" role="group" aria-label="Filtrar las notas por grupo">
+  <button type="button" data-grupo="" aria-pressed="true">Todas <span>12</span></button>
+
+  <button type="button" data-grupo="Apuntes" aria-pressed="false">Apuntes <span>8</span></button>
+
+  <button type="button" data-grupo="Vivencias" aria-pressed="false">Vivencias <span>3</span></button>
+
+  <button type="button" data-grupo="Curiosidades" aria-pressed="false">Curiosidades <span>1</span></button>
+
+</div>
 <div class="list notas-lista">
 
-  <article class="nota" data-index="0" data-categories="ZGF0b3MlMkNzYWx1ZCUyQ3JlZ3VsYWNpJUMzJUIzbg==" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="601">
+  <article class="nota nota-serie" data-index="0" data-grupo="Apuntes" data-categories="cmVndWxhY2klQzMlQjNuJTJDc2FsdWQlMkNkYXRvcyUyQ2NhbGlkYWQlMkNJQSUyQ3NlZ3VyaWRhZCUyQ3ByaXZhY2lkYWQ=">
     <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-alcoa-plus-plus/index.html">ALCOA++: los diez principios para que un dato sea fiable</a></h3>
-      
-        <p class="nota-resumen listing-description">Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud).</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('ZGF0b3M='); return false;">datos</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('c2FsdWQ='); return false;">salud</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-        </div>
-      
-    </div>
+    <details class="nota-cuerpo">
+      <summary>
+        <h3 class="nota-titulo listing-title anchored">Regulación en salud</h3>
+        <p class="nota-resumen">Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud.</p>
+        <span class="serie-cuenta"><i class="bi bi-chevron-right" aria-hidden="true"></i> Serie de 7 notas</span>
+      </summary>
+      <ol class="serie-notas">
+        
+        <li class="serie-nota" value="1" data-etiquetas="cmVndWxhY2klQzMlQjNu c2FsdWQ= ZGF0b3M=">
+          <a href="../notas/2026/11-gxp/index.html">GxP: la familia de las «buenas prácticas»</a>
+          <p class="nota-resumen">Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar.</p>
+        </li>
+        
+        <li class="serie-nota" value="2" data-etiquetas="ZGF0b3M= c2FsdWQ= cmVndWxhY2klQzMlQjNu">
+          <a href="../notas/2026/11-alcoa-plus-plus/index.html">ALCOA++: los diez principios para que un dato sea fiable</a>
+          <p class="nota-resumen">Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud).</p>
+        </li>
+        
+        <li class="serie-nota" value="3" data-etiquetas="cmVndWxhY2klQzMlQjNu ZGF0b3M= Y2FsaWRhZA==">
+          <a href="../notas/2026/11-anexo-11/index.html">Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión)</a>
+          <p class="nota-resumen">Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025.</p>
+        </li>
+        
+        <li class="serie-nota" value="4" data-etiquetas="SUE= cmVndWxhY2klQzMlQjNu c2FsdWQ=">
+          <a href="../notas/2026/11-anexo-22/index.html">Anexo 22: la primera norma GMP europea sobre inteligencia artificial</a>
+          <p class="nota-resumen">Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM.</p>
+        </li>
+        
+        <li class="serie-nota" value="5" data-etiquetas="Y2FsaWRhZA== c2VndXJpZGFk cmVndWxhY2klQzMlQjNu">
+          <a href="../notas/2026/11-iso-9001-27001/index.html">ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información</a>
+          <p class="nota-resumen">Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información.</p>
+        </li>
+        
+        <li class="serie-nota" value="6" data-etiquetas="SUE= Y2FsaWRhZA== cmVndWxhY2klQzMlQjNu">
+          <a href="../notas/2026/11-iso-42001/index.html">ISO/IEC 42001: un sistema de gestión para la inteligencia artificial</a>
+          <p class="nota-resumen">La primera norma certificable para gestionar la IA de forma responsable dentro de una organización.</p>
+        </li>
+        
+        <li class="serie-nota" value="7" data-etiquetas="cHJpdmFjaWRhZA== ZGF0b3M= c2FsdWQ= cmVndWxhY2klQzMlQjNu">
+          <a href="../notas/2026/11-rgpd/index.html">RGPD: proteger los datos personales (sobre todo los de salud)</a>
+          <p class="nota-resumen">Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud.</p>
+        </li>
+        
+      </ol>
+    </details>
+    <!-- Texto de la serie para el buscador de la lista, que solo mira un título y un resumen por entrada -->
+    <span class="listing-description" hidden="">Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud. · GxP: la familia de las «buenas prácticas» · Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar. · regulación · salud · datos · ALCOA++: los diez principios para que un dato sea fiable · Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud). · datos · salud · regulación · Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión) · Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025. · regulación · datos · calidad · Anexo 22: la primera norma GMP europea sobre inteligencia artificial · Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM. · IA · regulación · salud · ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información · Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información. · calidad · seguridad · regulación · ISO/IEC 42001: un sistema de gestión para la inteligencia artificial · La primera norma certificable para gestionar la IA de forma responsable dentro de una organización. · IA · calidad · regulación · RGPD: proteger los datos personales (sobre todo los de salud) · Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud. · privacidad · datos · salud · regulación</span>
   </article>
 
-  <article class="nota" data-index="1" data-categories="cmVndWxhY2klQzMlQjNuJTJDZGF0b3MlMkNjYWxpZGFk" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="690">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-anexo-11/index.html">Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión)</a></h3>
-      
-        <p class="nota-resumen listing-description">Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('ZGF0b3M='); return false;">datos</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('Y2FsaWRhZA=='); return false;">calidad</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="2" data-categories="SUElMkNyZWd1bGFjaSVDMyVCM24lMkNzYWx1ZA==" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="666">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-anexo-22/index.html">Anexo 22: la primera norma GMP europea sobre inteligencia artificial</a></h3>
-      
-        <p class="nota-resumen listing-description">Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('SUE='); return false;">IA</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('c2FsdWQ='); return false;">salud</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="3" data-categories="cmVndWxhY2klQzMlQjNuJTJDc2FsdWQlMkNkYXRvcw==" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="621">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-gxp/index.html">GxP: la familia de las «buenas prácticas»</a></h3>
-      
-        <p class="nota-resumen listing-description">Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('c2FsdWQ='); return false;">salud</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('ZGF0b3M='); return false;">datos</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="4" data-categories="SUElMkNjYWxpZGFkJTJDcmVndWxhY2klQzMlQjNu" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="572">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-iso-42001/index.html">ISO/IEC 42001: un sistema de gestión para la inteligencia artificial</a></h3>
-      
-        <p class="nota-resumen listing-description">La primera norma certificable para gestionar la IA de forma responsable dentro de una organización.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('SUE='); return false;">IA</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('Y2FsaWRhZA=='); return false;">calidad</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="5" data-categories="Y2FsaWRhZCUyQ3NlZ3VyaWRhZCUyQ3JlZ3VsYWNpJUMzJUIzbg==" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132574" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="671">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-iso-9001-27001/index.html">ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información</a></h3>
-      
-        <p class="nota-resumen listing-description">Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('Y2FsaWRhZA=='); return false;">calidad</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('c2VndXJpZGFk'); return false;">seguridad</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="6" data-categories="cHJpdmFjaWRhZCUyQ2RhdG9zJTJDc2FsdWQlMkNyZWd1bGFjaSVDMyVCM24=" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1797334132582" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="738">
-    <div class="nota-fecha listing-date">28 nov 2026</div>
-    <div class="nota-cuerpo">
-      <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-rgpd/index.html">RGPD: proteger los datos personales (sobre todo los de salud)</a></h3>
-      
-        <p class="nota-resumen listing-description">Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud.</p>
-      
-      
-        <div class="nota-etiquetas listing-categories">
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cHJpdmFjaWRhZA=='); return false;">privacidad</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('ZGF0b3M='); return false;">datos</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('c2FsdWQ='); return false;">salud</a>
-          
-            <a class="nota-etiqueta listing-category" href="#" onclick="window.quartoListingCategory('cmVndWxhY2klQzMlQjNu'); return false;">regulación</a>
-          
-        </div>
-      
-    </div>
-  </article>
-
-  <article class="nota" data-index="7" data-categories="Y29uZmVyZW5jaWElMkNJQSUyQ3NhbHVkJTJDZGF0b3M=" data-listing-date-sort="1795478400000" data-listing-file-modified-sort="1797334132582" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="484">
+  <article class="nota" data-grupo="Vivencias" data-index="0" data-categories="Y29uZmVyZW5jaWElMkNJQSUyQ3NhbHVkJTJDZGF0b3M=" data-listing-date-sort="1795478400000" data-listing-file-modified-sort="1797412140268" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="484">
     <div class="nota-fecha listing-date">24 nov 2026</div>
     <div class="nota-cuerpo">
       <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/11-participacion-en-caepia-26/index.html">Participación en CAEPIA 26</a></h3>
@@ -617,7 +529,7 @@ window.Quarto = {
     </div>
   </article>
 
-  <article class="nota" data-index="8" data-categories="c3R1ZmYlMkNtb25v" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1797334132573" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="362">
+  <article class="nota" data-grupo="Curiosidades" data-index="1" data-categories="c3R1ZmYlMkNtb25v" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1797412140259" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="362">
     <div class="nota-fecha listing-date">15 oct 2026</div>
     <div class="nota-cuerpo">
       <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/10-infinite-monkey-theorem/index.html">Teorema del mono infinito</a></h3>
@@ -636,7 +548,7 @@ window.Quarto = {
     </div>
   </article>
 
-  <article class="nota" data-index="9" data-categories="c29ycHJlc2FzJTJDbWVkaWNpbmElMkNjaXJ1ZyVDMyVBRGE=" data-listing-date-sort="1791331200000" data-listing-file-modified-sort="1797334132556" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="289">
+  <article class="nota" data-grupo="Vivencias" data-index="2" data-categories="c29ycHJlc2FzJTJDbWVkaWNpbmElMkNjaXJ1ZyVDMyVBRGE=" data-listing-date-sort="1791331200000" data-listing-file-modified-sort="1797412140244" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="289">
     <div class="nota-fecha listing-date">7 oct 2026</div>
     <div class="nota-cuerpo">
       <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/10-david_gonzales_rivas1/index.html">Conocí a Diego González Rivas</a></h3>
@@ -657,7 +569,7 @@ window.Quarto = {
     </div>
   </article>
 
-  <article class="nota" data-index="10" data-categories="bWFzdGVy" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1797334132531" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="244">
+  <article class="nota" data-grupo="Apuntes" data-index="3" data-categories="bWFzdGVy" data-listing-date-sort="1791072000000" data-listing-file-modified-sort="1797412140221" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="244">
     <div class="nota-fecha listing-date">4 oct 2026</div>
     <div class="nota-cuerpo">
       <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/10-articulo_video_yt/index.html">Usando Manim para estudiar</a></h3>
@@ -674,7 +586,7 @@ window.Quarto = {
     </div>
   </article>
 
-  <article class="nota" data-index="11" data-categories="cGVyc29uYWw=" data-listing-date-sort="1790208000000" data-listing-file-modified-sort="1797334132531" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="322">
+  <article class="nota" data-grupo="Vivencias" data-index="4" data-categories="cGVyc29uYWw=" data-listing-date-sort="1790208000000" data-listing-file-modified-sort="1797412140221" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="322">
     <div class="nota-fecha listing-date">24 sept 2026</div>
     <div class="nota-cuerpo">
       <h3 class="nota-titulo listing-title anchored"><a href="../notas/2026/09-bienvenida/index.html">Bienvenida</a></h3>
@@ -692,6 +604,7 @@ window.Quarto = {
   </article>
 
 </div>
+<script type="module" src="../recursos/js/notas.js"></script>
 <div class="listing-no-matching d-none">No hay resultados</div>
 </div></main> <!-- /main -->
 <script>
