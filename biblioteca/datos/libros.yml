@@ -5,54 +5,14 @@
 #            Para cambiarla, pega aquí su URL (p. ej. https://covers.openlibrary.org/b/isbn/<ISBN>-M.jpg
 #            o .../b/id/<número de portada>-M.jpg) y ejecuta ./web portadas: la descarga y pone la ruta local.
 #   date:    fecha en que lo terminaste (o empezaste, si lo estás leyendo)
+# Solo van los libros leídos desde que existe la web (24-09-2026), como dice la página.
 
 - title: "Patria"
   autor: "Fernando Aramburu"
   image: datos/imgs/patria.webp   # su ISBN no tiene portada en Open Library
   categories: [leido]
-  date: 2026-07-28
+  # date: TODO: cuándo lo terminaste (lo empezaste el 2026-07-28)
   description: ""
-
-# Trilogía "La asistenta" (Freida McFadden), en orden de lectura
-- title: "La asistenta"
-  autor: "Freida McFadden"
-  image: datos/imgs/la-asistenta.webp
-  categories: [leido]
-  date: 2026-01     # TODO: cuándo lo terminaste (ordena la lista de leídos)
-  rating: 5          # TODO: tu valoración
-  description: ""
-
-- title: "El secreto de la asistenta"
-  autor: "Freida McFadden"
-  image: datos/imgs/el-secreto-de-la-asistenta.webp
-  categories: [leido]
-  date: 2026-01
-  rating: 4
-  description: ""
-
-- title: "La asistenta te vigila"
-  autor: "Freida McFadden"
-  image: datos/imgs/la-asistenta-te-vigila.webp
-  categories: [leido]
-  date: 2026-01
-  rating: 3
-  description: ""
-
-- title: "Hábitos atómicos"
-  autor: "James Clear"
-  image: datos/imgs/habitos-atomicos.webp
-  categories: [leido]
-  date: 2025-06-02
-  rating: 3
-  description: ""
-
-- title: "Reina Roja"
-  autor: "Juan Gómez Jurado"
-  image: datos/imgs/reina-roja.webp
-  categories: [leido]
-  date: 2026-09-28
-  rating: 5
-  description: "Engancha la historia y sobretodo el persona principal"
 
 - title: "Anna Karénina"
   autor: "Lev Tolstói"

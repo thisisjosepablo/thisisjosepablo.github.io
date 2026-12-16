@@ -3,6 +3,24 @@
    --sendero-* definidas en _sistema/tema/claro.scss y oscuro.scss */
 
 /* ---------- Biblioteca ---------- */
+/* Desde cuándo hay libros: el cumpleaños de la web, en pequeño bajo el ex libris */
+.biblioteca-origen {
+  max-width: 26rem;               /* el ancho del ex libris */
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  text-wrap: balance;             /* líneas de largo parecido, sin una palabra suelta al final */
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.biblioteca-origen p {
+  margin: 0;
+}
+
+.biblioteca-origen .bi {
+  color: var(--sendero-primary);
+}
+
 .books-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

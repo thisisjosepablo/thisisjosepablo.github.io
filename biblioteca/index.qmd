@@ -19,10 +19,10 @@ listing:
 
 [Ex libris de José Pablo Soriano Torres]{.exlibris-cabecera role="img" aria-label="Ex libris de José Pablo Soriano Torres"}
 
-::: {style="text-align: center; padding: 2.5rem;  margin: 2rem 0;"}
-## 🚧 Biblioteca bajo construcción 🚧 
+<!-- El 24 de septiembre de 2026 es el día del primer commit y de la nota de bienvenida -->
+::: {.biblioteca-origen}
+[]{.bi .bi-cake2 aria-hidden="true"} Estantería abierta el **24 de septiembre de 2026**, el día que nació esta web. Solo guarda lo que he ido leyendo desde entonces.
 :::
-
 
 ## 📖 Leyendo ahora
 
