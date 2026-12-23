@@ -28,10 +28,8 @@
     ]
   },
   {
-    "listing": "/herramientas/index.html",
-    "items": [
-      "/herramientas/proteccion-de-tablas-estadisticas/index.html"
-    ]
+    "listing": "/biblioteca/index.html",
+    "items": []
   },
   {
     "listing": "/aventuras/index.html",
@@ -41,12 +39,15 @@
     ]
   },
   {
-    "listing": "/biblioteca/index.html",
-    "items": []
+    "listing": "/herramientas/index.html",
+    "items": [
+      "/herramientas/proteccion-de-tablas-estadisticas/index.html"
+    ]
   },
   {
     "listing": "/notas/index.html",
     "items": [
+      "/notas/2026/12-el-algoritmo-cuantico-de-deutsch/index.html",
       "/notas/2026/11-alcoa-plus-plus/index.html",
       "/notas/2026/11-anexo-11/index.html",
       "/notas/2026/11-anexo-22/index.html",

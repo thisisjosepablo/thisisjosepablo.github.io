@@ -189,172 +189,305 @@
     "text": "Reconocimientos y premios\n\n\n\n\n  \n    \n      \n    \n    \n      Premio Extraordinario de Grado\n      \n      Universidad de Jaén\n      \n        2025\n      \n      \n      \n      \n      \n      \n      \n        \n          \n          \n          Asociado con Grado en Ingeniería Informática\n        \n      \n      \n      \n      \n    \n  \n\n  \n    \n      \n    \n    \n      Reconocimiento al mejor expediente del curso 2024/2025\n      \n      Universidad de Jaén\n      \n        2025\n      \n      \n      \n      \n      \n      \n      \n        \n          \n          \n          Asociado con Grado en Ingeniería Informática\n        \n      \n      Nota media de 9,4 y 20 matrículas de honor.\n      \n      \n    \n  \n\n  \n    \n      \n    \n    \n      Beca de Excelencia 360\n      \n      Banco Santander\n      \n        2025\n      \n      \n      \n      \n      \n      \n      \n      Beca muy competitiva, concedida a estudiantes con trayectoria académica destacada.\n      \n      \n    \n  \n\n\nNo hay resultados"
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html",
-    "href": "notas/2026/11-rgpd/index.html",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "objectID": "notas/2026/12-el-algoritmo-cuantico-de-deutsch/index.html",
+    "href": "notas/2026/12-el-algoritmo-cuantico-de-deutsch/index.html",
+    "title": "El algoritmo cuántico de Deutsch",
     "section": "",
-    "text": "Del RGPD (Reglamento General de Protección de Datos, GDPR en inglés) casi todo el mundo conoce los avisos de cookies. Pero es mucho más: es la norma que regula cualquier tratamiento de datos personales en la UE desde el 25 de mayo de 2018. Y si trabajas con datos de salud, es la que más te afecta."
+    "text": "El algoritmo de Deutsch fue el primer algoritmo cuántico de la historia que demostró una ventaja cuántica frente a cualquier otro algoritmo clásico. Fue propuesto por David Deutsch en 1985.\n\n\n\n\n\n\nFigura 1: David Deutsch\n\n\n\n\nMotivación\nSegún la tesis de Church-Turing dice, más o menos, que todo lo que se puede calcular lo puede hacer una máquina de Turing, es decir, un ordenador clásico, un objeto físico que obedece las leyes de la física. Estas leyes fundamentales de la física son cuánticas, no clásicas. Por tanto, Deutsch pensó que si la naturaleza es cuántica, una máquina de Turing clásica no puede simularla de forma eficiente. Así que el modelo correcto de computación tiene que ser cuántico y, por tanto, propuso el ordenador cuántico universal.\nSin embargo, el problema que se encontró fue que necesitaba demostrar algo.\n\nQue un ordenador cuántico pudiera hacer algo que el clásico no lo pudiera hacer igual de bien.\n\nY para ello, cogío resolver de manera clásica y cuántica el problema de paridad.\n\n\nProblema de paridad\nTenemos como entrada la siguiente función:\n\\[\nf: \\{0,1\\} \\rightarrow \\{0,1\\}\n\\]\nY como salida tendremos:\n\n0 si la función \\(f\\) es constante, es decir, \\(f(0)=f(1)\\).\n1 si la función \\(f\\) es balanceada, es decir, \\(f(0)\\ne f(1)\\).\n\nBásicamente, tenemos que evaluar una función que desconocemos y, en función de los valores que obtenemos de ella, clasificarla como constante o balanceada.\n\n\n\na\n\\(f_1(a)\\)\n\\(f_2(a)\\)\n\\(f_3(a)\\)\n\\(f_4(a)\\)\n\n\n\n\n0\n0\n0\n1\n1\n\n\n1\n0\n1\n0\n1\n\n\n\nSegún la salida de la tabla anterior, vemos:\n\n\\(f_1\\) y \\(f_4\\) son constantes, luego el problema de paridad nos daría 0.\n\\(f_2\\) y \\(f_3\\) son balanceadas, luego el problema de paridad nos daría 1.\n\n\n\nAlgoritmo clásico\n¿Cuántas llamadas debería hacer un algoritmo clásico a la desconocida función \\(f\\) para resolver este problema?\nPor ejemplo, escogemos \\(a=0\\) y al evaluar la función obtenemos \\(f(a)=f(0)=0\\). Con una única llamada a la función, no seríamos capaces de saber si es constante o balanceada. Necesesitaríamos evaluar \\(f(1)\\).\n\nCon cualquier algoritmo clásico necesitaríamos 2 consultas para poder clasificar la función según su paridad.\n\n\n\nAlgoritmo cuántico\nHemos visto que el límite de un algoritmo clásico era que una consulta solo da un valor, y para conocer la relación entre dos valores necesitaríamos los dos.\n¿Qué busca el algoritmo cuántico?\nImagina una moneda y quieres saber si es legal (cara y cruz) o trucada (dos lados iguales). Normalmente tienes que mirar los dos lados. El algoritmo de Deutsch, usando un ordenador cuántico, lo averigua mirando una sola vez. No ve qué hay en cada lado: solo detecta si los lados coinciden.\nPara ello, Deutsch diseño el circuito cuántico que vemos en la siguiente figure Figura 2.\n\n\n\n\n\n\nNotaConsideraciones.\n\n\n\nA continuación, se entenderá que el lector tiene unos conocimientos básicos sobre los fundamentos y operaciones cuánticas.\n\n\n\n\n\n\n\n\nFigura 2: Circuito cuántico\n\n\n\nEn este circuito, la función \\(f\\) se convierte en una matriz unitaria \\(U_f\\) que su entrada y salida se ve reflejada en la Figura 3 . \\[\nU_f(|y\\rangle \\otimes |x\\rangle) = |y\\oplus f(x)\\rangle \\otimes |x\\rangle\n\\]\n\n\n\n\n\n\nFigura 3: Operación sobre \\(f\\) en un circuito cuántico\n\n\n\nAsí, tomando como entrada dos qubits podremos saber si la función \\(U_f\\) es balanceada o constante, únicamente haciendo una única consulta a \\(U_f\\), en lugar de dos, tal y como sería en un algortimo clásico.\nNuestro primer paso se puede apreciar en Figura 4. Sería obtener el valor de \\(A\\).\n\n\n\n\n\n\nFigura 4: Primer paso para obtener A\n\n\n\n\\[\nA = H |1\\rangle  \\otimes H |0\\rangle = |-\\rangle \\otimes |+\\rangle = \\frac{1}{2}(|0\\rangle-|1\\rangle)|0\\rangle + \\frac{1}{2}(|0\\rangle+|1\\rangle)|1\\rangle\n\\]\nDescomponemos de esta manera el producto tensorial de estos dos qubits para hacernos la vida más bonita. Y el motivo es que según la definición de cómo se aplica \\(U_f\\), el qubit a la derecha sale de la misma forma, es decir, no es afectado, por tanto, se extrae factor común de este qubit.\nEl siguiente paso es el que vemos en la Figura 5. Consiste aplicar \\(A\\) sobre la función \\(U_f\\), es decir, hacer una consulta.\n\n\n\n\n\n\nFigura 5: Hacer una consulta a la función\n\n\n\n\\[\nB = U_f A = \\frac{1}{2}(|0 \\oplus f(0)\\rangle-|1 \\oplus f(0) \\rangle)|0\\rangle + \\frac{1}{2}(|0 \\oplus f(1) \\rangle+|1 \\oplus f(1) \\rangle)|1\\rangle\n\\]\nSabiendo que \\(|0 \\oplus a \\rangle - |1 \\oplus a \\rangle = (-1)^a (|0\\rangle - |1\\rangle)\\). Lo aplicamos a \\(B\\).\n\\[\nB = \\frac{1}{2}((-1)^{f(0)}(|0\\rangle - |1\\rangle))|0\\rangle + \\frac{1}{2}((-1)^{f(1)} (|0\\rangle - |1\\rangle))|1\\rangle\n\\]\nY a continuación, podemos extraer como factor común \\(|-\\rangle = \\frac{1}{\\sqrt{2}} (|0\\rangle - |1\\rangle)\\), por tanto, quedaría:\n\\[\nB = |-\\rangle (\\frac{(-1)^{f(0)}|0\\rangle + (-1)^{f(1)}|1\\rangle}{\\sqrt{2}})\n\\]\n\nComo recordatorio, el símbolo \\(\\oplus\\) es la puerta XOR. Da 1 cuando las dos entradas son distintas y 0 cuando las dos entradas son iguales.\n\nAdemás, simplificaremos un poquito más el valor \\(B\\), sacando factor común de \\((-1)^{f(0)}\\) , quedando:\n\\[\nB = (-1)^{f(0)}|-\\rangle (\\frac{|0\\rangle + (-1)^{f(0) \\oplus f(1)}|1\\rangle}{\\sqrt{2}})\n\\]\n\nTen en cuenta que \\(f(0) \\oplus f(0) = 0\\). Y que \\(0 \\oplus f(1) = f(1)\\).\n\nAsí, el valor \\(B\\) depende ahora del valor que tome \\(f(0) \\oplus f(1)\\), quedando:\n\\[\nB = \\begin{cases}\n    (-1)^{f(0)}|-\\rangle |+\\rangle & \\text{if } f(0) \\oplus f(1) = 0 \\\\\n    (-1)^{f(0)}|-\\rangle |-\\rangle & \\text{if } f(0) \\oplus f(1) = 1   \n    \\end{cases}\n\\]\nFinalmente, antes de la medición nos queda el último paso que se puede ver en Figura 6 . Esta paso consiste en aplicar al qubit de la derecha, la puerta H.\n\\[\nC = \\begin{cases}\n    (-1)^{f(0)}|-\\rangle H |+\\rangle & \\text{if } f(0) \\oplus f(1) = 0 \\\\\n    (-1)^{f(0)}|-\\rangle H |-\\rangle & \\text{if } f(0) \\oplus f(1) = 1   \n    \\end{cases}\n\\]\nDonde los resultados de aplicar dicha puerta quedan como:\n\\[\nC = \\begin{cases}\n    (-1)^{f(0)}|-\\rangle |0\\rangle & \\text{if } f(0) \\oplus f(1) = 0 \\\\\n    (-1)^{f(0)}|-\\rangle |1\\rangle & \\text{if } f(0) \\oplus f(1) = 1   \n    \\end{cases}\n\\]\nQue simplificando la expresión, finalmente nos queda:\n\\[\nC= (-1)^{f(0)}|-\\rangle |f(0) \\oplus f(1)\\rangle = (-1)^{f(0)}|-\\rangle \\otimes |f(0) \\oplus f(1)\\rangle\n\\]\n\n\n\n\n\n\nFigura 6: Aplicar la puerta Hadamard al qubit de la derecha\n\n\n\nFinalmente, aplicamos la medición sobre el qubit de la derecha, \\(|f(0) \\oplus f(1)\\rangle\\) , que es el que está representado en el circuito. ¿Qué puede pasar?\n\nQue \\(f\\) sea constante y por tanto, \\(|f(0) \\oplus f(1)\\rangle = |0\\rangle\\) y, que al medir \\(|0\\rangle\\) sale el valor 0 con una probabilidad del 100%. Obteniendo la salida esperada para cuando \\(f\\) es constante.\nQue \\(f\\) sea balanceada y por tanto, \\(|f(0) \\oplus f(1)\\rangle = |1\\rangle\\) y, que al medir \\(|1\\rangle\\) sale el valor 1 con una probabilidad del 100%. Obteniendo la salida esperada para cuando \\(f\\) es balanceada.\n\nDesarrollando así, un algoritmo capaz de detectar la paridad de una función, únicamente haciendo una consulta a la misma. En contraposición de los algoritmos clásicos que necesitan 2 consultas."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#conceptos-básicos",
-    "href": "notas/2026/11-rgpd/index.html#conceptos-básicos",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
-    "section": "Conceptos básicos",
-    "text": "Conceptos básicos\n\nDato personal: cualquier información sobre una persona identificada o identificable, aunque sea de forma indirecta.\nTratamiento: casi cualquier cosa que se haga con los datos, como recogerlos, guardarlos, analizarlos, compartirlos o borrarlos.\nResponsable del tratamiento: quien decide para qué y cómo se tratan los datos.\nEncargado del tratamiento: quien trata los datos por cuenta del responsable, por ejemplo un proveedor de la nube."
+    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html",
+    "href": "notas/2026/11-participacion-en-caepia-26/index.html",
+    "title": "Participación en CAEPIA 26",
+    "section": "",
+    "text": "Es la XXI Conferencia de la Asociación Española para la Inteligencia Artificial, que se celebró los días del 11 al 13 de Noviembre de 2026 en Jaén.\nUn foro bienal abierto a investigadores de todo el mundo para presentar y debatir sus últimos avances científicos y tecnológicos en IA."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#los-siete-principios-artículo-5",
-    "href": "notas/2026/11-rgpd/index.html#los-siete-principios-artículo-5",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
-    "section": "Los siete principios (artículo 5)",
-    "text": "Los siete principios (artículo 5)\n\n\n\n\n\n\n\nPrincipio\nEn una frase\n\n\n\n\nLicitud, lealtad y transparencia\nHay una base legal y la persona sabe qué se hace con sus datos\n\n\nLimitación de la finalidad\nSe recogen para un fin concreto y no se usan para otro incompatible\n\n\nMinimización\nSolo los datos necesarios, ni uno más\n\n\nExactitud\nCorrectos y actualizados\n\n\nLimitación del plazo de conservación\nNo se guardan más tiempo del necesario\n\n\nIntegridad y confidencialidad\nProtegidos frente a accesos, pérdidas o daños\n\n\nResponsabilidad proactiva\nEl responsable debe poder demostrar que cumple todo lo anterior\n\n\n\n¿Te suena? El último principio es el mismo espíritu de GxP y de las normas ISO: no basta con cumplir, hay que poder demostrarlo."
+    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#calidad-de-imágenes-médicas",
+    "href": "notas/2026/11-participacion-en-caepia-26/index.html#calidad-de-imágenes-médicas",
+    "title": "Participación en CAEPIA 26",
+    "section": "Calidad de imágenes médicas",
+    "text": "Calidad de imágenes médicas\nPor un lado, el uso de fotografía clínica no estandariza posee de por sí una gran variabilidad:\n\nVariabilidad del propio dispositivos usado: lente, procesado, nivel de conocimiento a la hora de echar la foto.\nVariabilidad de cara a la institución: iluminación de cada consulta, protocolos de captura, aparación de objetos no representativos de la región de interés.\nVariabilidad del paciente: morfología individual como vello, cicatrices, rasgos específicos como lunares.\n\nPor tanto, el modelo puede aprender estos rasgos de variabilidad en lugar de los ragos inherentes a la patología que estamos estudiando, provocando lo que se conoce como shorcut learning.\nAsí, es primordial el papel del personal médico a la hora de tomar dichas imágenes. Y es muy necesario que se entrenen dichas personas para poder obtener un conjunto de datos de calidad y que sea útil para desarrollar una solución adecuada."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#los-datos-de-salud-son-especiales",
-    "href": "notas/2026/11-rgpd/index.html#los-datos-de-salud-son-especiales",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
-    "section": "Los datos de salud son especiales",
-    "text": "Los datos de salud son especiales\nEl artículo 9 considera los datos de salud, genéticos y biométricos categorías especiales: en principio, está prohibido tratarlos, salvo excepciones como el consentimiento explícito, la asistencia sanitaria o la investigación científica con garantías adecuadas (artículo 89).\nEn España, la LOPDGDD (Ley Orgánica 3/2018) desarrolla el RGPD y su disposición adicional decimoséptima regula específicamente el uso de datos de salud en investigación."
+    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#particionamiento-de-imágenes-médicas",
+    "href": "notas/2026/11-participacion-en-caepia-26/index.html#particionamiento-de-imágenes-médicas",
+    "title": "Participación en CAEPIA 26",
+    "section": "Particionamiento de imágenes médicas",
+    "text": "Particionamiento de imágenes médicas\nPor otro lado, el científico de datos, que se encarga de crear modelos predictivos basados en IA, debe realizar un particionamiento adecuados de los mismos.\nHay diferentes niveles, del menos exigente hasta el más cercano a la realidad clínica:\n\nHold-out estratificado: misma prevalencia patológica en entrenamiento, validación y prueba.\nAislamiento de pacientes: el ID del paciente es el ancla, todas sus imágenes van al mismo conjunto.\nValidación multicéntrica: entrenar con \\(N-1\\) centros y evaluar en un centro nunca visto.\n\nPara ver la importancia de estas decisiones realizamos pruebas sobre imágenes de pacientes ostomizados reales.\nEn el primer caso, se comparó el rendimiento de usar un hold-out estratificado vs aislamiento por pacientes. ¿Qué vimos? El rendimiento se desploma; el F1 macro cayó del 88.8% hasta el 44.7%.\nEn el segundo caso, se comparó el rendimiento de usar un hold-out estratificado vs una validación multicéntrica. En este caso, también se desploma el rendimiento. Cayendo 43 puntos porcentuales tanto el Accuracy como la F1."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#seudonimizar-no-es-anonimizar",
-    "href": "notas/2026/11-rgpd/index.html#seudonimizar-no-es-anonimizar",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
-    "section": "Seudonimizar no es anonimizar",
-    "text": "Seudonimizar no es anonimizar\nEs una de las confusiones más habituales:\n\nDatos seudonimizados: se sustituyen los identificadores por un código, pero con información adicional (la «llave») se puede volver a identificar a la persona. Siguen siendo datos personales y el RGPD se aplica.\nDatos anónimos: ya no se puede identificar a la persona por ningún medio razonable. El RGPD deja de aplicarse.\n\nCon imágenes médicas, la anonimización es más difícil de lo que parece: una fotografía puede contener una cara, un tatuaje o metadatos con fecha, hora y dispositivo."
+    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#mensaje-principal",
+    "href": "notas/2026/11-participacion-en-caepia-26/index.html#mensaje-principal",
+    "title": "Participación en CAEPIA 26",
+    "section": "Mensaje principal",
+    "text": "Mensaje principal\nUn modelo con métricas excelentes puede ser clínicamente inviable si su particionamiento es deficiente.\nEn definitiva:\n\nLos resultados no lo son todo. Métricas altas con particionaes aleatorias pueden esconder shorcut learning.\nEl diseño de la validación tiene gran importancia.\nHay que auditar dónde mira o dónde toma atención el modelo."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#un-ejemplo",
-    "href": "notas/2026/11-rgpd/index.html#un-ejemplo",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#para-más-información",
+    "href": "notas/2026/11-participacion-en-caepia-26/index.html#para-más-información",
+    "title": "Participación en CAEPIA 26",
+    "section": "Para más información",
+    "text": "Para más información\nPara una explicación más detallada se puede ver en el propio trabajo a continuación."
+  },
+  {
+    "objectID": "notas/2026/11-iso-42001/index.html",
+    "href": "notas/2026/11-iso-42001/index.html",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "section": "",
+    "text": "Si ISO 9001 es la norma de la calidad e ISO/IEC 27001 la de la seguridad de la información, ISO/IEC 42001 es la de la inteligencia artificial. Se publicó en diciembre de 2023 y es la primera norma internacional que permite certificar cómo una organización gestiona la IA."
+  },
+  {
+    "objectID": "notas/2026/11-iso-42001/index.html#qué-es-un-aims",
+    "href": "notas/2026/11-iso-42001/index.html#qué-es-un-aims",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "section": "¿Qué es un AIMS?",
+    "text": "¿Qué es un AIMS?\nLa norma define los requisitos de un sistema de gestión de la IA (AI Management System, AIMS). No evalúa si un modelo concreto es bueno, sino si la organización que lo desarrolla, lo usa o lo vende tiene un marco para hacerlo de forma responsable a lo largo de todo su ciclo de vida.\nSe aplica tanto a quien desarrolla IA como a quien solo la usa o la integra en sus productos."
+  },
+  {
+    "objectID": "notas/2026/11-iso-42001/index.html#la-misma-estructura-de-siempre",
+    "href": "notas/2026/11-iso-42001/index.html#la-misma-estructura-de-siempre",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "section": "La misma estructura de siempre",
+    "text": "La misma estructura de siempre\nSigue la estructura armonizada de ISO (cláusulas 4 a 10), igual que ISO 9001 e ISO/IEC 27001. Por eso es fácil integrarla en un sistema de gestión que ya exista. Lo específico de la IA aparece en:\n\nEvaluación de riesgos de IA: sesgos, falta de transparencia, errores con consecuencias para las personas, uso indebido…\nEvaluación de impacto de los sistemas de IA: cómo puede afectar el sistema a personas, grupos y a la sociedad.\nAnexo A: controles de referencia, por ejemplo sobre políticas de IA, datos usados por los sistemas, ciclo de vida, información a las partes interesadas, uso responsable y relaciones con terceros.\nAnexo B: guía para implementar esos controles."
+  },
+  {
+    "objectID": "notas/2026/11-iso-42001/index.html#un-ejemplo",
+    "href": "notas/2026/11-iso-42001/index.html#un-ejemplo",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
     "section": "Un ejemplo",
-    "text": "Un ejemplo\nUn proyecto de investigación recoge fotografías clínicas de pacientes para entrenar un modelo de IA:\n\nBase legal y transparencia: el paciente recibe información clara sobre el proyecto y, según el caso, da su consentimiento.\nMinimización: se recorta la imagen a la zona de interés y se eliminan los metadatos innecesarios.\nSeudonimización: cada paciente tiene un código; la tabla que relaciona códigos y nombres se guarda aparte y con acceso restringido.\nEvaluación de impacto (artículo 35): por tratar datos de salud a gran escala con tecnologías nuevas, probablemente sea obligatoria.\nBrechas de seguridad (artículo 33): si se pierden o filtran datos, hay 72 horas para notificarlo a la autoridad de control (en España, la AEPD)."
+    "text": "Un ejemplo\nUn grupo de investigación desarrolla un modelo de deep learning para analizar fotografías clínicas. Siguiendo ISO/IEC 42001, se preguntaría:\n\nDatos: ¿de dónde vienen las imágenes? ¿Son representativas de todos los tipos de piel, edades y condiciones de captura?\nImpacto: ¿qué pasa si el modelo se equivoca? ¿Quién revisa sus resultados antes de tomar una decisión clínica?\nCiclo de vida: ¿cómo se documentan las versiones del modelo? ¿Cuándo se reentrena y quién lo aprueba?\nTransparencia: ¿saben los profesionales y pacientes que están usando una herramienta de IA y cuáles son sus limitaciones?"
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#va-a-cambiar-el-rgpd",
-    "href": "notas/2026/11-rgpd/index.html#va-a-cambiar-el-rgpd",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
-    "section": "¿Va a cambiar el RGPD?",
-    "text": "¿Va a cambiar el RGPD?\nEn noviembre de 2025 la Comisión Europea propuso el Omnibus digital, que modificaría partes del RGPD y de las normas sobre cookies. A finales de noviembre de 2026 sigue siendo una propuesta: el Consejo ya tiene su posición, pero el Parlamento todavía no. Mientras tanto, el RGPD se aplica sin cambios.\nEn el ámbito de la salud también conviene seguir el Espacio Europeo de Datos Sanitarios (Reglamento (UE) 2025/327), que regulará el uso secundario de datos de salud para investigación."
+    "objectID": "notas/2026/11-iso-42001/index.html#y-la-ley-de-ia-europea",
+    "href": "notas/2026/11-iso-42001/index.html#y-la-ley-de-ia-europea",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "section": "¿Y la Ley de IA europea?",
+    "text": "¿Y la Ley de IA europea?\nLa Ley de IA (Reglamento (UE) 2024/1689) es obligatoria; ISO/IEC 42001 es voluntaria. Implantar la norma ayuda a cumplir parte de la ley (gestión de riesgos, documentación, supervisión humana), pero no garantiza su cumplimiento automáticamente.\nLa Ley de IA ya ha sido modificada por el Reglamento (UE) 2026/1744 (el «Omnibus digital» sobre IA), que cambió el calendario de algunas obligaciones. Conviene comprobar siempre las fechas vigentes en el texto consolidado."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#lo-que-me-llevo",
-    "href": "notas/2026/11-rgpd/index.html#lo-que-me-llevo",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "objectID": "notas/2026/11-iso-42001/index.html#normas-relacionadas",
+    "href": "notas/2026/11-iso-42001/index.html#normas-relacionadas",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "section": "Normas relacionadas",
+    "text": "Normas relacionadas\n\nISO/IEC 22989: conceptos y terminología de IA.\nISO/IEC 23894: guía de gestión de riesgos de la IA.\nISO/IEC 27001: seguridad de la información; muchos controles se complementan."
+  },
+  {
+    "objectID": "notas/2026/11-iso-42001/index.html#lo-que-me-llevo",
+    "href": "notas/2026/11-iso-42001/index.html#lo-que-me-llevo",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
     "section": "Lo que me llevo",
-    "text": "Lo que me llevo\nEl RGPD no prohíbe investigar con datos de salud; exige hacerlo con cabeza: con una finalidad clara, solo con los datos necesarios, protegidos y pudiendo demostrarlo. Muchas de sus exigencias son, al final, buenas prácticas de ingeniería de datos con nombre jurídico."
+    "text": "Lo que me llevo\nISO/IEC 42001 lleva a la IA lo que otras normas llevan haciendo décadas con la calidad o la seguridad: no basta con que algo funcione, hay que poder demostrar que se gestiona de forma responsable. Para quien investiga con IA en salud, es una buena lista de preguntas incómodas que conviene hacerse antes de que nos las haga otra persona."
   },
   {
-    "objectID": "notas/2026/11-rgpd/index.html#referencias",
-    "href": "notas/2026/11-rgpd/index.html#referencias",
-    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "objectID": "notas/2026/11-iso-42001/index.html#referencias",
+    "href": "notas/2026/11-iso-42001/index.html#referencias",
+    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
     "section": "Referencias",
-    "text": "Referencias\n\nReglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD). EUR-Lex\nLey Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD). BOE\nComisión Europea (2025). Propuesta de Reglamento sobre el Omnibus digital, COM(2025) 837, procedimiento 2025/0360(COD).\nReglamento (UE) 2025/327, de 11 de febrero de 2025, relativo al Espacio Europeo de Datos Sanitarios. EUR-Lex"
+    "text": "Referencias\n\nISO/IEC 42001:2023. Information technology — Artificial intelligence — Management system. ISO/IEC, 2023.\nISO/IEC 22989:2022. Information technology — Artificial intelligence — Artificial intelligence concepts and terminology. ISO/IEC, 2022.\nISO/IEC 23894:2023. Information technology — Artificial intelligence — Guidance on risk management. ISO/IEC, 2023.\nReglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Ley de IA). EUR-Lex\nReglamento (UE) 2026/1744, que modifica el Reglamento (UE) 2024/1689 (Omnibus digital sobre IA)."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html",
-    "href": "notas/2026/11-iso-9001-27001/index.html",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "objectID": "notas/2026/11-anexo-22/index.html",
+    "href": "notas/2026/11-anexo-22/index.html",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
     "section": "",
-    "text": "Las GxP son obligatorias por ley. Las normas ISO, en cambio, son voluntarias: una organización decide adoptarlas y, si quiere, certificarse con una entidad externa. Aun así, en el sector salud son casi imprescindibles, porque clientes, hospitales y socios suelen pedirlas."
+    "text": "AdvertenciaEstado a noviembre de 2026\n\n\n\nEl Anexo 22 es todavía un borrador (julio de 2025). No es vinculante y el texto final puede cambiar, sobre todo en lo relativo a la IA generativa."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#una-estructura-común",
-    "href": "notas/2026/11-iso-9001-27001/index.html#una-estructura-común",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
-    "section": "Una estructura común",
-    "text": "Una estructura común\nLas dos siguen la misma estructura armonizada de ISO para sistemas de gestión. Si entiendes una, ya tienes media otra:\n\n\n\n\n\n\n\nCláusula\nContenido\n\n\n\n\n4\nContexto de la organización\n\n\n5\nLiderazgo\n\n\n6\nPlanificación (riesgos y oportunidades, objetivos)\n\n\n7\nApoyo (recursos, competencia, documentación)\n\n\n8\nOperación\n\n\n9\nEvaluación del desempeño (auditorías internas, revisión por la dirección)\n\n\n10\nMejora\n\n\n\nDetrás está el ciclo PDCA: planificar, hacer, verificar y actuar, y vuelta a empezar."
+    "objectID": "notas/2026/11-anexo-22/index.html#qué-es",
+    "href": "notas/2026/11-anexo-22/index.html#qué-es",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "section": "¿Qué es?",
+    "text": "¿Qué es?\nEs un anexo nuevo de las GMP europeas (EudraLex vol. 4), el primero escrito específicamente para la inteligencia artificial. Lo redactó el grupo de inspectores GMP de la EMA junto con PIC/S y se publicó para consulta junto con el borrador del Anexo 11.\nSe aplica a modelos de IA integrados en sistemas informatizados que se usan en aplicaciones críticas de la fabricación de medicamentos y principios activos, es decir, aquellas que afectan directamente a la seguridad del paciente, a la calidad del producto o a la integridad de los datos."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#iso-9001-gestión-de-la-calidad",
-    "href": "notas/2026/11-iso-9001-27001/index.html#iso-9001-gestión-de-la-calidad",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
-    "section": "ISO 9001: gestión de la calidad",
-    "text": "ISO 9001: gestión de la calidad\nEs la norma de sistemas de gestión más extendida del mundo. No dice cómo fabricar un producto concreto; dice cómo organizarse para hacerlo bien de forma sistemática y satisfacer al cliente. Se apoya en siete principios de gestión de la calidad (definidos en ISO 9000):\n\nEnfoque al cliente\nLiderazgo\nCompromiso de las personas\nEnfoque a procesos\nMejora\nToma de decisiones basada en la evidencia\nGestión de las relaciones\n\nNovedad: el 16 de septiembre de 2026 se publicó ISO 9001:2026, que sustituye a la versión de 2015. Es una evolución, no una revolución. Entre los cambios:\n\nSe añade la promoción de la cultura de la calidad y el comportamiento ético como responsabilidad de la dirección (5.1.1).\nLa cláusula 6.1 separa más claramente los riesgos de las oportunidades.\nSe refuerza la gestión de los cambios en el sistema (6.3).\n\nLas organizaciones certificadas con la versión de 2015 tienen hasta el 30 de septiembre de 2029 para pasar a la nueva."
+    "objectID": "notas/2026/11-anexo-22/index.html#la-gran-decisión-qué-modelos-sí-y-cuáles-no",
+    "href": "notas/2026/11-anexo-22/index.html#la-gran-decisión-qué-modelos-sí-y-cuáles-no",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "section": "La gran decisión: qué modelos sí y cuáles no",
+    "text": "La gran decisión: qué modelos sí y cuáles no\nEsta es la parte que más debate ha generado. El borrador solo contempla para usos críticos los modelos:\n\nEstáticos: sus parámetros quedan congelados una vez desplegados; no siguen aprendiendo en producción.\nDeterministas: con la misma entrada, dan siempre la misma salida.\n\nY excluye de las aplicaciones críticas:\n\nLos modelos dinámicos, que aprenden de forma continua.\nLos modelos probabilísticos, cuya salida puede variar con la misma entrada.\nLa IA generativa y los LLM.\n\nEstos últimos podrían usarse en tareas no críticas, siempre con una persona cualificada que revise el resultado."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#isoiec-27001-seguridad-de-la-información",
-    "href": "notas/2026/11-iso-9001-27001/index.html#isoiec-27001-seguridad-de-la-información",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
-    "section": "ISO/IEC 27001: seguridad de la información",
-    "text": "ISO/IEC 27001: seguridad de la información\nDefine cómo montar un SGSI (sistema de gestión de la seguridad de la información). Su objetivo es proteger tres propiedades de la información, la llamada tríada CIA:\n\nConfidencialidad: solo accede quien debe.\nIntegridad: la información no se altera sin control.\nDisponibilidad: está accesible cuando se necesita.\n\nEl núcleo es la evaluación de riesgos: identificar amenazas y vulnerabilidades y decidir cómo tratarlas. Para ello, el Anexo A ofrece un catálogo de 93 controles agrupados en cuatro temas: organizativos, de personas, físicos y tecnológicos. No todos son obligatorios: la organización elige los que necesita y justifica sus decisiones en la Declaración de Aplicabilidad. La guía de cómo implementar cada control está en la norma hermana, ISO/IEC 27002.\nLa versión vigente es la de 2022, con una enmienda de 2024 que añade la consideración del cambio climático en el análisis del contexto. No existe una edición de 2026."
+    "objectID": "notas/2026/11-anexo-22/index.html#qué-exige-a-los-modelos-permitidos",
+    "href": "notas/2026/11-anexo-22/index.html#qué-exige-a-los-modelos-permitidos",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "section": "Qué exige a los modelos permitidos",
+    "text": "Qué exige a los modelos permitidos\nA grandes rasgos, el borrador pide:\n\nUso previsto definido: qué hace el modelo, con qué datos, en qué parte del proceso y con qué limitaciones.\nCriterios de aceptación: métricas de rendimiento fijadas antes de probar el modelo, al menos tan buenas como las del proceso al que sustituye.\nDatos de test independientes y representativos: los datos de prueba no pueden haberse usado para entrenar el modelo.\nExplicabilidad: poder entender en qué se basa una decisión.\nConfianza: registrar cuán seguro está el modelo de cada predicción y actuar cuando la confianza es baja.\nSupervisión en operación: control de cambios, monitorización del rendimiento y revisión humana cuando sea necesario."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#un-ejemplo",
-    "href": "notas/2026/11-iso-9001-27001/index.html#un-ejemplo",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "objectID": "notas/2026/11-anexo-22/index.html#un-ejemplo",
+    "href": "notas/2026/11-anexo-22/index.html#un-ejemplo",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
     "section": "Un ejemplo",
-    "text": "Un ejemplo\nUn hospital que desarrolla una herramienta de IA con imágenes clínicas:\n\nCon ISO 9001 demostraría que tiene procesos definidos para diseñar, probar y mejorar la herramienta, y que recoge y atiende las quejas de los usuarios.\nCon ISO/IEC 27001 demostraría que ha analizado los riesgos de las imágenes (acceso no autorizado, pérdida, manipulación) y que aplica controles como cifrado, gestión de accesos o copias de seguridad."
+    "text": "Un ejemplo\nUna planta usa una red neuronal convolucional para detectar defectos en viales mediante visión artificial:\n\nUso previsto: clasificar viales en «aceptable» o «rechazo» a partir de imágenes de una cámara concreta.\nCriterio de aceptación: la tasa de defectos no detectados debe ser igual o inferior a la de la inspección manual.\nTest independiente: un conjunto de imágenes que el modelo nunca ha visto, con defectos reales de todos los tipos.\nOperación: si se cambia la cámara o la iluminación, se trata como un cambio controlado y se vuelve a evaluar el modelo.\n\nEste planteamiento me resulta familiar: separar train y test, fijar métricas antes de mirar resultados y vigilar el data drift son buenas prácticas de machine learning de toda la vida. La diferencia es que aquí pasan a ser una exigencia regulatoria."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#cómo-se-relacionan-con-gxp",
-    "href": "notas/2026/11-iso-9001-27001/index.html#cómo-se-relacionan-con-gxp",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
-    "section": "¿Cómo se relacionan con GxP?",
-    "text": "¿Cómo se relacionan con GxP?\nSe solapan mucho. El Anexo 11 revisado incluye una sección de seguridad que recuerda a ISO 27001, y los sistemas de calidad farmacéuticos comparten la lógica de ISO 9001. Pero hay una diferencia clave: un certificado ISO no sustituye el cumplimiento GxP, que es obligatorio e inspeccionado por las autoridades sanitarias."
+    "objectID": "notas/2026/11-anexo-22/index.html#cómo-encaja-con-el-resto",
+    "href": "notas/2026/11-anexo-22/index.html#cómo-encaja-con-el-resto",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "section": "Cómo encaja con el resto",
+    "text": "Cómo encaja con el resto\n\nAnexo 11: el modelo vive dentro de un sistema informatizado, así que el Anexo 11 sigue aplicándose. El Anexo 22 añade los requisitos específicos de IA.\nLey de IA de la UE (Reglamento 2024/1689): es una ley horizontal para cualquier sector; el Anexo 22 es una guía específica de fabricación farmacéutica. Son complementarias."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#lo-que-me-llevo",
-    "href": "notas/2026/11-iso-9001-27001/index.html#lo-que-me-llevo",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "objectID": "notas/2026/11-anexo-22/index.html#lo-que-me-llevo",
+    "href": "notas/2026/11-anexo-22/index.html#lo-que-me-llevo",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
     "section": "Lo que me llevo",
-    "text": "Lo que me llevo\nISO 9001 responde a «¿hacemos bien las cosas y lo podemos demostrar?». ISO/IEC 27001 responde a «¿protegemos bien la información y lo podemos demostrar?». La segunda parte de las dos preguntas es la que importa: en todas estas normas, la evidencia lo es todo."
+    "text": "Lo que me llevo\nEl Anexo 22 está pensado para la fabricación, no para la investigación clínica, pero su forma de pensar sirve para cualquier modelo que se use en salud: definir para qué sirve, probarlo con datos que no ha visto y no dejarlo solo una vez desplegado. Habrá que ver si el texto final abre más la puerta a la IA generativa; la EMA reunió a expertos en verano de 2026 precisamente para debatirlo."
   },
   {
-    "objectID": "notas/2026/11-iso-9001-27001/index.html#referencias",
-    "href": "notas/2026/11-iso-9001-27001/index.html#referencias",
-    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "objectID": "notas/2026/11-anexo-22/index.html#referencias",
+    "href": "notas/2026/11-anexo-22/index.html#referencias",
+    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
     "section": "Referencias",
-    "text": "Referencias\n\nISO 9001:2026. Quality management systems — Requirements. Ed. 6. International Organization for Standardization, 2026.\nISO 9000:2015. Quality management systems — Fundamentals and vocabulary. International Organization for Standardization, 2015.\nISO/IEC 27001:2022. Information security, cybersecurity and privacy protection — Information security management systems — Requirements. ISO/IEC, 2022.\nISO/IEC 27001:2022/Amd 1:2024. Amendment 1: Climate action changes. ISO/IEC, 2024.\nISO/IEC 27002:2022. Information security, cybersecurity and privacy protection — Information security controls. ISO/IEC, 2022."
+    "text": "Referencias\n\nComisión Europea (2025). EudraLex Volume 4, Annex 22: Artificial Intelligence (borrador para consulta, julio de 2025). Página de la consulta\nEMA (2026). Good manufacturing practice: Multistakeholder workshop on expert contributions to artificial intelligence guidance development (Annex 22), 30 de junio – 1 de julio de 2026. Enlace\nReglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Ley de IA). EUR-Lex"
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html",
-    "href": "notas/2026/11-gxp/index.html",
-    "title": "GxP: la familia de las «buenas prácticas»",
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
     "section": "",
-    "text": "Cuando empiezas a leer sobre regulación farmacéutica aparece una palabra que parece una errata: GxP. No lo es. Es una plantilla: Good x Practice, donde la x se sustituye por la actividad concreta."
+    "text": "Leyendo la Guideline on computerised systems and electronic data in clinical trials de la EMA me encontré con un acrónimo que aparece una y otra vez: ALCOA++. Parece una sopa de letras, pero en realidad responde a una pregunta muy sencilla:\nEn un ensayo clínico, la respuesta importa mucho. De esos datos depende que un medicamento se apruebe o no y, sobre todo, la seguridad de los pacientes que participan. Por eso los inspectores no solo miran qué dice un dato, sino cómo se generó, quién lo tocó y si se puede reconstruir su historia."
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html#la-x-es-comodín",
-    "href": "notas/2026/11-gxp/index.html#la-x-es-comodín",
-    "title": "GxP: la familia de las «buenas prácticas»",
-    "section": "La x es comodín",
-    "text": "La x es comodín\n\n\n\n\n\n\n\n\n\nSigla\nNombre\n¿Qué cubre?\nReferencia principal en la UE\n\n\n\n\nGMP\nGood Manufacturing Practice\nFabricación de medicamentos\nDirectiva (UE) 2017/1572 y EudraLex vol. 4\n\n\nGCP\nGood Clinical Practice\nEnsayos clínicos con personas\nReglamento (UE) 536/2014 e ICH E6(R3)\n\n\nGLP\nGood Laboratory Practice\nEstudios no clínicos de seguridad (toxicología…)\nDirectiva 2004/10/CE y Principios BPL de la OCDE\n\n\nGDP\nGood Distribution Practice\nAlmacenamiento y transporte\nDirectrices 2013/C 343/01\n\n\nGVP\nGood Pharmacovigilance Practice\nVigilancia de la seguridad tras la comercialización\nReglamento de Ejecución (UE) 520/2012 y módulos GVP de la EMA\n\n\n\n(Ojo: GDP en farma no tiene nada que ver con el PIB ni con el RGPD, que en inglés es GDPR.)"
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#de-dónde-viene",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html#de-dónde-viene",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
+    "section": "De dónde viene",
+    "text": "De dónde viene\nEl acrónimo original, ALCOA, se atribuye a Stan W. Woollen, de la FDA, en los años 90. Tenía cinco letras. Con el tiempo se le añadieron cuatro más (ALCOA+) y, finalmente, una décima: la trazabilidad (ALCOA++). Esta última versión es la que recoge la guía de la EMA, vigente desde septiembre de 2023."
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html#lo-que-tienen-en-común",
-    "href": "notas/2026/11-gxp/index.html#lo-que-tienen-en-común",
-    "title": "GxP: la familia de las «buenas prácticas»",
-    "section": "Lo que tienen en común",
-    "text": "Lo que tienen en común\nCada GxP regula una fase distinta de la vida de un medicamento, pero todas comparten la misma idea de fondo:\n\nSi no está documentado, no ha ocurrido.\n\nDe ahí salen unos cuantos pilares que se repiten en todas ellas:\n\nTrazabilidad: poder reconstruir quién hizo qué, cuándo y por qué.\nIntegridad de datos: los datos deben cumplir ALCOA++.\nProcedimientos escritos (SOP): las tareas críticas se hacen siempre igual y siguiendo un documento aprobado.\nFormación documentada: cada persona está formada para lo que hace, y se puede demostrar.\nGestión de riesgos: el esfuerzo se concentra donde más puede afectar al paciente o al producto.\nInspecciones: las autoridades comprueban que todo lo anterior se cumple de verdad."
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#las-diez-letras",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html#las-diez-letras",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
+    "section": "Las diez letras",
+    "text": "Las diez letras\n\n\n\n\n\n\n\n\nLetra\nPrincipio\nEn una frase\n\n\n\n\nA\nAttributable (atribuible)\nSe sabe quién generó o modificó el dato y cuándo.\n\n\nL\nLegible (legible)\nSe puede leer y entender, hoy y dentro de años.\n\n\nC\nContemporaneous (contemporáneo)\nSe registró en el momento en que ocurrió, no días después de memoria.\n\n\nO\nOriginal (original)\nEs el primer registro (o una copia certificada), no una transcripción cualquiera.\n\n\nA\nAccurate (exacto)\nRefleja fielmente lo que pasó, sin errores.\n\n\nC\nComplete (completo)\nNo falta nada, incluidos los metadatos y el historial de cambios.\n\n\nC\nConsistent (consistente)\nSe registra de la misma forma siempre, con fechas y secuencias coherentes.\n\n\nE\nEnduring (perdurable)\nSe conserva durante todo el tiempo exigido, sin degradarse.\n\n\nA\nAvailable (disponible)\nSe puede consultar cuando hace falta, por ejemplo, en una inspección.\n\n\nT\nTraceable (trazable)\nSe puede reconstruir toda su vida: de dónde viene y qué cambios ha sufrido.\n\n\n\n\n\n\nLos diez principios de ALCOA++"
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html#un-ejemplo-la-vida-de-un-comprimido",
-    "href": "notas/2026/11-gxp/index.html#un-ejemplo-la-vida-de-un-comprimido",
-    "title": "GxP: la familia de las «buenas prácticas»",
-    "section": "Un ejemplo: la vida de un comprimido",
-    "text": "Un ejemplo: la vida de un comprimido\n\nEn el laboratorio se estudia su toxicidad en modelos no clínicos → GLP.\nSe prueba en pacientes dentro de un ensayo clínico → GCP.\nSe fabrica a escala industrial → GMP.\nViaja en camión refrigerado hasta la farmacia → GDP.\nUna vez en el mercado, se recogen y analizan las sospechas de reacciones adversas → GVP.\n\nCada paso tiene su propio reglamento, pero el hilo conductor es el mismo: demostrar que se ha hecho bien."
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#un-ejemplo-para-aterrizarlo",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html#un-ejemplo-para-aterrizarlo",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
+    "section": "Un ejemplo para aterrizarlo",
+    "text": "Un ejemplo para aterrizarlo\nImaginemos que en un estudio se toma una fotografía clínica de un paciente para evaluar una lesión:\n\nAtribuible: el sistema registra qué usuario hizo la foto (no vale una cuenta compartida por todo el equipo).\nContemporáneo: la foto lleva la fecha y hora reales de captura, no la de cuando se subió al servidor una semana después.\nOriginal: se guarda el archivo tal como salió de la cámara. Si se recorta o se comprime, eso es una copia derivada y debe quedar indicado.\nCompleto: junto a la imagen se conservan sus metadatos (dispositivo, resolución, paciente codificado…).\nTrazable: si alguien corrige la etiqueta de la imagen, queda un audit trail con el valor anterior, el nuevo, quién lo cambió, cuándo y por qué.\nPerdurable y disponible: la imagen sigue siendo accesible y legible años después, aunque cambie el software.\n\nSi falla cualquiera de estos puntos, la foto puede ser perfecta desde el punto de vista técnico y aun así no servir como evidencia."
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html#y-los-sistemas-informáticos",
-    "href": "notas/2026/11-gxp/index.html#y-los-sistemas-informáticos",
-    "title": "GxP: la familia de las «buenas prácticas»",
-    "section": "¿Y los sistemas informáticos?",
-    "text": "¿Y los sistemas informáticos?\nAquí aparece el término GxP computerised systems: cualquier software que genera, procesa o almacena datos relevantes para alguna de estas prácticas. Una hoja de Excel que calcula resultados de un ensayo de laboratorio puede ser un sistema GxP. De eso tratan el Anexo 11 para fabricación y la guía de la EMA sobre sistemas informatizados en ensayos clínicos."
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#por-qué-es-importante",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html#por-qué-es-importante",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
+    "section": "Por qué es importante",
+    "text": "Por qué es importante\nALCOA++ no es un requisito informático, sino una forma de pensar los datos. Un modelo de IA entrenado con datos que no cumplen estos principios hereda sus problemas: si no sé de dónde viene una imagen ni si la han modificado, tampoco puedo confiar del todo en lo que el modelo aprenda de ella. Garbage in, garbage out, pero con normativa europea detrás."
   },
   {
-    "objectID": "notas/2026/11-gxp/index.html#lo-que-me-llevo",
-    "href": "notas/2026/11-gxp/index.html#lo-que-me-llevo",
-    "title": "GxP: la familia de las «buenas prácticas»",
-    "section": "Lo que me llevo",
-    "text": "Lo que me llevo\nGxP no es una norma, sino una forma de trabajar. Para alguien que viene de la informática, la traducción es casi directa: control de versiones, logs, tests reproducibles y documentación. La diferencia es que aquí, si falta algo, no se rompe un build: se pone en duda la seguridad de un paciente."
-  },
-  {
-    "objectID": "notas/2026/11-gxp/index.html#referencias",
-    "href": "notas/2026/11-gxp/index.html#referencias",
-    "title": "GxP: la familia de las «buenas prácticas»",
+    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#referencias",
+    "href": "notas/2026/11-alcoa-plus-plus/index.html#referencias",
+    "title": "ALCOA++: los diez principios para que un dato sea fiable",
     "section": "Referencias",
-    "text": "Referencias\n\nDirectiva (UE) 2017/1572 de la Comisión, de 15 de septiembre de 2017, sobre principios y directrices de prácticas correctas de fabricación de medicamentos de uso humano. EUR-Lex\nComisión Europea. EudraLex Volume 4 – Good Manufacturing Practice (GMP) guidelines. Enlace\nReglamento (UE) n.º 536/2014, de 16 de abril de 2014, sobre los ensayos clínicos de medicamentos de uso humano. EUR-Lex\nICH E6(R3) Good Clinical Practice. Principios y Anexo 1 en vigor desde el 23 de julio de 2025; Anexo 2 aplicable desde el 15 de enero de 2027. EMA\nDirectiva 2004/10/CE, de 11 de febrero de 2004, sobre buenas prácticas de laboratorio.\nOCDE (1998). OECD Principles on Good Laboratory Practice. ENV/MC/CHEM(98)17.\nDirectrices de 5 de noviembre de 2013 sobre prácticas correctas de distribución de medicamentos para uso humano (2013/C 343/01).\nReglamento de Ejecución (UE) n.º 520/2012 de la Comisión, sobre actividades de farmacovigilancia."
+    "text": "Referencias\n\nEuropean Medicines Agency (2023). Guideline on computerised systems and electronic data in clinical trials (EMA/INS/GCP/112288/2023). Enlace al PDF"
+  },
+  {
+    "objectID": "notas/2026/10-david_gonzales_rivas1/index.html",
+    "href": "notas/2026/10-david_gonzales_rivas1/index.html",
+    "title": "Conocí a Diego González Rivas",
+    "section": "",
+    "text": "Diego González Rivas es un cirujano torácico de prestigio mundial, conocido por desarrollar una técnica mínimamente invasiva a través de una sola incisión.\n\nEsta técnica permite operar al paciente realizando una única y milimétrica incisión, en lugar de abrirle las costillas con un separador costal, algo muchísimo más doloroso e invasivo.\nA pesar de este gran avance, Diego decidió innovar aún más. Por ello, empresas de Silicon Valley contactaron con él. Estas empresas le ofrecían patentes que permitieran operar al paciente usando dicha técnica pero de manera más robótica.\nAsí, con el paso del tiempo y con algún que otro incoveniente con dichas empresas, logró hacer la primera cirugía puramente robótica uniportal en el mundo (URATS).\n\nTambién, un hito que me gustaría mostrar es que realizó la primera telecirugía torácida del mundo transcontinental (8000 km).\nAl finalizar la conferencia, tuve la oportunidad de preguntarle:\n\nYo: ¿Qué limites observastéis relacionado con la conexión, puesto que un desfase de milisegundos podía provocar una situación indebida?\nDiego: Ninguna, la conexión basada en starlink funcionaba sin ningún tipo de problema, era super rápida. ¿El problema? Que este tipo de conexión es carísima y, por ejemplo, hospitales públicos no se lo pueden permitir.\n\nY después, le pedí una firma. ¿Dónde? En mi portatil. Diego se sorprendío, porque era la primera vez que firmaba uno (no sé cómo lo hace, pero siempre consigue ser el primero en conseguir algo :P). ¡Hasta se hizo un vídeo para subirlo a sus redes sociales!"
+  },
+  {
+    "objectID": "notas/2026/09-bienvenida/index.html",
+    "href": "notas/2026/09-bienvenida/index.html",
+    "title": "Bienvenida",
+    "section": "",
+    "text": "Hola. Esta es mi primera nota de la web, así que, quería saludarte antes de todo :)\nNo me gustan demasiado las redes sociales, por ello no tengo ni Instagram, TikTok o incluso Linkedin. Aunque sí es cierto que tengo X/Twitter, pero el algoritmo entrenado por mí mismo de tal manera que es solo meterte en la aplicación y te empiece a aburrir XD.\nNo obstante, Linkedin me gustaba bastante, pero desde mi punto de vista, se ha convertido en algo que no me gusta (me reservo la opinión :P). Por tanto, durante mucho tiempo pensé de crear mi página web personal que sirviera para poder reemplazar este tipo de redes sociales, con la diferencia de que no existen algoritmos adictivos que te hacen scrollear mucho tiempo, y bueno, la restricción de tener que ajustarme a la manera de que cada red social te obliga a publicar contenido.\nAsí, nace este proyecto con mucha ilusión y, además, con un diseño que evoca al lugar donde nací. Así como, algunos easter eggs :)\nEn él, además de servir como portfolio, le daré las siguientes utilidades:\n\nPublicación de notas tanto profesionales como personales.\nMantendré actualizada mi biblioteca digital que no es más que un enlace simbólico a mi biblioteca física. No obstante, está sin acabar y la iré construyendo poco a poco con el paso del tiempo.\nSección de aventuras. Como una alacena donde iré guardando recuerdos y experiencias para que perduren en el tiempo.\n\nY bueno, hasta aquí la nota. Si habeís llegado hasta aquí leyendo, me apiado de vosotros, ya que aguantarme seguro que no ha tenido que ser muy fácil jeje.\nPost data (Detrás de los datos ?): esta sección es un poco más informal y personal, así que, el estilo de escritura, palabras usadas, entre otras cosas, se adaptarán a ello. Ademaś de que en esta sección se usará la IA solo cuando sea necesario y con la balanza inclinada hacia un contenido más personal."
+  },
+  {
+    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html",
+    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html",
+    "title": "Protección de tablas estadísticas",
+    "section": "",
+    "text": "Al publicar una tabla de sumas (ventas por sector y región, por ejemplo), algunas celdas pueden revelar el dato de una sola empresa o persona. Esta herramienta aplica dos reglas clásicas para encontrar esas celdas sensibles, las oculta y comprueba con programación lineal si alguien podría deducirlas a partir de los totales."
+  },
+  {
+    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html#cómo-usarla",
+    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html#cómo-usarla",
+    "title": "Protección de tablas estadísticas",
+    "section": "Cómo usarla",
+    "text": "Cómo usarla\n\nAjusta las reglas en el panel lateral: la frecuencia mínima (n) y la regla p% (p).\nEn Tabla publicada verás las celdas sensibles ocultas (en rojo) y, en el diagnóstico, si cada una queda protegida.\nSi alguna no lo está, marca celdas en Supresión secundaria hasta proteger todas. El reto: conseguirlo ocultando el menor valor posible."
+  },
+  {
+    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html#tus-datos",
+    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html#tus-datos",
+    "title": "Protección de tablas estadísticas",
+    "section": "Tus datos",
+    "text": "Tus datos\nPor defecto usa una tabla de ejemplo con 24 registros. Puedes subir tu propio CSV: una fila por unidad (empresa, persona…), con dos columnas categóricas y una numérica sin negativos. El archivo se procesa en tu navegador y no se envía a ningún sitio.\n\n\nimport {leerCSV, tiposColumnas, aRegistros, tablaMagnitud, intervalosProteccion, candidatasSecundarias,\n        intervalosFactibilidad, diagnostico, resumen} from \"./logica.js\"\nimport {h, num, intervalo, selectorArchivo, numero, deslizador, casillas, aviso, tablaCruzada,\n        tablaSimple, cifras, tarjeta} from \"../../recursos/js/herramientas/interfaz.js\"\n\ntextoEjemplo = FileAttachment(\"data.csv\").text()\n\n// Los datos: el CSV subido o, si no hay, el de ejemplo. Los errores se guardan para mostrarlos.\ncarga = {\n  try {\n    const texto = archivo ? await archivo.text() : textoEjemplo;\n    const datos = leerCSV(texto), tipos = tiposColumnas(datos);\n    return {ok: true, tipos, registros: aRegistros(datos, tipos), nombre: archivo ? archivo.name : null};\n  } catch (error) {\n    return {ok: false, error: error.message};\n  }\n}\n\ntabla = carga.ok ? tablaMagnitud(carga.registros) : null\nsensibles = carga.ok ? intervalosProteccion(tabla, {nMin, q, p}) : []\ncandidatas = carga.ok ? candidatasSecundarias(tabla, sensibles) : []\n\n// Las casillas marcadas sobreviven cuando cambian las candidatas (no es reactivo a propósito)\nmemoria = ({marcadas: []})\n\nsuprimidas = [\n  ...sensibles.map((s) =&gt; ({fila: s.fila, columna: s.columna, tipo: \"primaria\"})),\n  ...candidatas.filter((c) =&gt; secundarias.includes(c.clave))\n               .map((c) =&gt; ({fila: c.fila, columna: c.columna, tipo: \"secundaria\"}))\n]\n\ncalculo = {\n  if (!carga.ok) return null;\n  try {\n    const diag = diagnostico(sensibles, intervalosFactibilidad(tabla, suprimidas));\n    return {ok: true, diag, resumen: resumen(diag, suprimidas, tabla)};\n  } catch (error) {\n    return {ok: false, error: error.message};\n  }\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof archivo = selectorArchivo({\n  etiqueta: \"Tus datos (CSV)\",\n  ayuda: \"Una fila por unidad (empresa, persona…), no la tabla ya agregada. Tres columnas: dos \" +\n         \"categóricas (texto) y una numérica (sin negativos). Una columna llamada id se ignora. \" +\n         \"Separador: coma o punto y coma.\"\n})\n\n\n\n\n\n\n\ncarga.ok\n  ? h(\"p\", {class: \"sdc-detectadas\"},\n      h(\"strong\", {}, carga.nombre ?? \"Datos de ejemplo\"), h(\"br\"),\n      `Filas: ${carga.tipos.categoricas[0]} · Columnas: ${carga.tipos.categoricas[1]} · ` +\n      `Valor: ${carga.tipos.numerica} (${num(carga.registros.length)} registros)`)\n  : aviso(carga.error)\n\n\n\n\n\n\n\nviewof nMin = numero({etiqueta: \"Frecuencia mínima (n)\", valor: 3})\nviewof q = deslizador({etiqueta: \"Intervalo de la regla de frecuencia (q)\", valor: 10, min: 0, max: 50, sufijo: \" %\"})\nviewof p = deslizador({etiqueta: \"Regla p% (p)\", valor: 20, min: 0, max: 100})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof secundarias = {\n  const vigentes = memoria.marcadas.filter((k) =&gt; candidatas.some((c) =&gt; c.clave === k));\n  const control = casillas({\n    etiqueta: \"Supresión secundaria\", opciones: candidatas, marcadas: vigentes,\n    ayuda: \"Marca celdas para ocultarlas también y mira el diagnóstico.\",\n    vacio: \"No hay celdas que se puedan añadir.\"\n  });\n  control.addEventListener(\"input\", () =&gt; { memoria.marcadas = control.value; });\n  return control;\n}\n\n\n\n\n\n\n\n\n\n\n\nDatosMagnitudFrecuenciasCeldas sensiblesTabla publicada\n\n\n\n!carga.ok ? aviso(carga.error)\n  : h(\"div\", {class: \"herr-desplazable\"},\n      h(\"p\", {class: \"small\"},\n        `${num(carga.registros.length)} registros ${carga.nombre ? `de ${carga.nombre}` : \"de ejemplo\"}. ` +\n        \"Cada fila es una unidad y su valor suma en una celda de la tabla.\"),\n      tablaSimple([\n        {titulo: carga.tipos.categoricas[0], valor: (r) =&gt; r.fila},\n        {titulo: carga.tipos.categoricas[1], valor: (r) =&gt; r.columna},\n        {titulo: carga.tipos.numerica, valor: (r) =&gt; num(r.valor), clase: \"text-end\"}\n      ], carga.registros))\n\n\n\n\n\n\n\n\n\ncarga.ok ? tablaCruzada(tabla, {contenido: (f, c) =&gt; num(tabla.valor(f, c))}) : aviso(carga.error)\n\n\n\n\n\n\n\n\n\ncarga.ok\n  ? tablaCruzada({\n      filas: tabla.filas, columnas: tabla.columnas, total: carga.registros.length,\n      totalFila: (f) =&gt; tabla.columnas.reduce((s, c) =&gt; s + tabla.frecuencia(f, c), 0),\n      totalColumna: (c) =&gt; tabla.filas.reduce((s, f) =&gt; s + tabla.frecuencia(f, c), 0)\n    }, {contenido: (f, c) =&gt; num(tabla.frecuencia(f, c))})\n  : aviso(carga.error)\n\n\n\n\n\n\n\n\n\n!carga.ok ? aviso(carga.error)\n  : sensibles.length === 0 ? aviso(\"No hay celdas sensibles con estos parámetros.\", \"info\")\n  : tablaSimple([\n      {titulo: \"Celda\", valor: (s) =&gt; `${s.fila} · ${s.columna}`},\n      {titulo: \"Valor\", valor: (s) =&gt; num(s.valor), clase: \"text-end\"},\n      {titulo: \"Regla\", valor: (s) =&gt; s.regla},\n      {titulo: \"Intervalo de protección\", valor: (s) =&gt; intervalo(s.inferior, s.superior)}\n    ], sensibles)\n\n\n\n\n\n\n\n\n\n{\n  if (!carga.ok) return aviso(carga.error);\n  if (!calculo.ok) return aviso(calculo.error);\n  const tipo = new Map(suprimidas.map((s) =&gt; [`${s.fila}\\u0000${s.columna}`, s.tipo]));\n  const marca = (f, c) =&gt; tipo.get(`${f}\\u0000${c}`);\n  const publicada = tablaCruzada(tabla, {\n    contenido: (f, c) =&gt; (marca(f, c) ? \"x\" : num(tabla.valor(f, c))),\n    clase: (f, c) =&gt; ({primaria: \"sdc-primaria\", secundaria: \"sdc-secundaria\"})[marca(f, c)]\n  });\n  const diag = calculo.diag.length === 0\n    ? aviso(\"No hay celdas sensibles con estos parámetros.\", \"info\")\n    : tablaSimple([\n        {titulo: \"Celda\", valor: (d) =&gt; `${d.fila} · ${d.columna}`},\n        {titulo: \"Protección\", valor: (d) =&gt; intervalo(d.inferior, d.superior)},\n        {titulo: \"Factibilidad\", valor: (d) =&gt; intervalo(d.minimo, d.maximo)},\n        {titulo: \"¿Protegida?\", valor: (d) =&gt; (d.protegida ? \"Sí\" : \"No\")}\n      ], calculo.diag);\n  const r = calculo.resumen;\n  return h(\"div\", {},\n    cifras([\n      {titulo: \"Celdas protegidas\", valor: `${r.protegidas} de ${r.sensibles}`},\n      {titulo: \"Celdas suprimidas\", valor: num(r.suprimidas)},\n      {titulo: \"Valor oculto\", valor: num(r.valorOculto)}\n    ]),\n    h(\"div\", {class: \"row g-3\"},\n      h(\"div\", {class: \"col-lg-5\"}, tarjeta(\"Tabla publicada\", publicada,\n        h(\"p\", {class: \"small sdc-leyenda mb-0\"}, \"Rojo: supresión primaria · Amarillo: supresión secundaria\"))),\n      h(\"div\", {class: \"col-lg-7\"}, tarjeta(\"Diagnóstico\", diag))));\n}"
+  },
+  {
+    "objectID": "biblioteca/index.html",
+    "href": "biblioteca/index.html",
+    "title": "Biblioteca",
+    "section": "",
+    "text": "Ex libris de José Pablo Soriano Torres"
+  },
+  {
+    "objectID": "biblioteca/index.html#leyendo-ahora",
+    "href": "biblioteca/index.html#leyendo-ahora",
+    "title": "Biblioteca",
+    "section": "📖 Leyendo ahora",
+    "text": "📖 Leyendo ahora\n\n\n\n  \n    \n      \n    \n    \n      Anna Karénina\n      Lev Tolstói\n      \n      \n        Primer libro comprado en la librería Orwell\n      \n      \n        9 oct 2026\n      \n    \n  \n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "biblioteca/index.html#leídos",
+    "href": "biblioteca/index.html#leídos",
+    "title": "Biblioteca",
+    "section": "✅ Leídos",
+    "text": "✅ Leídos\n\n\n\n  \n    \n      \n    \n    \n      Patria\n      Fernando Aramburu\n      \n      \n      \n    \n  \n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "aventuras/index.html",
+    "href": "aventuras/index.html",
+    "title": "Aventuras",
+    "section": "",
+    "text": "18 oct 2026\n          \n        \n        Tree climbing con los hermanos\n        Resuelve el acertijo para ver esta aventura.\n      \n      \n        \n      \n    \n  \n\n  \n    \n      \n      \n        \n          4 oct 2026\n          \n        \n        Una cumbre secreta\n        Resuelve el acertijo para ver esta aventura.\n      \n      \n        \n      \n    \n  \n\n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "herramientas/index.html",
+    "href": "herramientas/index.html",
+    "title": "Herramientas",
+    "section": "",
+    "text": "Cada herramienta funciona entera en tu navegador: no hay que instalar nada, abre al momento y los cálculos se hacen en tu ordenador, así que ningún dato que uses sale de tu equipo. Pulsa el nombre de cualquier herramienta para abrirla."
+  },
+  {
+    "objectID": "herramientas/index.html#cómo-funcionan",
+    "href": "herramientas/index.html#cómo-funcionan",
+    "title": "Herramientas",
+    "section": "",
+    "text": "Cada herramienta funciona entera en tu navegador: no hay que instalar nada, abre al momento y los cálculos se hacen en tu ordenador, así que ningún dato que uses sale de tu equipo. Pulsa el nombre de cualquier herramienta para abrirla."
+  },
+  {
+    "objectID": "herramientas/index.html#privacidad-estadistica",
+    "href": "herramientas/index.html#privacidad-estadistica",
+    "title": "Herramientas",
+    "section": "Privacidad estadística 1",
+    "text": "Privacidad estadística 1\n\n\n  \n    Protección de tablas estadísticas\n    Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan.\n  \n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "José Pablo Soriano Torres",
+    "section": "",
+    "text": "José Pablo Soriano Torres\nInvestigador en la Universidad de Jaén · Máster en Health Data Science (URV)\n\n GitHub  Sobre mí\n\n\n\n 59°15′N 14°56′E\n\n\nActualmente, estoy investigando en la Universidad de Jaén, con el uso de modelos IA en el campo de la salud; aplico deep learning al análisis de imágenes de pacientes ostomizados en el proyecto EPPIA. Estudio el Máster en Health Data Science en la URV para especializarme en el ámbito sanitario: quiero acercar la informática a la medicina para ayudar a tantas personas como sea posible. Aquí comparto lo que voy aprendiendo por el camino: proyectos, notas, lecturas y alguna que otra aventura.\n\n\n\n\n«[…] ellos exigen del individuo la más absoluta impersonalidad, ¡y en eso cifran la sal de la vida! ¡No ser uno mismo, parecerse lo menos posible a sí mismo!»\nFiódor Dostoievski, Crimen y castigo"
+  },
+  {
+    "objectID": "notas/2026/10-articulo_video_yt/index.html",
+    "href": "notas/2026/10-articulo_video_yt/index.html",
+    "title": "Usando Manim para estudiar",
+    "section": "",
+    "text": "Portada del artículo\n\n\nEn una asignatura del máster nos comentaron que teníamos que leer un artículo. Esta asignatura se llama PROTEOMICS FOR HEALTH RESEARCH . El artículo era parte del primer tema que nos presentaban, una introducción a la proteómica, un concepto que hasta ahora desconocía totalmente.\nComencé a leerlo y me costaba entenderlo. Se tocaban conceptos muy relacionados con el ámbito bioquímico, y claro, yo más perdido que el barco del arroz.\nPensé: ¿y por qué no decirle a la IA o SI que cree un vídeo explicativo tal y cual, pero usando python? Todo por el siguiente tweet que leí de Karpathy:\n\nExplainer videos. The output format I am most bullish on is fully custom / bespoke explainer videos generated on any arbitrary topic. Experiment with things like “Create a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration”. (you’d need an API key for the latter or you can ask your LLM to find you decent free alternatives that use your local compute). This is actually starting to work!\n— Andrej Karpathy, X\n\nY como era de esperar, tenía razón XD.\nAsí, con la ayuda de Claude, generé un vídeo con Manim usando python. De la misma forma, generé el guión y comencé a grabar. El resultado es el siguiente:\n\nGracias a esto no solo me ha permitido crear un contenido bastante chulo sino que me ha permitido entender el artículo que en un inicio no tenía ni idea."
+  },
+  {
+    "objectID": "notas/2026/10-infinite-monkey-theorem/index.html",
+    "href": "notas/2026/10-infinite-monkey-theorem/index.html",
+    "title": "Teorema del mono infinito",
+    "section": "",
+    "text": "Imagina que tienes en tu casa el siguiente mono, lo vamos a llamar Paquito.\n\nA Paquito le encanta tocar los platillos, esta todo el día liado con ellos. Sin embargo, el dueño del mono piensa: ¿por qué no darle un ordenador y domesticarlo para que escriba los correos, conteste los mensajes no leídos, etc?\nAsí, le compra el nuevo macbook pro y se lo da.\n\nPaquito está flipando, pero hay un GRAN PROBLEMA.\nEs cierto que sabe tocar los platillos, pero habla un idioma que el ser humano no entiende y, por tanto, el dueño no le puede enseñar a utilizar el ordenador.\nNo obstante, el dueño de Paquito (pobre Paquito), gran fanático de Miguel Cervantes y de las matemáticas, piensa lo siguiente:\n¿Qué pasaría si Paquito estuviera pulsando las teclas del macbook de manera infinita, solo parando para comer, hacer sus necesidades y dormir?\nÉl empieza a divigar y a pensar …\nSi el macbook pro tiene 78 teclas, ¿cuál es la probabilidad de que Paquito escribiera la palabra “quijote” pulsando teclas aleatoriamente?\nLa probabilidad de que la primera tecla pulsada sea “q” es \\(\\frac{1}{78}\\), y la probabilidad de que la segunda tecla pulsada sea “u” es también \\(\\frac{1}{78}\\), y así, sucesivamente. Por tanto, la probabilidad de 7 letras formando la palabra “quijote” es:\n\\[\n\\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} = \\left(\\frac{1}{78}\\right)^7 = \\frac{1}{1.7568 \\times 10^{13}}\n\\]\nPodemos ver, que aún así, el resultado no es cero, por tanto, es posible que pueda ocurrir.\nPor otro lado, la probabilidad de no escribir la palabra “quijote” en 7 intentos es \\(1 - \\left(\\frac{1}{78}\\right)^7\\). Como los intentos son independientes, la probabilidad \\(X_n\\) de no escribir “quijote” en ningún \\(n\\) conjunto de 7 intentos es:\n\\[\nX_n = \\left(1 - \\left(\\frac{1}{78}\\right)^7\\right)^n\n\\]\nConforme \\(n\\) crece, la probabilidad de NO escribir en \\(n\\) bloques de 7 intentos la palabra “quijote”, disminuye. Para \\(n=1\\) millón, \\(X_n = 0,999999943\\), pero para \\(n = 100\\) billones, la probabilidad cae a \\(0,565923969\\).\nPor tanto, el dueño se dio cuenta que conforme el número de intentos que Paquito tenía pulsando teclas en el macbook, aumentaban, era problable que pudiera escribir cada una de las palabras que componen “Don Quijote de la Mancha”.\nY así, el pobre Paquito\nDejó de ser Paquito\nPara convertirse en Cervantes"
   },
   {
     "objectID": "notas/2026/11-anexo-11/index.html",
@@ -420,305 +553,179 @@
     "text": "Referencias\n\nComisión Europea (2011). EudraLex Volume 4, Annex 11: Computerised Systems (versión vigente). PDF\nComisión Europea (2025). Stakeholders’ Consultation on EudraLex Volume 4 – Good Manufacturing Practice Guidelines: Chapter 4, Annex 11 and New Annex 22 (borradores, julio de 2025). Enlace\nComisión Europea. EudraLex Volume 4 – Good Manufacturing Practice (GMP) guidelines. Enlace\nEMA / PIC/S (2022). Concept paper on the revision of Annex 11 of the guidelines on Good Manufacturing Practice for medicinal products – Computerised Systems."
   },
   {
-    "objectID": "notas/2026/10-infinite-monkey-theorem/index.html",
-    "href": "notas/2026/10-infinite-monkey-theorem/index.html",
-    "title": "Teorema del mono infinito",
+    "objectID": "notas/2026/11-gxp/index.html",
+    "href": "notas/2026/11-gxp/index.html",
+    "title": "GxP: la familia de las «buenas prácticas»",
     "section": "",
-    "text": "Imagina que tienes en tu casa el siguiente mono, lo vamos a llamar Paquito.\n\nA Paquito le encanta tocar los platillos, esta todo el día liado con ellos. Sin embargo, el dueño del mono piensa: ¿por qué no darle un ordenador y domesticarlo para que escriba los correos, conteste los mensajes no leídos, etc?\nAsí, le compra el nuevo macbook pro y se lo da.\n\nPaquito está flipando, pero hay un GRAN PROBLEMA.\nEs cierto que sabe tocar los platillos, pero habla un idioma que el ser humano no entiende y, por tanto, el dueño no le puede enseñar a utilizar el ordenador.\nNo obstante, el dueño de Paquito (pobre Paquito), gran fanático de Miguel Cervantes y de las matemáticas, piensa lo siguiente:\n¿Qué pasaría si Paquito estuviera pulsando las teclas del macbook de manera infinita, solo parando para comer, hacer sus necesidades y dormir?\nÉl empieza a divigar y a pensar …\nSi el macbook pro tiene 78 teclas, ¿cuál es la probabilidad de que Paquito escribiera la palabra “quijote” pulsando teclas aleatoriamente?\nLa probabilidad de que la primera tecla pulsada sea “q” es \\(\\frac{1}{78}\\), y la probabilidad de que la segunda tecla pulsada sea “u” es también \\(\\frac{1}{78}\\), y así, sucesivamente. Por tanto, la probabilidad de 7 letras formando la palabra “quijote” es:\n\\[\n\\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} \\times \\frac{1}{78} = \\left(\\frac{1}{78}\\right)^7 = \\frac{1}{1.7568 \\times 10^{13}}\n\\]\nPodemos ver, que aún así, el resultado no es cero, por tanto, es posible que pueda ocurrir.\nPor otro lado, la probabilidad de no escribir la palabra “quijote” en 7 intentos es \\(1 - \\left(\\frac{1}{78}\\right)^7\\). Como los intentos son independientes, la probabilidad \\(X_n\\) de no escribir “quijote” en ningún \\(n\\) conjunto de 7 intentos es:\n\\[\nX_n = \\left(1 - \\left(\\frac{1}{78}\\right)^7\\right)^n\n\\]\nConforme \\(n\\) crece, la probabilidad de NO escribir en \\(n\\) bloques de 7 intentos la palabra “quijote”, disminuye. Para \\(n=1\\) millón, \\(X_n = 0,999999943\\), pero para \\(n = 100\\) billones, la probabilidad cae a \\(0,565923969\\).\nPor tanto, el dueño se dio cuenta que conforme el número de intentos que Paquito tenía pulsando teclas en el macbook, aumentaban, era problable que pudiera escribir cada una de las palabras que componen “Don Quijote de la Mancha”.\nY así, el pobre Paquito\nDejó de ser Paquito\nPara convertirse en Cervantes"
+    "text": "Cuando empiezas a leer sobre regulación farmacéutica aparece una palabra que parece una errata: GxP. No lo es. Es una plantilla: Good x Practice, donde la x se sustituye por la actividad concreta."
   },
   {
-    "objectID": "notas/2026/10-articulo_video_yt/index.html",
-    "href": "notas/2026/10-articulo_video_yt/index.html",
-    "title": "Usando Manim para estudiar",
-    "section": "",
-    "text": "Portada del artículo\n\n\nEn una asignatura del máster nos comentaron que teníamos que leer un artículo. Esta asignatura se llama PROTEOMICS FOR HEALTH RESEARCH . El artículo era parte del primer tema que nos presentaban, una introducción a la proteómica, un concepto que hasta ahora desconocía totalmente.\nComencé a leerlo y me costaba entenderlo. Se tocaban conceptos muy relacionados con el ámbito bioquímico, y claro, yo más perdido que el barco del arroz.\nPensé: ¿y por qué no decirle a la IA o SI que cree un vídeo explicativo tal y cual, pero usando python? Todo por el siguiente tweet que leí de Karpathy:\n\nExplainer videos. The output format I am most bullish on is fully custom / bespoke explainer videos generated on any arbitrary topic. Experiment with things like “Create a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration”. (you’d need an API key for the latter or you can ask your LLM to find you decent free alternatives that use your local compute). This is actually starting to work!\n— Andrej Karpathy, X\n\nY como era de esperar, tenía razón XD.\nAsí, con la ayuda de Claude, generé un vídeo con Manim usando python. De la misma forma, generé el guión y comencé a grabar. El resultado es el siguiente:\n\nGracias a esto no solo me ha permitido crear un contenido bastante chulo sino que me ha permitido entender el artículo que en un inicio no tenía ni idea."
+    "objectID": "notas/2026/11-gxp/index.html#la-x-es-comodín",
+    "href": "notas/2026/11-gxp/index.html#la-x-es-comodín",
+    "title": "GxP: la familia de las «buenas prácticas»",
+    "section": "La x es comodín",
+    "text": "La x es comodín\n\n\n\n\n\n\n\n\n\nSigla\nNombre\n¿Qué cubre?\nReferencia principal en la UE\n\n\n\n\nGMP\nGood Manufacturing Practice\nFabricación de medicamentos\nDirectiva (UE) 2017/1572 y EudraLex vol. 4\n\n\nGCP\nGood Clinical Practice\nEnsayos clínicos con personas\nReglamento (UE) 536/2014 e ICH E6(R3)\n\n\nGLP\nGood Laboratory Practice\nEstudios no clínicos de seguridad (toxicología…)\nDirectiva 2004/10/CE y Principios BPL de la OCDE\n\n\nGDP\nGood Distribution Practice\nAlmacenamiento y transporte\nDirectrices 2013/C 343/01\n\n\nGVP\nGood Pharmacovigilance Practice\nVigilancia de la seguridad tras la comercialización\nReglamento de Ejecución (UE) 520/2012 y módulos GVP de la EMA\n\n\n\n(Ojo: GDP en farma no tiene nada que ver con el PIB ni con el RGPD, que en inglés es GDPR.)"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "José Pablo Soriano Torres",
-    "section": "",
-    "text": "José Pablo Soriano Torres\nInvestigador en la Universidad de Jaén · Máster en Health Data Science (URV)\n\n GitHub  Sobre mí\n\n\n\n 59°15′N 14°56′E\n\n\nActualmente, estoy investigando en la Universidad de Jaén, con el uso de modelos IA en el campo de la salud; aplico deep learning al análisis de imágenes de pacientes ostomizados en el proyecto EPPIA. Estudio el Máster en Health Data Science en la URV para especializarme en el ámbito sanitario: quiero acercar la informática a la medicina para ayudar a tantas personas como sea posible. Aquí comparto lo que voy aprendiendo por el camino: proyectos, notas, lecturas y alguna que otra aventura.\n\n\n\n\n«[…] ellos exigen del individuo la más absoluta impersonalidad, ¡y en eso cifran la sal de la vida! ¡No ser uno mismo, parecerse lo menos posible a sí mismo!»\nFiódor Dostoievski, Crimen y castigo"
+    "objectID": "notas/2026/11-gxp/index.html#lo-que-tienen-en-común",
+    "href": "notas/2026/11-gxp/index.html#lo-que-tienen-en-común",
+    "title": "GxP: la familia de las «buenas prácticas»",
+    "section": "Lo que tienen en común",
+    "text": "Lo que tienen en común\nCada GxP regula una fase distinta de la vida de un medicamento, pero todas comparten la misma idea de fondo:\n\nSi no está documentado, no ha ocurrido.\n\nDe ahí salen unos cuantos pilares que se repiten en todas ellas:\n\nTrazabilidad: poder reconstruir quién hizo qué, cuándo y por qué.\nIntegridad de datos: los datos deben cumplir ALCOA++.\nProcedimientos escritos (SOP): las tareas críticas se hacen siempre igual y siguiendo un documento aprobado.\nFormación documentada: cada persona está formada para lo que hace, y se puede demostrar.\nGestión de riesgos: el esfuerzo se concentra donde más puede afectar al paciente o al producto.\nInspecciones: las autoridades comprueban que todo lo anterior se cumple de verdad."
   },
   {
-    "objectID": "herramientas/index.html",
-    "href": "herramientas/index.html",
-    "title": "Herramientas",
-    "section": "",
-    "text": "Cada herramienta funciona entera en tu navegador: no hay que instalar nada, abre al momento y los cálculos se hacen en tu ordenador, así que ningún dato que uses sale de tu equipo. Pulsa el nombre de cualquier herramienta para abrirla."
+    "objectID": "notas/2026/11-gxp/index.html#un-ejemplo-la-vida-de-un-comprimido",
+    "href": "notas/2026/11-gxp/index.html#un-ejemplo-la-vida-de-un-comprimido",
+    "title": "GxP: la familia de las «buenas prácticas»",
+    "section": "Un ejemplo: la vida de un comprimido",
+    "text": "Un ejemplo: la vida de un comprimido\n\nEn el laboratorio se estudia su toxicidad en modelos no clínicos → GLP.\nSe prueba en pacientes dentro de un ensayo clínico → GCP.\nSe fabrica a escala industrial → GMP.\nViaja en camión refrigerado hasta la farmacia → GDP.\nUna vez en el mercado, se recogen y analizan las sospechas de reacciones adversas → GVP.\n\nCada paso tiene su propio reglamento, pero el hilo conductor es el mismo: demostrar que se ha hecho bien."
   },
   {
-    "objectID": "herramientas/index.html#cómo-funcionan",
-    "href": "herramientas/index.html#cómo-funcionan",
-    "title": "Herramientas",
-    "section": "",
-    "text": "Cada herramienta funciona entera en tu navegador: no hay que instalar nada, abre al momento y los cálculos se hacen en tu ordenador, así que ningún dato que uses sale de tu equipo. Pulsa el nombre de cualquier herramienta para abrirla."
+    "objectID": "notas/2026/11-gxp/index.html#y-los-sistemas-informáticos",
+    "href": "notas/2026/11-gxp/index.html#y-los-sistemas-informáticos",
+    "title": "GxP: la familia de las «buenas prácticas»",
+    "section": "¿Y los sistemas informáticos?",
+    "text": "¿Y los sistemas informáticos?\nAquí aparece el término GxP computerised systems: cualquier software que genera, procesa o almacena datos relevantes para alguna de estas prácticas. Una hoja de Excel que calcula resultados de un ensayo de laboratorio puede ser un sistema GxP. De eso tratan el Anexo 11 para fabricación y la guía de la EMA sobre sistemas informatizados en ensayos clínicos."
   },
   {
-    "objectID": "herramientas/index.html#privacidad-estadistica",
-    "href": "herramientas/index.html#privacidad-estadistica",
-    "title": "Herramientas",
-    "section": "Privacidad estadística 1",
-    "text": "Privacidad estadística 1\n\n\n  \n    Protección de tablas estadísticas\n    Detecta qué celdas de una tabla revelan datos individuales, ocúltalas y comprueba si los totales las delatan.\n  \n\n\n\nNo hay resultados"
-  },
-  {
-    "objectID": "aventuras/index.html",
-    "href": "aventuras/index.html",
-    "title": "Aventuras",
-    "section": "",
-    "text": "18 oct 2026\n          \n        \n        Tree climbing con los hermanos\n        Resuelve el acertijo para ver esta aventura.\n      \n      \n        \n      \n    \n  \n\n  \n    \n      \n      \n        \n          4 oct 2026\n          \n        \n        Una cumbre secreta\n        Resuelve el acertijo para ver esta aventura.\n      \n      \n        \n      \n    \n  \n\n\n\n\nNo hay resultados"
-  },
-  {
-    "objectID": "biblioteca/index.html",
-    "href": "biblioteca/index.html",
-    "title": "Biblioteca",
-    "section": "",
-    "text": "Ex libris de José Pablo Soriano Torres"
-  },
-  {
-    "objectID": "biblioteca/index.html#leyendo-ahora",
-    "href": "biblioteca/index.html#leyendo-ahora",
-    "title": "Biblioteca",
-    "section": "📖 Leyendo ahora",
-    "text": "📖 Leyendo ahora\n\n\n\n  \n    \n      \n    \n    \n      Anna Karénina\n      Lev Tolstói\n      \n      \n        Primer libro comprado en la librería Orwell\n      \n      \n        9 oct 2026\n      \n    \n  \n\n\nNo hay resultados"
-  },
-  {
-    "objectID": "biblioteca/index.html#leídos",
-    "href": "biblioteca/index.html#leídos",
-    "title": "Biblioteca",
-    "section": "✅ Leídos",
-    "text": "✅ Leídos\n\n\n\n  \n    \n      \n    \n    \n      Patria\n      Fernando Aramburu\n      \n      \n      \n    \n  \n\n\nNo hay resultados"
-  },
-  {
-    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html",
-    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html",
-    "title": "Protección de tablas estadísticas",
-    "section": "",
-    "text": "Al publicar una tabla de sumas (ventas por sector y región, por ejemplo), algunas celdas pueden revelar el dato de una sola empresa o persona. Esta herramienta aplica dos reglas clásicas para encontrar esas celdas sensibles, las oculta y comprueba con programación lineal si alguien podría deducirlas a partir de los totales."
-  },
-  {
-    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html#cómo-usarla",
-    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html#cómo-usarla",
-    "title": "Protección de tablas estadísticas",
-    "section": "Cómo usarla",
-    "text": "Cómo usarla\n\nAjusta las reglas en el panel lateral: la frecuencia mínima (n) y la regla p% (p).\nEn Tabla publicada verás las celdas sensibles ocultas (en rojo) y, en el diagnóstico, si cada una queda protegida.\nSi alguna no lo está, marca celdas en Supresión secundaria hasta proteger todas. El reto: conseguirlo ocultando el menor valor posible."
-  },
-  {
-    "objectID": "herramientas/proteccion-de-tablas-estadisticas/index.html#tus-datos",
-    "href": "herramientas/proteccion-de-tablas-estadisticas/index.html#tus-datos",
-    "title": "Protección de tablas estadísticas",
-    "section": "Tus datos",
-    "text": "Tus datos\nPor defecto usa una tabla de ejemplo con 24 registros. Puedes subir tu propio CSV: una fila por unidad (empresa, persona…), con dos columnas categóricas y una numérica sin negativos. El archivo se procesa en tu navegador y no se envía a ningún sitio.\n\n\nimport {leerCSV, tiposColumnas, aRegistros, tablaMagnitud, intervalosProteccion, candidatasSecundarias,\n        intervalosFactibilidad, diagnostico, resumen} from \"./logica.js\"\nimport {h, num, intervalo, selectorArchivo, numero, deslizador, casillas, aviso, tablaCruzada,\n        tablaSimple, cifras, tarjeta} from \"../../recursos/js/herramientas/interfaz.js\"\n\ntextoEjemplo = FileAttachment(\"data.csv\").text()\n\n// Los datos: el CSV subido o, si no hay, el de ejemplo. Los errores se guardan para mostrarlos.\ncarga = {\n  try {\n    const texto = archivo ? await archivo.text() : textoEjemplo;\n    const datos = leerCSV(texto), tipos = tiposColumnas(datos);\n    return {ok: true, tipos, registros: aRegistros(datos, tipos), nombre: archivo ? archivo.name : null};\n  } catch (error) {\n    return {ok: false, error: error.message};\n  }\n}\n\ntabla = carga.ok ? tablaMagnitud(carga.registros) : null\nsensibles = carga.ok ? intervalosProteccion(tabla, {nMin, q, p}) : []\ncandidatas = carga.ok ? candidatasSecundarias(tabla, sensibles) : []\n\n// Las casillas marcadas sobreviven cuando cambian las candidatas (no es reactivo a propósito)\nmemoria = ({marcadas: []})\n\nsuprimidas = [\n  ...sensibles.map((s) =&gt; ({fila: s.fila, columna: s.columna, tipo: \"primaria\"})),\n  ...candidatas.filter((c) =&gt; secundarias.includes(c.clave))\n               .map((c) =&gt; ({fila: c.fila, columna: c.columna, tipo: \"secundaria\"}))\n]\n\ncalculo = {\n  if (!carga.ok) return null;\n  try {\n    const diag = diagnostico(sensibles, intervalosFactibilidad(tabla, suprimidas));\n    return {ok: true, diag, resumen: resumen(diag, suprimidas, tabla)};\n  } catch (error) {\n    return {ok: false, error: error.message};\n  }\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof archivo = selectorArchivo({\n  etiqueta: \"Tus datos (CSV)\",\n  ayuda: \"Una fila por unidad (empresa, persona…), no la tabla ya agregada. Tres columnas: dos \" +\n         \"categóricas (texto) y una numérica (sin negativos). Una columna llamada id se ignora. \" +\n         \"Separador: coma o punto y coma.\"\n})\n\n\n\n\n\n\n\ncarga.ok\n  ? h(\"p\", {class: \"sdc-detectadas\"},\n      h(\"strong\", {}, carga.nombre ?? \"Datos de ejemplo\"), h(\"br\"),\n      `Filas: ${carga.tipos.categoricas[0]} · Columnas: ${carga.tipos.categoricas[1]} · ` +\n      `Valor: ${carga.tipos.numerica} (${num(carga.registros.length)} registros)`)\n  : aviso(carga.error)\n\n\n\n\n\n\n\nviewof nMin = numero({etiqueta: \"Frecuencia mínima (n)\", valor: 3})\nviewof q = deslizador({etiqueta: \"Intervalo de la regla de frecuencia (q)\", valor: 10, min: 0, max: 50, sufijo: \" %\"})\nviewof p = deslizador({etiqueta: \"Regla p% (p)\", valor: 20, min: 0, max: 100})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof secundarias = {\n  const vigentes = memoria.marcadas.filter((k) =&gt; candidatas.some((c) =&gt; c.clave === k));\n  const control = casillas({\n    etiqueta: \"Supresión secundaria\", opciones: candidatas, marcadas: vigentes,\n    ayuda: \"Marca celdas para ocultarlas también y mira el diagnóstico.\",\n    vacio: \"No hay celdas que se puedan añadir.\"\n  });\n  control.addEventListener(\"input\", () =&gt; { memoria.marcadas = control.value; });\n  return control;\n}\n\n\n\n\n\n\n\n\n\n\n\nDatosMagnitudFrecuenciasCeldas sensiblesTabla publicada\n\n\n\n!carga.ok ? aviso(carga.error)\n  : h(\"div\", {class: \"herr-desplazable\"},\n      h(\"p\", {class: \"small\"},\n        `${num(carga.registros.length)} registros ${carga.nombre ? `de ${carga.nombre}` : \"de ejemplo\"}. ` +\n        \"Cada fila es una unidad y su valor suma en una celda de la tabla.\"),\n      tablaSimple([\n        {titulo: carga.tipos.categoricas[0], valor: (r) =&gt; r.fila},\n        {titulo: carga.tipos.categoricas[1], valor: (r) =&gt; r.columna},\n        {titulo: carga.tipos.numerica, valor: (r) =&gt; num(r.valor), clase: \"text-end\"}\n      ], carga.registros))\n\n\n\n\n\n\n\n\n\ncarga.ok ? tablaCruzada(tabla, {contenido: (f, c) =&gt; num(tabla.valor(f, c))}) : aviso(carga.error)\n\n\n\n\n\n\n\n\n\ncarga.ok\n  ? tablaCruzada({\n      filas: tabla.filas, columnas: tabla.columnas, total: carga.registros.length,\n      totalFila: (f) =&gt; tabla.columnas.reduce((s, c) =&gt; s + tabla.frecuencia(f, c), 0),\n      totalColumna: (c) =&gt; tabla.filas.reduce((s, f) =&gt; s + tabla.frecuencia(f, c), 0)\n    }, {contenido: (f, c) =&gt; num(tabla.frecuencia(f, c))})\n  : aviso(carga.error)\n\n\n\n\n\n\n\n\n\n!carga.ok ? aviso(carga.error)\n  : sensibles.length === 0 ? aviso(\"No hay celdas sensibles con estos parámetros.\", \"info\")\n  : tablaSimple([\n      {titulo: \"Celda\", valor: (s) =&gt; `${s.fila} · ${s.columna}`},\n      {titulo: \"Valor\", valor: (s) =&gt; num(s.valor), clase: \"text-end\"},\n      {titulo: \"Regla\", valor: (s) =&gt; s.regla},\n      {titulo: \"Intervalo de protección\", valor: (s) =&gt; intervalo(s.inferior, s.superior)}\n    ], sensibles)\n\n\n\n\n\n\n\n\n\n{\n  if (!carga.ok) return aviso(carga.error);\n  if (!calculo.ok) return aviso(calculo.error);\n  const tipo = new Map(suprimidas.map((s) =&gt; [`${s.fila}\\u0000${s.columna}`, s.tipo]));\n  const marca = (f, c) =&gt; tipo.get(`${f}\\u0000${c}`);\n  const publicada = tablaCruzada(tabla, {\n    contenido: (f, c) =&gt; (marca(f, c) ? \"x\" : num(tabla.valor(f, c))),\n    clase: (f, c) =&gt; ({primaria: \"sdc-primaria\", secundaria: \"sdc-secundaria\"})[marca(f, c)]\n  });\n  const diag = calculo.diag.length === 0\n    ? aviso(\"No hay celdas sensibles con estos parámetros.\", \"info\")\n    : tablaSimple([\n        {titulo: \"Celda\", valor: (d) =&gt; `${d.fila} · ${d.columna}`},\n        {titulo: \"Protección\", valor: (d) =&gt; intervalo(d.inferior, d.superior)},\n        {titulo: \"Factibilidad\", valor: (d) =&gt; intervalo(d.minimo, d.maximo)},\n        {titulo: \"¿Protegida?\", valor: (d) =&gt; (d.protegida ? \"Sí\" : \"No\")}\n      ], calculo.diag);\n  const r = calculo.resumen;\n  return h(\"div\", {},\n    cifras([\n      {titulo: \"Celdas protegidas\", valor: `${r.protegidas} de ${r.sensibles}`},\n      {titulo: \"Celdas suprimidas\", valor: num(r.suprimidas)},\n      {titulo: \"Valor oculto\", valor: num(r.valorOculto)}\n    ]),\n    h(\"div\", {class: \"row g-3\"},\n      h(\"div\", {class: \"col-lg-5\"}, tarjeta(\"Tabla publicada\", publicada,\n        h(\"p\", {class: \"small sdc-leyenda mb-0\"}, \"Rojo: supresión primaria · Amarillo: supresión secundaria\"))),\n      h(\"div\", {class: \"col-lg-7\"}, tarjeta(\"Diagnóstico\", diag))));\n}"
-  },
-  {
-    "objectID": "notas/2026/09-bienvenida/index.html",
-    "href": "notas/2026/09-bienvenida/index.html",
-    "title": "Bienvenida",
-    "section": "",
-    "text": "Hola. Esta es mi primera nota de la web, así que, quería saludarte antes de todo :)\nNo me gustan demasiado las redes sociales, por ello no tengo ni Instagram, TikTok o incluso Linkedin. Aunque sí es cierto que tengo X/Twitter, pero el algoritmo entrenado por mí mismo de tal manera que es solo meterte en la aplicación y te empiece a aburrir XD.\nNo obstante, Linkedin me gustaba bastante, pero desde mi punto de vista, se ha convertido en algo que no me gusta (me reservo la opinión :P). Por tanto, durante mucho tiempo pensé de crear mi página web personal que sirviera para poder reemplazar este tipo de redes sociales, con la diferencia de que no existen algoritmos adictivos que te hacen scrollear mucho tiempo, y bueno, la restricción de tener que ajustarme a la manera de que cada red social te obliga a publicar contenido.\nAsí, nace este proyecto con mucha ilusión y, además, con un diseño que evoca al lugar donde nací. Así como, algunos easter eggs :)\nEn él, además de servir como portfolio, le daré las siguientes utilidades:\n\nPublicación de notas tanto profesionales como personales.\nMantendré actualizada mi biblioteca digital que no es más que un enlace simbólico a mi biblioteca física. No obstante, está sin acabar y la iré construyendo poco a poco con el paso del tiempo.\nSección de aventuras. Como una alacena donde iré guardando recuerdos y experiencias para que perduren en el tiempo.\n\nY bueno, hasta aquí la nota. Si habeís llegado hasta aquí leyendo, me apiado de vosotros, ya que aguantarme seguro que no ha tenido que ser muy fácil jeje.\nPost data (Detrás de los datos ?): esta sección es un poco más informal y personal, así que, el estilo de escritura, palabras usadas, entre otras cosas, se adaptarán a ello. Ademaś de que en esta sección se usará la IA solo cuando sea necesario y con la balanza inclinada hacia un contenido más personal."
-  },
-  {
-    "objectID": "notas/2026/10-david_gonzales_rivas1/index.html",
-    "href": "notas/2026/10-david_gonzales_rivas1/index.html",
-    "title": "Conocí a Diego González Rivas",
-    "section": "",
-    "text": "Diego González Rivas es un cirujano torácico de prestigio mundial, conocido por desarrollar una técnica mínimamente invasiva a través de una sola incisión.\n\nEsta técnica permite operar al paciente realizando una única y milimétrica incisión, en lugar de abrirle las costillas con un separador costal, algo muchísimo más doloroso e invasivo.\nA pesar de este gran avance, Diego decidió innovar aún más. Por ello, empresas de Silicon Valley contactaron con él. Estas empresas le ofrecían patentes que permitieran operar al paciente usando dicha técnica pero de manera más robótica.\nAsí, con el paso del tiempo y con algún que otro incoveniente con dichas empresas, logró hacer la primera cirugía puramente robótica uniportal en el mundo (URATS).\n\nTambién, un hito que me gustaría mostrar es que realizó la primera telecirugía torácida del mundo transcontinental (8000 km).\nAl finalizar la conferencia, tuve la oportunidad de preguntarle:\n\nYo: ¿Qué limites observastéis relacionado con la conexión, puesto que un desfase de milisegundos podía provocar una situación indebida?\nDiego: Ninguna, la conexión basada en starlink funcionaba sin ningún tipo de problema, era super rápida. ¿El problema? Que este tipo de conexión es carísima y, por ejemplo, hospitales públicos no se lo pueden permitir.\n\nY después, le pedí una firma. ¿Dónde? En mi portatil. Diego se sorprendío, porque era la primera vez que firmaba uno (no sé cómo lo hace, pero siempre consigue ser el primero en conseguir algo :P). ¡Hasta se hizo un vídeo para subirlo a sus redes sociales!"
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "",
-    "text": "Leyendo la Guideline on computerised systems and electronic data in clinical trials de la EMA me encontré con un acrónimo que aparece una y otra vez: ALCOA++. Parece una sopa de letras, pero en realidad responde a una pregunta muy sencilla:\nEn un ensayo clínico, la respuesta importa mucho. De esos datos depende que un medicamento se apruebe o no y, sobre todo, la seguridad de los pacientes que participan. Por eso los inspectores no solo miran qué dice un dato, sino cómo se generó, quién lo tocó y si se puede reconstruir su historia."
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#de-dónde-viene",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html#de-dónde-viene",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "De dónde viene",
-    "text": "De dónde viene\nEl acrónimo original, ALCOA, se atribuye a Stan W. Woollen, de la FDA, en los años 90. Tenía cinco letras. Con el tiempo se le añadieron cuatro más (ALCOA+) y, finalmente, una décima: la trazabilidad (ALCOA++). Esta última versión es la que recoge la guía de la EMA, vigente desde septiembre de 2023."
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#las-diez-letras",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html#las-diez-letras",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "Las diez letras",
-    "text": "Las diez letras\n\n\n\n\n\n\n\n\nLetra\nPrincipio\nEn una frase\n\n\n\n\nA\nAttributable (atribuible)\nSe sabe quién generó o modificó el dato y cuándo.\n\n\nL\nLegible (legible)\nSe puede leer y entender, hoy y dentro de años.\n\n\nC\nContemporaneous (contemporáneo)\nSe registró en el momento en que ocurrió, no días después de memoria.\n\n\nO\nOriginal (original)\nEs el primer registro (o una copia certificada), no una transcripción cualquiera.\n\n\nA\nAccurate (exacto)\nRefleja fielmente lo que pasó, sin errores.\n\n\nC\nComplete (completo)\nNo falta nada, incluidos los metadatos y el historial de cambios.\n\n\nC\nConsistent (consistente)\nSe registra de la misma forma siempre, con fechas y secuencias coherentes.\n\n\nE\nEnduring (perdurable)\nSe conserva durante todo el tiempo exigido, sin degradarse.\n\n\nA\nAvailable (disponible)\nSe puede consultar cuando hace falta, por ejemplo, en una inspección.\n\n\nT\nTraceable (trazable)\nSe puede reconstruir toda su vida: de dónde viene y qué cambios ha sufrido.\n\n\n\n\n\n\nLos diez principios de ALCOA++"
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#un-ejemplo-para-aterrizarlo",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html#un-ejemplo-para-aterrizarlo",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "Un ejemplo para aterrizarlo",
-    "text": "Un ejemplo para aterrizarlo\nImaginemos que en un estudio se toma una fotografía clínica de un paciente para evaluar una lesión:\n\nAtribuible: el sistema registra qué usuario hizo la foto (no vale una cuenta compartida por todo el equipo).\nContemporáneo: la foto lleva la fecha y hora reales de captura, no la de cuando se subió al servidor una semana después.\nOriginal: se guarda el archivo tal como salió de la cámara. Si se recorta o se comprime, eso es una copia derivada y debe quedar indicado.\nCompleto: junto a la imagen se conservan sus metadatos (dispositivo, resolución, paciente codificado…).\nTrazable: si alguien corrige la etiqueta de la imagen, queda un audit trail con el valor anterior, el nuevo, quién lo cambió, cuándo y por qué.\nPerdurable y disponible: la imagen sigue siendo accesible y legible años después, aunque cambie el software.\n\nSi falla cualquiera de estos puntos, la foto puede ser perfecta desde el punto de vista técnico y aun así no servir como evidencia."
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#por-qué-es-importante",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html#por-qué-es-importante",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "Por qué es importante",
-    "text": "Por qué es importante\nALCOA++ no es un requisito informático, sino una forma de pensar los datos. Un modelo de IA entrenado con datos que no cumplen estos principios hereda sus problemas: si no sé de dónde viene una imagen ni si la han modificado, tampoco puedo confiar del todo en lo que el modelo aprenda de ella. Garbage in, garbage out, pero con normativa europea detrás."
-  },
-  {
-    "objectID": "notas/2026/11-alcoa-plus-plus/index.html#referencias",
-    "href": "notas/2026/11-alcoa-plus-plus/index.html#referencias",
-    "title": "ALCOA++: los diez principios para que un dato sea fiable",
-    "section": "Referencias",
-    "text": "Referencias\n\nEuropean Medicines Agency (2023). Guideline on computerised systems and electronic data in clinical trials (EMA/INS/GCP/112288/2023). Enlace al PDF"
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html",
-    "href": "notas/2026/11-anexo-22/index.html",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "",
-    "text": "AdvertenciaEstado a noviembre de 2026\n\n\n\nEl Anexo 22 es todavía un borrador (julio de 2025). No es vinculante y el texto final puede cambiar, sobre todo en lo relativo a la IA generativa."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#qué-es",
-    "href": "notas/2026/11-anexo-22/index.html#qué-es",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "¿Qué es?",
-    "text": "¿Qué es?\nEs un anexo nuevo de las GMP europeas (EudraLex vol. 4), el primero escrito específicamente para la inteligencia artificial. Lo redactó el grupo de inspectores GMP de la EMA junto con PIC/S y se publicó para consulta junto con el borrador del Anexo 11.\nSe aplica a modelos de IA integrados en sistemas informatizados que se usan en aplicaciones críticas de la fabricación de medicamentos y principios activos, es decir, aquellas que afectan directamente a la seguridad del paciente, a la calidad del producto o a la integridad de los datos."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#la-gran-decisión-qué-modelos-sí-y-cuáles-no",
-    "href": "notas/2026/11-anexo-22/index.html#la-gran-decisión-qué-modelos-sí-y-cuáles-no",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "La gran decisión: qué modelos sí y cuáles no",
-    "text": "La gran decisión: qué modelos sí y cuáles no\nEsta es la parte que más debate ha generado. El borrador solo contempla para usos críticos los modelos:\n\nEstáticos: sus parámetros quedan congelados una vez desplegados; no siguen aprendiendo en producción.\nDeterministas: con la misma entrada, dan siempre la misma salida.\n\nY excluye de las aplicaciones críticas:\n\nLos modelos dinámicos, que aprenden de forma continua.\nLos modelos probabilísticos, cuya salida puede variar con la misma entrada.\nLa IA generativa y los LLM.\n\nEstos últimos podrían usarse en tareas no críticas, siempre con una persona cualificada que revise el resultado."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#qué-exige-a-los-modelos-permitidos",
-    "href": "notas/2026/11-anexo-22/index.html#qué-exige-a-los-modelos-permitidos",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "Qué exige a los modelos permitidos",
-    "text": "Qué exige a los modelos permitidos\nA grandes rasgos, el borrador pide:\n\nUso previsto definido: qué hace el modelo, con qué datos, en qué parte del proceso y con qué limitaciones.\nCriterios de aceptación: métricas de rendimiento fijadas antes de probar el modelo, al menos tan buenas como las del proceso al que sustituye.\nDatos de test independientes y representativos: los datos de prueba no pueden haberse usado para entrenar el modelo.\nExplicabilidad: poder entender en qué se basa una decisión.\nConfianza: registrar cuán seguro está el modelo de cada predicción y actuar cuando la confianza es baja.\nSupervisión en operación: control de cambios, monitorización del rendimiento y revisión humana cuando sea necesario."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#un-ejemplo",
-    "href": "notas/2026/11-anexo-22/index.html#un-ejemplo",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "Un ejemplo",
-    "text": "Un ejemplo\nUna planta usa una red neuronal convolucional para detectar defectos en viales mediante visión artificial:\n\nUso previsto: clasificar viales en «aceptable» o «rechazo» a partir de imágenes de una cámara concreta.\nCriterio de aceptación: la tasa de defectos no detectados debe ser igual o inferior a la de la inspección manual.\nTest independiente: un conjunto de imágenes que el modelo nunca ha visto, con defectos reales de todos los tipos.\nOperación: si se cambia la cámara o la iluminación, se trata como un cambio controlado y se vuelve a evaluar el modelo.\n\nEste planteamiento me resulta familiar: separar train y test, fijar métricas antes de mirar resultados y vigilar el data drift son buenas prácticas de machine learning de toda la vida. La diferencia es que aquí pasan a ser una exigencia regulatoria."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#cómo-encaja-con-el-resto",
-    "href": "notas/2026/11-anexo-22/index.html#cómo-encaja-con-el-resto",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
-    "section": "Cómo encaja con el resto",
-    "text": "Cómo encaja con el resto\n\nAnexo 11: el modelo vive dentro de un sistema informatizado, así que el Anexo 11 sigue aplicándose. El Anexo 22 añade los requisitos específicos de IA.\nLey de IA de la UE (Reglamento 2024/1689): es una ley horizontal para cualquier sector; el Anexo 22 es una guía específica de fabricación farmacéutica. Son complementarias."
-  },
-  {
-    "objectID": "notas/2026/11-anexo-22/index.html#lo-que-me-llevo",
-    "href": "notas/2026/11-anexo-22/index.html#lo-que-me-llevo",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "objectID": "notas/2026/11-gxp/index.html#lo-que-me-llevo",
+    "href": "notas/2026/11-gxp/index.html#lo-que-me-llevo",
+    "title": "GxP: la familia de las «buenas prácticas»",
     "section": "Lo que me llevo",
-    "text": "Lo que me llevo\nEl Anexo 22 está pensado para la fabricación, no para la investigación clínica, pero su forma de pensar sirve para cualquier modelo que se use en salud: definir para qué sirve, probarlo con datos que no ha visto y no dejarlo solo una vez desplegado. Habrá que ver si el texto final abre más la puerta a la IA generativa; la EMA reunió a expertos en verano de 2026 precisamente para debatirlo."
+    "text": "Lo que me llevo\nGxP no es una norma, sino una forma de trabajar. Para alguien que viene de la informática, la traducción es casi directa: control de versiones, logs, tests reproducibles y documentación. La diferencia es que aquí, si falta algo, no se rompe un build: se pone en duda la seguridad de un paciente."
   },
   {
-    "objectID": "notas/2026/11-anexo-22/index.html#referencias",
-    "href": "notas/2026/11-anexo-22/index.html#referencias",
-    "title": "Anexo 22: la primera norma GMP europea sobre inteligencia artificial",
+    "objectID": "notas/2026/11-gxp/index.html#referencias",
+    "href": "notas/2026/11-gxp/index.html#referencias",
+    "title": "GxP: la familia de las «buenas prácticas»",
     "section": "Referencias",
-    "text": "Referencias\n\nComisión Europea (2025). EudraLex Volume 4, Annex 22: Artificial Intelligence (borrador para consulta, julio de 2025). Página de la consulta\nEMA (2026). Good manufacturing practice: Multistakeholder workshop on expert contributions to artificial intelligence guidance development (Annex 22), 30 de junio – 1 de julio de 2026. Enlace\nReglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Ley de IA). EUR-Lex"
+    "text": "Referencias\n\nDirectiva (UE) 2017/1572 de la Comisión, de 15 de septiembre de 2017, sobre principios y directrices de prácticas correctas de fabricación de medicamentos de uso humano. EUR-Lex\nComisión Europea. EudraLex Volume 4 – Good Manufacturing Practice (GMP) guidelines. Enlace\nReglamento (UE) n.º 536/2014, de 16 de abril de 2014, sobre los ensayos clínicos de medicamentos de uso humano. EUR-Lex\nICH E6(R3) Good Clinical Practice. Principios y Anexo 1 en vigor desde el 23 de julio de 2025; Anexo 2 aplicable desde el 15 de enero de 2027. EMA\nDirectiva 2004/10/CE, de 11 de febrero de 2004, sobre buenas prácticas de laboratorio.\nOCDE (1998). OECD Principles on Good Laboratory Practice. ENV/MC/CHEM(98)17.\nDirectrices de 5 de noviembre de 2013 sobre prácticas correctas de distribución de medicamentos para uso humano (2013/C 343/01).\nReglamento de Ejecución (UE) n.º 520/2012 de la Comisión, sobre actividades de farmacovigilancia."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html",
-    "href": "notas/2026/11-iso-42001/index.html",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "objectID": "notas/2026/11-iso-9001-27001/index.html",
+    "href": "notas/2026/11-iso-9001-27001/index.html",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
     "section": "",
-    "text": "Si ISO 9001 es la norma de la calidad e ISO/IEC 27001 la de la seguridad de la información, ISO/IEC 42001 es la de la inteligencia artificial. Se publicó en diciembre de 2023 y es la primera norma internacional que permite certificar cómo una organización gestiona la IA."
+    "text": "Las GxP son obligatorias por ley. Las normas ISO, en cambio, son voluntarias: una organización decide adoptarlas y, si quiere, certificarse con una entidad externa. Aun así, en el sector salud son casi imprescindibles, porque clientes, hospitales y socios suelen pedirlas."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#qué-es-un-aims",
-    "href": "notas/2026/11-iso-42001/index.html#qué-es-un-aims",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
-    "section": "¿Qué es un AIMS?",
-    "text": "¿Qué es un AIMS?\nLa norma define los requisitos de un sistema de gestión de la IA (AI Management System, AIMS). No evalúa si un modelo concreto es bueno, sino si la organización que lo desarrolla, lo usa o lo vende tiene un marco para hacerlo de forma responsable a lo largo de todo su ciclo de vida.\nSe aplica tanto a quien desarrolla IA como a quien solo la usa o la integra en sus productos."
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#una-estructura-común",
+    "href": "notas/2026/11-iso-9001-27001/index.html#una-estructura-común",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "section": "Una estructura común",
+    "text": "Una estructura común\nLas dos siguen la misma estructura armonizada de ISO para sistemas de gestión. Si entiendes una, ya tienes media otra:\n\n\n\n\n\n\n\nCláusula\nContenido\n\n\n\n\n4\nContexto de la organización\n\n\n5\nLiderazgo\n\n\n6\nPlanificación (riesgos y oportunidades, objetivos)\n\n\n7\nApoyo (recursos, competencia, documentación)\n\n\n8\nOperación\n\n\n9\nEvaluación del desempeño (auditorías internas, revisión por la dirección)\n\n\n10\nMejora\n\n\n\nDetrás está el ciclo PDCA: planificar, hacer, verificar y actuar, y vuelta a empezar."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#la-misma-estructura-de-siempre",
-    "href": "notas/2026/11-iso-42001/index.html#la-misma-estructura-de-siempre",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
-    "section": "La misma estructura de siempre",
-    "text": "La misma estructura de siempre\nSigue la estructura armonizada de ISO (cláusulas 4 a 10), igual que ISO 9001 e ISO/IEC 27001. Por eso es fácil integrarla en un sistema de gestión que ya exista. Lo específico de la IA aparece en:\n\nEvaluación de riesgos de IA: sesgos, falta de transparencia, errores con consecuencias para las personas, uso indebido…\nEvaluación de impacto de los sistemas de IA: cómo puede afectar el sistema a personas, grupos y a la sociedad.\nAnexo A: controles de referencia, por ejemplo sobre políticas de IA, datos usados por los sistemas, ciclo de vida, información a las partes interesadas, uso responsable y relaciones con terceros.\nAnexo B: guía para implementar esos controles."
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#iso-9001-gestión-de-la-calidad",
+    "href": "notas/2026/11-iso-9001-27001/index.html#iso-9001-gestión-de-la-calidad",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "section": "ISO 9001: gestión de la calidad",
+    "text": "ISO 9001: gestión de la calidad\nEs la norma de sistemas de gestión más extendida del mundo. No dice cómo fabricar un producto concreto; dice cómo organizarse para hacerlo bien de forma sistemática y satisfacer al cliente. Se apoya en siete principios de gestión de la calidad (definidos en ISO 9000):\n\nEnfoque al cliente\nLiderazgo\nCompromiso de las personas\nEnfoque a procesos\nMejora\nToma de decisiones basada en la evidencia\nGestión de las relaciones\n\nNovedad: el 16 de septiembre de 2026 se publicó ISO 9001:2026, que sustituye a la versión de 2015. Es una evolución, no una revolución. Entre los cambios:\n\nSe añade la promoción de la cultura de la calidad y el comportamiento ético como responsabilidad de la dirección (5.1.1).\nLa cláusula 6.1 separa más claramente los riesgos de las oportunidades.\nSe refuerza la gestión de los cambios en el sistema (6.3).\n\nLas organizaciones certificadas con la versión de 2015 tienen hasta el 30 de septiembre de 2029 para pasar a la nueva."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#un-ejemplo",
-    "href": "notas/2026/11-iso-42001/index.html#un-ejemplo",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#isoiec-27001-seguridad-de-la-información",
+    "href": "notas/2026/11-iso-9001-27001/index.html#isoiec-27001-seguridad-de-la-información",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "section": "ISO/IEC 27001: seguridad de la información",
+    "text": "ISO/IEC 27001: seguridad de la información\nDefine cómo montar un SGSI (sistema de gestión de la seguridad de la información). Su objetivo es proteger tres propiedades de la información, la llamada tríada CIA:\n\nConfidencialidad: solo accede quien debe.\nIntegridad: la información no se altera sin control.\nDisponibilidad: está accesible cuando se necesita.\n\nEl núcleo es la evaluación de riesgos: identificar amenazas y vulnerabilidades y decidir cómo tratarlas. Para ello, el Anexo A ofrece un catálogo de 93 controles agrupados en cuatro temas: organizativos, de personas, físicos y tecnológicos. No todos son obligatorios: la organización elige los que necesita y justifica sus decisiones en la Declaración de Aplicabilidad. La guía de cómo implementar cada control está en la norma hermana, ISO/IEC 27002.\nLa versión vigente es la de 2022, con una enmienda de 2024 que añade la consideración del cambio climático en el análisis del contexto. No existe una edición de 2026."
+  },
+  {
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#un-ejemplo",
+    "href": "notas/2026/11-iso-9001-27001/index.html#un-ejemplo",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
     "section": "Un ejemplo",
-    "text": "Un ejemplo\nUn grupo de investigación desarrolla un modelo de deep learning para analizar fotografías clínicas. Siguiendo ISO/IEC 42001, se preguntaría:\n\nDatos: ¿de dónde vienen las imágenes? ¿Son representativas de todos los tipos de piel, edades y condiciones de captura?\nImpacto: ¿qué pasa si el modelo se equivoca? ¿Quién revisa sus resultados antes de tomar una decisión clínica?\nCiclo de vida: ¿cómo se documentan las versiones del modelo? ¿Cuándo se reentrena y quién lo aprueba?\nTransparencia: ¿saben los profesionales y pacientes que están usando una herramienta de IA y cuáles son sus limitaciones?"
+    "text": "Un ejemplo\nUn hospital que desarrolla una herramienta de IA con imágenes clínicas:\n\nCon ISO 9001 demostraría que tiene procesos definidos para diseñar, probar y mejorar la herramienta, y que recoge y atiende las quejas de los usuarios.\nCon ISO/IEC 27001 demostraría que ha analizado los riesgos de las imágenes (acceso no autorizado, pérdida, manipulación) y que aplica controles como cifrado, gestión de accesos o copias de seguridad."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#y-la-ley-de-ia-europea",
-    "href": "notas/2026/11-iso-42001/index.html#y-la-ley-de-ia-europea",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
-    "section": "¿Y la Ley de IA europea?",
-    "text": "¿Y la Ley de IA europea?\nLa Ley de IA (Reglamento (UE) 2024/1689) es obligatoria; ISO/IEC 42001 es voluntaria. Implantar la norma ayuda a cumplir parte de la ley (gestión de riesgos, documentación, supervisión humana), pero no garantiza su cumplimiento automáticamente.\nLa Ley de IA ya ha sido modificada por el Reglamento (UE) 2026/1744 (el «Omnibus digital» sobre IA), que cambió el calendario de algunas obligaciones. Conviene comprobar siempre las fechas vigentes en el texto consolidado."
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#cómo-se-relacionan-con-gxp",
+    "href": "notas/2026/11-iso-9001-27001/index.html#cómo-se-relacionan-con-gxp",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
+    "section": "¿Cómo se relacionan con GxP?",
+    "text": "¿Cómo se relacionan con GxP?\nSe solapan mucho. El Anexo 11 revisado incluye una sección de seguridad que recuerda a ISO 27001, y los sistemas de calidad farmacéuticos comparten la lógica de ISO 9001. Pero hay una diferencia clave: un certificado ISO no sustituye el cumplimiento GxP, que es obligatorio e inspeccionado por las autoridades sanitarias."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#normas-relacionadas",
-    "href": "notas/2026/11-iso-42001/index.html#normas-relacionadas",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
-    "section": "Normas relacionadas",
-    "text": "Normas relacionadas\n\nISO/IEC 22989: conceptos y terminología de IA.\nISO/IEC 23894: guía de gestión de riesgos de la IA.\nISO/IEC 27001: seguridad de la información; muchos controles se complementan."
-  },
-  {
-    "objectID": "notas/2026/11-iso-42001/index.html#lo-que-me-llevo",
-    "href": "notas/2026/11-iso-42001/index.html#lo-que-me-llevo",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#lo-que-me-llevo",
+    "href": "notas/2026/11-iso-9001-27001/index.html#lo-que-me-llevo",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
     "section": "Lo que me llevo",
-    "text": "Lo que me llevo\nISO/IEC 42001 lleva a la IA lo que otras normas llevan haciendo décadas con la calidad o la seguridad: no basta con que algo funcione, hay que poder demostrar que se gestiona de forma responsable. Para quien investiga con IA en salud, es una buena lista de preguntas incómodas que conviene hacerse antes de que nos las haga otra persona."
+    "text": "Lo que me llevo\nISO 9001 responde a «¿hacemos bien las cosas y lo podemos demostrar?». ISO/IEC 27001 responde a «¿protegemos bien la información y lo podemos demostrar?». La segunda parte de las dos preguntas es la que importa: en todas estas normas, la evidencia lo es todo."
   },
   {
-    "objectID": "notas/2026/11-iso-42001/index.html#referencias",
-    "href": "notas/2026/11-iso-42001/index.html#referencias",
-    "title": "ISO/IEC 42001: un sistema de gestión para la inteligencia artificial",
+    "objectID": "notas/2026/11-iso-9001-27001/index.html#referencias",
+    "href": "notas/2026/11-iso-9001-27001/index.html#referencias",
+    "title": "ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información",
     "section": "Referencias",
-    "text": "Referencias\n\nISO/IEC 42001:2023. Information technology — Artificial intelligence — Management system. ISO/IEC, 2023.\nISO/IEC 22989:2022. Information technology — Artificial intelligence — Artificial intelligence concepts and terminology. ISO/IEC, 2022.\nISO/IEC 23894:2023. Information technology — Artificial intelligence — Guidance on risk management. ISO/IEC, 2023.\nReglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Ley de IA). EUR-Lex\nReglamento (UE) 2026/1744, que modifica el Reglamento (UE) 2024/1689 (Omnibus digital sobre IA)."
+    "text": "Referencias\n\nISO 9001:2026. Quality management systems — Requirements. Ed. 6. International Organization for Standardization, 2026.\nISO 9000:2015. Quality management systems — Fundamentals and vocabulary. International Organization for Standardization, 2015.\nISO/IEC 27001:2022. Information security, cybersecurity and privacy protection — Information security management systems — Requirements. ISO/IEC, 2022.\nISO/IEC 27001:2022/Amd 1:2024. Amendment 1: Climate action changes. ISO/IEC, 2024.\nISO/IEC 27002:2022. Information security, cybersecurity and privacy protection — Information security controls. ISO/IEC, 2022."
   },
   {
-    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html",
-    "href": "notas/2026/11-participacion-en-caepia-26/index.html",
-    "title": "Participación en CAEPIA 26",
+    "objectID": "notas/2026/11-rgpd/index.html",
+    "href": "notas/2026/11-rgpd/index.html",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
     "section": "",
-    "text": "Es la XXI Conferencia de la Asociación Española para la Inteligencia Artificial, que se celebró los días del 11 al 13 de Noviembre de 2026 en Jaén.\nUn foro bienal abierto a investigadores de todo el mundo para presentar y debatir sus últimos avances científicos y tecnológicos en IA."
+    "text": "Del RGPD (Reglamento General de Protección de Datos, GDPR en inglés) casi todo el mundo conoce los avisos de cookies. Pero es mucho más: es la norma que regula cualquier tratamiento de datos personales en la UE desde el 25 de mayo de 2018. Y si trabajas con datos de salud, es la que más te afecta."
   },
   {
-    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#calidad-de-imágenes-médicas",
-    "href": "notas/2026/11-participacion-en-caepia-26/index.html#calidad-de-imágenes-médicas",
-    "title": "Participación en CAEPIA 26",
-    "section": "Calidad de imágenes médicas",
-    "text": "Calidad de imágenes médicas\nPor un lado, el uso de fotografía clínica no estandariza posee de por sí una gran variabilidad:\n\nVariabilidad del propio dispositivos usado: lente, procesado, nivel de conocimiento a la hora de echar la foto.\nVariabilidad de cara a la institución: iluminación de cada consulta, protocolos de captura, aparación de objetos no representativos de la región de interés.\nVariabilidad del paciente: morfología individual como vello, cicatrices, rasgos específicos como lunares.\n\nPor tanto, el modelo puede aprender estos rasgos de variabilidad en lugar de los ragos inherentes a la patología que estamos estudiando, provocando lo que se conoce como shorcut learning.\nAsí, es primordial el papel del personal médico a la hora de tomar dichas imágenes. Y es muy necesario que se entrenen dichas personas para poder obtener un conjunto de datos de calidad y que sea útil para desarrollar una solución adecuada."
+    "objectID": "notas/2026/11-rgpd/index.html#conceptos-básicos",
+    "href": "notas/2026/11-rgpd/index.html#conceptos-básicos",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Conceptos básicos",
+    "text": "Conceptos básicos\n\nDato personal: cualquier información sobre una persona identificada o identificable, aunque sea de forma indirecta.\nTratamiento: casi cualquier cosa que se haga con los datos, como recogerlos, guardarlos, analizarlos, compartirlos o borrarlos.\nResponsable del tratamiento: quien decide para qué y cómo se tratan los datos.\nEncargado del tratamiento: quien trata los datos por cuenta del responsable, por ejemplo un proveedor de la nube."
   },
   {
-    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#particionamiento-de-imágenes-médicas",
-    "href": "notas/2026/11-participacion-en-caepia-26/index.html#particionamiento-de-imágenes-médicas",
-    "title": "Participación en CAEPIA 26",
-    "section": "Particionamiento de imágenes médicas",
-    "text": "Particionamiento de imágenes médicas\nPor otro lado, el científico de datos, que se encarga de crear modelos predictivos basados en IA, debe realizar un particionamiento adecuados de los mismos.\nHay diferentes niveles, del menos exigente hasta el más cercano a la realidad clínica:\n\nHold-out estratificado: misma prevalencia patológica en entrenamiento, validación y prueba.\nAislamiento de pacientes: el ID del paciente es el ancla, todas sus imágenes van al mismo conjunto.\nValidación multicéntrica: entrenar con \\(N-1\\) centros y evaluar en un centro nunca visto.\n\nPara ver la importancia de estas decisiones realizamos pruebas sobre imágenes de pacientes ostomizados reales.\nEn el primer caso, se comparó el rendimiento de usar un hold-out estratificado vs aislamiento por pacientes. ¿Qué vimos? El rendimiento se desploma; el F1 macro cayó del 88.8% hasta el 44.7%.\nEn el segundo caso, se comparó el rendimiento de usar un hold-out estratificado vs una validación multicéntrica. En este caso, también se desploma el rendimiento. Cayendo 43 puntos porcentuales tanto el Accuracy como la F1."
+    "objectID": "notas/2026/11-rgpd/index.html#los-siete-principios-artículo-5",
+    "href": "notas/2026/11-rgpd/index.html#los-siete-principios-artículo-5",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Los siete principios (artículo 5)",
+    "text": "Los siete principios (artículo 5)\n\n\n\n\n\n\n\nPrincipio\nEn una frase\n\n\n\n\nLicitud, lealtad y transparencia\nHay una base legal y la persona sabe qué se hace con sus datos\n\n\nLimitación de la finalidad\nSe recogen para un fin concreto y no se usan para otro incompatible\n\n\nMinimización\nSolo los datos necesarios, ni uno más\n\n\nExactitud\nCorrectos y actualizados\n\n\nLimitación del plazo de conservación\nNo se guardan más tiempo del necesario\n\n\nIntegridad y confidencialidad\nProtegidos frente a accesos, pérdidas o daños\n\n\nResponsabilidad proactiva\nEl responsable debe poder demostrar que cumple todo lo anterior\n\n\n\n¿Te suena? El último principio es el mismo espíritu de GxP y de las normas ISO: no basta con cumplir, hay que poder demostrarlo."
   },
   {
-    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#mensaje-principal",
-    "href": "notas/2026/11-participacion-en-caepia-26/index.html#mensaje-principal",
-    "title": "Participación en CAEPIA 26",
-    "section": "Mensaje principal",
-    "text": "Mensaje principal\nUn modelo con métricas excelentes puede ser clínicamente inviable si su particionamiento es deficiente.\nEn definitiva:\n\nLos resultados no lo son todo. Métricas altas con particionaes aleatorias pueden esconder shorcut learning.\nEl diseño de la validación tiene gran importancia.\nHay que auditar dónde mira o dónde toma atención el modelo."
+    "objectID": "notas/2026/11-rgpd/index.html#los-datos-de-salud-son-especiales",
+    "href": "notas/2026/11-rgpd/index.html#los-datos-de-salud-son-especiales",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Los datos de salud son especiales",
+    "text": "Los datos de salud son especiales\nEl artículo 9 considera los datos de salud, genéticos y biométricos categorías especiales: en principio, está prohibido tratarlos, salvo excepciones como el consentimiento explícito, la asistencia sanitaria o la investigación científica con garantías adecuadas (artículo 89).\nEn España, la LOPDGDD (Ley Orgánica 3/2018) desarrolla el RGPD y su disposición adicional decimoséptima regula específicamente el uso de datos de salud en investigación."
   },
   {
-    "objectID": "notas/2026/11-participacion-en-caepia-26/index.html#para-más-información",
-    "href": "notas/2026/11-participacion-en-caepia-26/index.html#para-más-información",
-    "title": "Participación en CAEPIA 26",
-    "section": "Para más información",
-    "text": "Para más información\nPara una explicación más detallada se puede ver en el propio trabajo a continuación."
+    "objectID": "notas/2026/11-rgpd/index.html#seudonimizar-no-es-anonimizar",
+    "href": "notas/2026/11-rgpd/index.html#seudonimizar-no-es-anonimizar",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Seudonimizar no es anonimizar",
+    "text": "Seudonimizar no es anonimizar\nEs una de las confusiones más habituales:\n\nDatos seudonimizados: se sustituyen los identificadores por un código, pero con información adicional (la «llave») se puede volver a identificar a la persona. Siguen siendo datos personales y el RGPD se aplica.\nDatos anónimos: ya no se puede identificar a la persona por ningún medio razonable. El RGPD deja de aplicarse.\n\nCon imágenes médicas, la anonimización es más difícil de lo que parece: una fotografía puede contener una cara, un tatuaje o metadatos con fecha, hora y dispositivo."
+  },
+  {
+    "objectID": "notas/2026/11-rgpd/index.html#un-ejemplo",
+    "href": "notas/2026/11-rgpd/index.html#un-ejemplo",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Un ejemplo",
+    "text": "Un ejemplo\nUn proyecto de investigación recoge fotografías clínicas de pacientes para entrenar un modelo de IA:\n\nBase legal y transparencia: el paciente recibe información clara sobre el proyecto y, según el caso, da su consentimiento.\nMinimización: se recorta la imagen a la zona de interés y se eliminan los metadatos innecesarios.\nSeudonimización: cada paciente tiene un código; la tabla que relaciona códigos y nombres se guarda aparte y con acceso restringido.\nEvaluación de impacto (artículo 35): por tratar datos de salud a gran escala con tecnologías nuevas, probablemente sea obligatoria.\nBrechas de seguridad (artículo 33): si se pierden o filtran datos, hay 72 horas para notificarlo a la autoridad de control (en España, la AEPD)."
+  },
+  {
+    "objectID": "notas/2026/11-rgpd/index.html#va-a-cambiar-el-rgpd",
+    "href": "notas/2026/11-rgpd/index.html#va-a-cambiar-el-rgpd",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "¿Va a cambiar el RGPD?",
+    "text": "¿Va a cambiar el RGPD?\nEn noviembre de 2025 la Comisión Europea propuso el Omnibus digital, que modificaría partes del RGPD y de las normas sobre cookies. A finales de noviembre de 2026 sigue siendo una propuesta: el Consejo ya tiene su posición, pero el Parlamento todavía no. Mientras tanto, el RGPD se aplica sin cambios.\nEn el ámbito de la salud también conviene seguir el Espacio Europeo de Datos Sanitarios (Reglamento (UE) 2025/327), que regulará el uso secundario de datos de salud para investigación."
+  },
+  {
+    "objectID": "notas/2026/11-rgpd/index.html#lo-que-me-llevo",
+    "href": "notas/2026/11-rgpd/index.html#lo-que-me-llevo",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Lo que me llevo",
+    "text": "Lo que me llevo\nEl RGPD no prohíbe investigar con datos de salud; exige hacerlo con cabeza: con una finalidad clara, solo con los datos necesarios, protegidos y pudiendo demostrarlo. Muchas de sus exigencias son, al final, buenas prácticas de ingeniería de datos con nombre jurídico."
+  },
+  {
+    "objectID": "notas/2026/11-rgpd/index.html#referencias",
+    "href": "notas/2026/11-rgpd/index.html#referencias",
+    "title": "RGPD: proteger los datos personales (sobre todo los de salud)",
+    "section": "Referencias",
+    "text": "Referencias\n\nReglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD). EUR-Lex\nLey Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD). BOE\nComisión Europea (2025). Propuesta de Reglamento sobre el Omnibus digital, COM(2025) 837, procedimiento 2025/0360(COD).\nReglamento (UE) 2025/327, de 11 de febrero de 2025, relativo al Espacio Europeo de Datos Sanitarios. EUR-Lex"
   },
   {
     "objectID": "notas/index.html",
     "href": "notas/index.html",
     "title": "Notas",
     "section": "",
-    "text": "Todas 12\n\n  Apuntes 8\n\n  Vivencias 3\n\n  Curiosidades 1\n\n\n\n\n  \n    28 nov 2026\n    \n      \n        Regulación en salud\n        Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud.\n         Serie de 7 notas\n      \n      \n        \n        \n          GxP: la familia de las «buenas prácticas»\n          Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar.\n        \n        \n        \n          ALCOA++: los diez principios para que un dato sea fiable\n          Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud).\n        \n        \n        \n          Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión)\n          Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025.\n        \n        \n        \n          Anexo 22: la primera norma GMP europea sobre inteligencia artificial\n          Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM.\n        \n        \n        \n          ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información\n          Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información.\n        \n        \n        \n          ISO/IEC 42001: un sistema de gestión para la inteligencia artificial\n          La primera norma certificable para gestionar la IA de forma responsable dentro de una organización.\n        \n        \n        \n          RGPD: proteger los datos personales (sobre todo los de salud)\n          Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud.\n        \n        \n      \n    \n    \n    Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud. · GxP: la familia de las «buenas prácticas» · Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar. · regulación · salud · datos · ALCOA++: los diez principios para que un dato sea fiable · Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud). · datos · salud · regulación · Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión) · Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025. · regulación · datos · calidad · Anexo 22: la primera norma GMP europea sobre inteligencia artificial · Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM. · IA · regulación · salud · ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información · Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información. · calidad · seguridad · regulación · ISO/IEC 42001: un sistema de gestión para la inteligencia artificial · La primera norma certificable para gestionar la IA de forma responsable dentro de una organización. · IA · calidad · regulación · RGPD: proteger los datos personales (sobre todo los de salud) · Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud. · privacidad · datos · salud · regulación\n  \n\n  \n    24 nov 2026\n    \n      Participación en CAEPIA 26\n      \n        Comunicación del trabajo sobre calidad y particionamiento de fotografías clínicas.\n      \n      \n        \n          \n            conferencia\n          \n            IA\n          \n            salud\n          \n            datos\n          \n        \n      \n    \n  \n\n  \n    15 oct 2026\n    \n      Teorema del mono infinito\n      \n        No conocía este 'teorema' y me pareció bastante curioso\n      \n      \n        \n          \n            stuff\n          \n            mono\n          \n        \n      \n    \n  \n\n  \n    7 oct 2026\n    \n      Conocí a Diego González Rivas\n      \n        Charla divulgativa en la UJA con sorpresa al final\n      \n      \n        \n          \n            sorpresas\n          \n            medicina\n          \n            cirugía\n          \n        \n      \n    \n  \n\n  \n    4 oct 2026\n    \n      Usando Manim para estudiar\n      \n        Estudiando un artículo del máster a través de la creación de un vídeo explicativo\n      \n      \n        \n          \n            master\n          \n        \n      \n    \n  \n\n  \n    24 sept 2026\n    \n      Bienvenida\n      \n        Primera nota: por qué he creado esta web.\n      \n      \n        \n          \n            personal\n          \n        \n      \n    \n  \n\n\n\nNo hay resultados"
+    "text": "Todas 13\n\n  Apuntes 9\n\n  Vivencias 3\n\n  Curiosidades 1\n\n\n\n\n  \n    21 dic 2026\n    \n      \n        Cuántica\n        \n         Serie de 1 nota\n      \n      \n        \n        \n          El algoritmo cuántico de Deutsch\n          Explicando paso a paso el algoritmo de Deutsch frente a los algoritmos clásicos\n        \n        \n      \n    \n    \n    El algoritmo cuántico de Deutsch · Explicando paso a paso el algoritmo de Deutsch frente a los algoritmos clásicos\n  \n\n  \n    28 nov 2026\n    \n      \n        Regulación en salud\n        Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud.\n         Serie de 7 notas\n      \n      \n        \n        \n          GxP: la familia de las «buenas prácticas»\n          Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar.\n        \n        \n        \n          ALCOA++: los diez principios para que un dato sea fiable\n          Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud).\n        \n        \n        \n          Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión)\n          Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025.\n        \n        \n        \n          Anexo 22: la primera norma GMP europea sobre inteligencia artificial\n          Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM.\n        \n        \n        \n          ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información\n          Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información.\n        \n        \n        \n          ISO/IEC 42001: un sistema de gestión para la inteligencia artificial\n          La primera norma certificable para gestionar la IA de forma responsable dentro de una organización.\n        \n        \n        \n          RGPD: proteger los datos personales (sobre todo los de salud)\n          Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud.\n        \n        \n      \n    \n    \n    Las normas y buenas prácticas que hay detrás de los datos, la calidad y la IA en el sector salud. · GxP: la familia de las «buenas prácticas» · Qué significa la x de GxP y por qué todo en la industria farmacéutica gira alrededor de documentar. · regulación · salud · datos · ALCOA++: los diez principios para que un dato sea fiable · Qué significa ALCOA++ y por qué importa tanto en ensayos clínicos (y en cualquier proyecto con datos de salud). · datos · salud · regulación · Anexo 11: el reglamento de los sistemas informáticos en farma (y su gran revisión) · Qué dice el Anexo 11 de las GMP europeas, por qué se está reescribiendo y qué cambia en el borrador de 2025. · regulación · datos · calidad · Anexo 22: la primera norma GMP europea sobre inteligencia artificial · Qué modelos de IA podrían usarse en la fabricación de medicamentos según el borrador del Anexo 22, y por qué deja fuera a los LLM. · IA · regulación · salud · ISO 9001 e ISO/IEC 27001: calidad y seguridad de la información · Dos normas certificables con la misma estructura: una para hacer bien las cosas y otra para proteger la información. · calidad · seguridad · regulación · ISO/IEC 42001: un sistema de gestión para la inteligencia artificial · La primera norma certificable para gestionar la IA de forma responsable dentro de una organización. · IA · calidad · regulación · RGPD: proteger los datos personales (sobre todo los de salud) · Los principios del Reglamento General de Protección de Datos explicados con un ejemplo de investigación en salud. · privacidad · datos · salud · regulación\n  \n\n  \n    24 nov 2026\n    \n      Participación en CAEPIA 26\n      \n        Comunicación del trabajo sobre calidad y particionamiento de fotografías clínicas.\n      \n      \n        \n          \n            conferencia\n          \n            IA\n          \n            salud\n          \n            datos\n          \n        \n      \n    \n  \n\n  \n    15 oct 2026\n    \n      Teorema del mono infinito\n      \n        No conocía este 'teorema' y me pareció bastante curioso\n      \n      \n        \n          \n            stuff\n          \n            mono\n          \n        \n      \n    \n  \n\n  \n    7 oct 2026\n    \n      Conocí a Diego González Rivas\n      \n        Charla divulgativa en la UJA con sorpresa al final\n      \n      \n        \n          \n            sorpresas\n          \n            medicina\n          \n            cirugía\n          \n        \n      \n    \n  \n\n  \n    4 oct 2026\n    \n      Usando Manim para estudiar\n      \n        Estudiando un artículo del máster a través de la creación de un vídeo explicativo\n      \n      \n        \n          \n            master\n          \n        \n      \n    \n  \n\n  \n    24 sept 2026\n    \n      Bienvenida\n      \n        Primera nota: por qué he creado esta web.\n      \n      \n        \n          \n            personal\n          \n        \n      \n    \n  \n\n\n\nNo hay resultados"
   },
   {
     "objectID": "sobre-mi/proyectos/ahp-solver/index.html",

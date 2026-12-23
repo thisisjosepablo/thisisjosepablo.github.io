@@ -16,8 +16,203 @@
 <height>76</height>
 <width>144</width>
 </image>
-<generator>quarto-1.11.9</generator>
-<lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>El algoritmo cuántico de Deutsch</title>
+  <dc:creator>José Pablo Soriano Torres</dc:creator>
+  <link>https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/</link>
+  <description><![CDATA[ 
+
+
+<!-- Copia del title-block.html de Quarto con migas de pan al principio.
+     Las migas se definen con "migas" (lista de {texto, enlace}) en el _metadata.yml de cada carpeta.
+     En las aventuras muestra también lugar, coordenadas y datos si están en la cabecera;
+     en los proyectos, el tipo y los botones de código, demo y web. -->
+
+
+
+<p>El algoritmo de Deutsch fue el <strong>primer algoritmo cuántico de la historia</strong> que demostró una ventaja cuántica frente a cualquier otro algoritmo clásico. Fue propuesto por David Deutsch en 1985.</p>
+<div id="fig-david" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-david-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/david.jpg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-david-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: David Deutsch
+</figcaption>
+</figure>
+</div>
+<section id="motivación" class="level1">
+<h1>Motivación</h1>
+<p>Según la <strong>tesis de Church-Turing</strong> dice, más o menos, que todo lo que se puede calcular lo puede hacer una máquina de Turing, es decir, un ordenador clásico, un objeto físico que obedece las leyes de la física. Estas leyes fundamentales de la física son <strong>cuánticas</strong>, no clásicas. Por tanto, Deutsch pensó que si la naturaleza es cuántica, una máquina de Turing clásica no puede simularla de forma eficiente. Así que el modelo correcto de computación tiene que ser cuántico y, por tanto, propuso el <strong>ordenador cuántico universal</strong>.</p>
+<p>Sin embargo, el problema que se encontró fue que necesitaba demostrar algo.</p>
+<blockquote class="blockquote">
+<p>Que un ordenador cuántico pudiera hacer algo que el clásico no lo pudiera hacer igual de bien.</p>
+</blockquote>
+<p>Y para ello, cogío resolver de manera clásica y cuántica el problema de paridad.</p>
+</section>
+<section id="problema-de-paridad" class="level1">
+<h1>Problema de paridad</h1>
+<p>Tenemos como <strong>entrada</strong> la siguiente función:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af:%20%5C%7B0,1%5C%7D%20%5Crightarrow%20%5C%7B0,1%5C%7D%0A"></p>
+<p>Y como <strong>salida</strong> tendremos:</p>
+<ul>
+<li>0 si la función <img src="https://latex.codecogs.com/png.latex?f"> es constante, es decir, <img src="https://latex.codecogs.com/png.latex?f(0)=f(1)">.</li>
+<li>1 si la función <img src="https://latex.codecogs.com/png.latex?f"> es balanceada, es decir, <img src="https://latex.codecogs.com/png.latex?f(0)%5Cne%20f(1)">.</li>
+</ul>
+<p>Básicamente, tenemos que evaluar una función que desconocemos y, en función de los valores que obtenemos de ella, clasificarla como <strong>constante</strong> o <strong>balanceada</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">a</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.latex?f_1(a)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.latex?f_2(a)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.latex?f_3(a)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.latex?f_4(a)"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Según la salida de la tabla anterior, vemos:</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.latex?f_1"> y <img src="https://latex.codecogs.com/png.latex?f_4"> son constantes, luego el problema de paridad nos daría 0.</li>
+<li><img src="https://latex.codecogs.com/png.latex?f_2"> y <img src="https://latex.codecogs.com/png.latex?f_3"> son balanceadas, luego el problema de paridad nos daría 1.</li>
+</ul>
+</section>
+<section id="algoritmo-clásico" class="level1">
+<h1>Algoritmo clásico</h1>
+<p>¿Cuántas llamadas debería hacer un algoritmo clásico a la desconocida función <img src="https://latex.codecogs.com/png.latex?f"> para resolver este problema?</p>
+<p>Por ejemplo, escogemos <img src="https://latex.codecogs.com/png.latex?a=0"> y al evaluar la función obtenemos <img src="https://latex.codecogs.com/png.latex?f(a)=f(0)=0">. Con una única llamada a la función, no seríamos capaces de saber si es constante o balanceada. Necesesitaríamos evaluar <img src="https://latex.codecogs.com/png.latex?f(1)">.</p>
+<blockquote class="blockquote">
+<p>Con cualquier algoritmo clásico necesitaríamos <strong>2 consultas</strong> para poder clasificar la función según su paridad.</p>
+</blockquote>
+</section>
+<section id="algoritmo-cuántico" class="level1">
+<h1>Algoritmo cuántico</h1>
+<p>Hemos visto que el límite de un algoritmo clásico era que una consulta solo da un valor, y para conocer la relación entre dos valores necesitaríamos los dos.</p>
+<p>¿Qué busca el algoritmo cuántico?</p>
+<p>Imagina una moneda y quieres saber si es legal (cara y cruz) o trucada (dos lados iguales). Normalmente tienes que mirar los dos lados. El algoritmo de Deutsch, usando un ordenador cuántico, lo averigua mirando una sola vez. No ve qué hay en cada lado: solo detecta si los lados coinciden.</p>
+<p>Para ello, Deutsch diseño el circuito cuántico que vemos en la siguiente figure Figura&nbsp;2.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Consideraciones.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A continuación, se entenderá que el lector tiene unos conocimientos básicos sobre los fundamentos y operaciones cuánticas.</p>
+</div>
+</div>
+<div id="fig-circuito" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-circuito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/circuit.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-circuito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Circuito cuántico
+</figcaption>
+</figure>
+</div>
+<p>En este circuito, la función <img src="https://latex.codecogs.com/png.latex?f"> se convierte en una matriz unitaria <img src="https://latex.codecogs.com/png.latex?U_f"> que su entrada y salida se ve reflejada en la Figura&nbsp;3 . <img src="https://latex.codecogs.com/png.latex?%0AU_f(%7Cy%5Crangle%20%5Cotimes%20%7Cx%5Crangle)%20=%20%7Cy%5Coplus%20f(x)%5Crangle%20%5Cotimes%20%7Cx%5Crangle%0A"></p>
+<div id="fig-uf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/uf.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Operación sobre <img src="https://latex.codecogs.com/png.latex?f"> en un circuito cuántico
+</figcaption>
+</figure>
+</div>
+<p>Así, tomando como entrada <strong>dos qubits</strong> podremos saber si la función <img src="https://latex.codecogs.com/png.latex?U_f"> es balanceada o constante, únicamente haciendo una única consulta a <img src="https://latex.codecogs.com/png.latex?U_f">, en lugar de dos, tal y como sería en un algortimo clásico.</p>
+<p>Nuestro primer paso se puede apreciar en Figura&nbsp;4. Sería obtener el valor de <img src="https://latex.codecogs.com/png.latex?A">.</p>
+<div id="fig-paso1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paso1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/A.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paso1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Primer paso para obtener A
+</figcaption>
+</figure>
+</div>
+<p><img src="https://latex.codecogs.com/png.latex?%0AA%20=%20H%20%7C1%5Crangle%20%20%5Cotimes%20H%20%7C0%5Crangle%20=%20%7C-%5Crangle%20%5Cotimes%20%7C+%5Crangle%20=%20%5Cfrac%7B1%7D%7B2%7D(%7C0%5Crangle-%7C1%5Crangle)%7C0%5Crangle%20+%20%5Cfrac%7B1%7D%7B2%7D(%7C0%5Crangle+%7C1%5Crangle)%7C1%5Crangle%0A"></p>
+<p>Descomponemos de esta manera el producto tensorial de estos dos qubits para hacernos la vida más bonita. Y el motivo es que según la definición de cómo se aplica <img src="https://latex.codecogs.com/png.latex?U_f">, el qubit a la derecha sale de la misma forma, es decir, no es afectado, por tanto, se extrae factor común de este qubit.</p>
+<p>El siguiente paso es el que vemos en la Figura&nbsp;5. Consiste aplicar <img src="https://latex.codecogs.com/png.latex?A"> sobre la función <img src="https://latex.codecogs.com/png.latex?U_f">, es decir, <strong>hacer una consulta</strong>.</p>
+<div id="fig-paso2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paso2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/B.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paso2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Hacer una consulta a la función
+</figcaption>
+</figure>
+</div>
+<p><img src="https://latex.codecogs.com/png.latex?%0AB%20=%20U_f%20A%20=%20%5Cfrac%7B1%7D%7B2%7D(%7C0%20%5Coplus%20f(0)%5Crangle-%7C1%20%5Coplus%20f(0)%20%5Crangle)%7C0%5Crangle%20+%20%5Cfrac%7B1%7D%7B2%7D(%7C0%20%5Coplus%20f(1)%20%5Crangle+%7C1%20%5Coplus%20f(1)%20%5Crangle)%7C1%5Crangle%0A"></p>
+<p>Sabiendo que <img src="https://latex.codecogs.com/png.latex?%7C0%20%5Coplus%20a%20%5Crangle%20-%20%7C1%20%5Coplus%20a%20%5Crangle%20=%20(-1)%5Ea%20(%7C0%5Crangle%20-%20%7C1%5Crangle)">. Lo aplicamos a <img src="https://latex.codecogs.com/png.latex?B">.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AB%20=%20%5Cfrac%7B1%7D%7B2%7D((-1)%5E%7Bf(0)%7D(%7C0%5Crangle%20-%20%7C1%5Crangle))%7C0%5Crangle%20+%20%5Cfrac%7B1%7D%7B2%7D((-1)%5E%7Bf(1)%7D%20(%7C0%5Crangle%20-%20%7C1%5Crangle))%7C1%5Crangle%0A"></p>
+<p>Y a continuación, podemos extraer como factor común <img src="https://latex.codecogs.com/png.latex?%7C-%5Crangle%20=%20%5Cfrac%7B1%7D%7B%5Csqrt%7B2%7D%7D%20(%7C0%5Crangle%20-%20%7C1%5Crangle)">, por tanto, quedaría:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AB%20=%20%7C-%5Crangle%20(%5Cfrac%7B(-1)%5E%7Bf(0)%7D%7C0%5Crangle%20+%20(-1)%5E%7Bf(1)%7D%7C1%5Crangle%7D%7B%5Csqrt%7B2%7D%7D)%0A"></p>
+<blockquote class="blockquote">
+<p>Como recordatorio, el símbolo <img src="https://latex.codecogs.com/png.latex?%5Coplus"> es la puerta XOR. Da 1 cuando las dos entradas son distintas y 0 cuando las dos entradas son iguales.</p>
+</blockquote>
+<p>Además, simplificaremos un poquito más el valor <img src="https://latex.codecogs.com/png.latex?B">, sacando factor común de <img src="https://latex.codecogs.com/png.latex?(-1)%5E%7Bf(0)%7D"> , quedando:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AB%20=%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20(%5Cfrac%7B%7C0%5Crangle%20+%20(-1)%5E%7Bf(0)%20%5Coplus%20f(1)%7D%7C1%5Crangle%7D%7B%5Csqrt%7B2%7D%7D)%0A"></p>
+<blockquote class="blockquote">
+<p>Ten en cuenta que <img src="https://latex.codecogs.com/png.latex?f(0)%20%5Coplus%20f(0)%20=%200">. Y que <img src="https://latex.codecogs.com/png.latex?0%20%5Coplus%20f(1)%20=%20f(1)">.</p>
+</blockquote>
+<p>Así, el valor <img src="https://latex.codecogs.com/png.latex?B"> depende ahora del valor que tome <img src="https://latex.codecogs.com/png.latex?f(0)%20%5Coplus%20f(1)">, quedando:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AB%20=%20%5Cbegin%7Bcases%7D%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%7C+%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%200%20%5C%5C%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%7C-%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%201%20%20%20%0A%20%20%20%20%5Cend%7Bcases%7D%0A"></p>
+<p>Finalmente, <strong>antes de la medición</strong> nos queda el último paso que se puede ver en Figura&nbsp;6 . Esta paso consiste en aplicar al qubit de la derecha, la puerta H.</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AC%20=%20%5Cbegin%7Bcases%7D%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20H%20%7C+%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%200%20%5C%5C%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20H%20%7C-%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%201%20%20%20%0A%20%20%20%20%5Cend%7Bcases%7D%0A"></p>
+<p>Donde los resultados de aplicar dicha puerta quedan como:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AC%20=%20%5Cbegin%7Bcases%7D%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%7C0%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%200%20%5C%5C%0A%20%20%20%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%7C1%5Crangle%20&amp;%20%5Ctext%7Bif%20%7D%20f(0)%20%5Coplus%20f(1)%20=%201%20%20%20%0A%20%20%20%20%5Cend%7Bcases%7D%0A"></p>
+<p>Que simplificando la expresión, finalmente nos queda:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AC=%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%7Cf(0)%20%5Coplus%20f(1)%5Crangle%20=%20(-1)%5E%7Bf(0)%7D%7C-%5Crangle%20%5Cotimes%20%7Cf(0)%20%5Coplus%20f(1)%5Crangle%0A"></p>
+<div id="fig-paso3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paso3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/imgs/C.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paso3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Aplicar la puerta Hadamard al qubit de la derecha
+</figcaption>
+</figure>
+</div>
+<p>Finalmente, aplicamos la <strong>medición</strong> sobre el qubit de la derecha, <img src="https://latex.codecogs.com/png.latex?%7Cf(0)%20%5Coplus%20f(1)%5Crangle"> , que es el que está representado en el circuito. ¿Qué puede pasar?</p>
+<ul>
+<li>Que <img src="https://latex.codecogs.com/png.latex?f"> sea <strong>constante</strong> y por tanto, <img src="https://latex.codecogs.com/png.latex?%7Cf(0)%20%5Coplus%20f(1)%5Crangle%20=%20%7C0%5Crangle"> y, que al medir <img src="https://latex.codecogs.com/png.latex?%7C0%5Crangle"> sale el valor 0 con una probabilidad del 100%. Obteniendo <strong>la salida</strong> esperada para cuando <img src="https://latex.codecogs.com/png.latex?f"> es constante.</li>
+<li>Que <img src="https://latex.codecogs.com/png.latex?f"> sea <strong>balanceada</strong> y por tanto, <img src="https://latex.codecogs.com/png.latex?%7Cf(0)%20%5Coplus%20f(1)%5Crangle%20=%20%7C1%5Crangle"> y, que al medir <img src="https://latex.codecogs.com/png.latex?%7C1%5Crangle"> sale el valor 1 con una probabilidad del 100%. Obteniendo <strong>la salida</strong> esperada para cuando <img src="https://latex.codecogs.com/png.latex?f"> es balanceada.</li>
+</ul>
+<p><strong>Desarrollando así, un algoritmo capaz de detectar la paridad de una función, únicamente haciendo una consulta a la misma</strong>. En contraposición de los algoritmos clásicos que necesitan 2 consultas.</p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://thisisjosepablo.github.io/notas/2026/12-el-algoritmo-cuantico-de-deutsch/</guid>
+  <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
   <title>ALCOA++: los diez principios para que un dato sea fiable</title>
   <dc:creator>José Pablo Soriano Torres</dc:creator>
