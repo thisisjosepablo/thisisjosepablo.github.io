@@ -1,0 +1,190 @@
+---
+title: "El algoritmo cuántico de Deutsch"
+description: "Explicando paso a paso el algoritmo de Deutsch frente a los algoritmos clásicos"
+date: 2026-12-21
+grupo: Apuntes
+serie: "Cuántica"
+orden: 1
+categories: []
+---
+
+El algoritmo de Deutsch fue el **primer algoritmo cuántico de la historia** que demostró una ventaja cuántica frente a cualquier otro algoritmo clásico.
+Fue propuesto por David Deutsch en 1985.
+
+
+![David Deutsch](imgs/david.jpg){#fig-david}
+
+
+# Motivación
+
+Según la **tesis de Church-Turing** dice, más o menos, que todo lo que se puede calcular lo puede hacer una máquina de Turing, es decir, un ordenador clásico, un objeto físico que obedece las leyes de la física. Estas leyes fundamentales de la física son **cuánticas**, no clásicas. Por tanto, Deutsch pensó que si la naturaleza es cuántica, una máquina de Turing clásica no puede simularla de forma eficiente. Así que el modelo correcto de computación tiene que ser cuántico y, por tanto, propuso el **ordenador cuántico universal**.
+
+
+Sin embargo, el problema que se encontró fue que necesitaba demostrar algo.
+
+> Que un ordenador cuántico pudiera hacer algo que el clásico no lo pudiera hacer igual de bien.
+
+Y para ello, cogío resolver de manera clásica y cuántica el problema de paridad.
+
+
+# Problema de paridad
+
+Tenemos como **entrada** la siguiente función:
+
+$$
+f: \{0,1\} \rightarrow \{0,1\}
+$$
+
+Y como **salida** tendremos:
+
+- 0 si la función $f$ es constante, es decir, $f(0)=f(1)$.
+- 1 si la función $f$ es balanceada, es decir, $f(0)\ne f(1)$.
+
+Básicamente, tenemos que evaluar una función que desconocemos y, en función de los valores que obtenemos de ella, clasificarla como **constante** o **balanceada**.
+
+|a|$f_1(a)$|$f_2(a)$|$f_3(a)$|$f_4(a)$|
+|:----:|:----:|:----:|:----:|:----:|
+|0|0|0|1|1|
+|1|0|1|0|1|
+
+
+Según la salida de la tabla anterior, vemos:
+
+- $f_1$ y $f_4$ son constantes, luego el problema de paridad nos daría 0.
+- $f_2$ y $f_3$ son balanceadas, luego el problema de paridad nos daría 1.
+
+
+
+# Algoritmo clásico
+
+¿Cuántas llamadas debería hacer un algoritmo clásico a la desconocida función $f$ para resolver este problema?
+
+Por ejemplo, escogemos $a=0$ y al evaluar la función obtenemos $f(a)=f(0)=0$. Con una única llamada a la función, no seríamos capaces de saber si es constante o balanceada. Necesesitaríamos evaluar $f(1)$.
+
+> Con cualquier algoritmo clásico necesitaríamos **2 consultas** para poder clasificar la función según su paridad.
+
+
+# Algoritmo cuántico
+
+Hemos visto que el límite de un algoritmo clásico era que una consulta solo da un valor, y para conocer la relación entre dos valores necesitaríamos los dos.
+
+¿Qué busca el algoritmo cuántico?
+
+Imagina una moneda y quieres saber si es legal (cara y cruz) o trucada (dos lados iguales). Normalmente tienes que mirar los dos lados. El algoritmo de Deutsch, usando un ordenador cuántico, lo averigua mirando una sola vez. No ve qué hay en cada lado: solo detecta si los lados coinciden.
+
+Para ello, Deutsch diseño el circuito cuántico que vemos en la siguiente figure @fig-circuito.
+
+::: {.callout-note}
+## Consideraciones.
+A continuación, se entenderá que el lector tiene unos conocimientos básicos sobre los fundamentos y operaciones cuánticas.
+:::
+
+![Circuito cuántico](imgs/circuit.svg){#fig-circuito}
+
+En este circuito, la función $f$ se convierte en una matriz unitaria $U_f$ que su entrada y salida se ve reflejada en la @fig-uf .
+$$
+U_f(|y\rangle \otimes |x\rangle) = |y\oplus f(x)\rangle \otimes |x\rangle
+$$
+
+
+![Operación sobre $f$ en un circuito cuántico](imgs/uf.svg){#fig-uf}
+
+
+Así, tomando como entrada **dos qubits** podremos saber si la función $U_f$ es balanceada o constante, únicamente haciendo una única consulta a $U_f$, en lugar de dos, tal y como sería en un algortimo clásico.
+
+
+Nuestro primer paso se puede apreciar en @fig-paso1. Sería obtener el valor de $A$.
+
+![Primer paso para obtener A](imgs/A.svg){#fig-paso1}
+
+
+$$
+A = H |1\rangle  \otimes H |0\rangle = |-\rangle \otimes |+\rangle = \frac{1}{2}(|0\rangle-|1\rangle)|0\rangle + \frac{1}{2}(|0\rangle+|1\rangle)|1\rangle 
+$$
+
+
+Descomponemos de esta manera el producto tensorial de estos dos qubits para hacernos la vida más bonita. Y el motivo es que según la definición de cómo se aplica $U_f$, el qubit a la derecha sale de la misma forma, es decir, no es afectado, por tanto, se extrae factor común de este qubit.
+
+El siguiente paso es el que vemos en la @fig-paso2. Consiste aplicar $A$ sobre la función $U_f$, es decir, **hacer una consulta**.
+
+
+![Hacer una consulta a la función](imgs/B.svg){#fig-paso2}
+
+
+$$
+B = U_f A = \frac{1}{2}(|0 \oplus f(0)\rangle-|1 \oplus f(0) \rangle)|0\rangle + \frac{1}{2}(|0 \oplus f(1) \rangle+|1 \oplus f(1) \rangle)|1\rangle
+$$
+
+Sabiendo que $|0 \oplus a \rangle - |1 \oplus a \rangle = (-1)^a (|0\rangle - |1\rangle)$. Lo aplicamos a $B$.
+
+$$
+B = \frac{1}{2}((-1)^{f(0)}(|0\rangle - |1\rangle))|0\rangle + \frac{1}{2}((-1)^{f(1)} (|0\rangle - |1\rangle))|1\rangle
+$$
+
+Y a continuación, podemos extraer como factor común $|-\rangle = \frac{1}{\sqrt{2}} (|0\rangle - |1\rangle)$, por tanto, quedaría:
+
+$$
+B = |-\rangle (\frac{(-1)^{f(0)}|0\rangle + (-1)^{f(1)}|1\rangle}{\sqrt{2}})
+$$
+
+> Como recordatorio, el símbolo $\oplus$ es la puerta XOR. Da 1 cuando las dos entradas son distintas y 0 cuando las dos entradas son iguales.
+
+Además, simplificaremos un poquito más el valor $B$, sacando factor común de $(-1)^{f(0)}$ , quedando:
+
+
+$$
+B = (-1)^{f(0)}|-\rangle (\frac{|0\rangle + (-1)^{f(0) \oplus f(1)}|1\rangle}{\sqrt{2}})
+$$
+
+
+> Ten en cuenta que $f(0) \oplus f(0) = 0$. Y que $0 \oplus f(1) = f(1)$.
+
+Así, el valor $B$ depende ahora del valor que tome $f(0) \oplus f(1)$, quedando:
+
+
+$$
+B = \begin{cases}
+    (-1)^{f(0)}|-\rangle |+\rangle & \text{if } f(0) \oplus f(1) = 0 \\
+    (-1)^{f(0)}|-\rangle |-\rangle & \text{if } f(0) \oplus f(1) = 1   
+    \end{cases}
+$$
+
+
+Finalmente, **antes de la medición** nos queda el último paso que se puede ver en @fig-paso3 . Esta paso consiste en aplicar al qubit de la derecha, la puerta H.
+
+$$
+C = \begin{cases}
+    (-1)^{f(0)}|-\rangle H |+\rangle & \text{if } f(0) \oplus f(1) = 0 \\
+    (-1)^{f(0)}|-\rangle H |-\rangle & \text{if } f(0) \oplus f(1) = 1   
+    \end{cases}
+$$
+
+Donde los resultados de aplicar dicha puerta quedan como:
+
+$$
+C = \begin{cases}
+    (-1)^{f(0)}|-\rangle |0\rangle & \text{if } f(0) \oplus f(1) = 0 \\
+    (-1)^{f(0)}|-\rangle |1\rangle & \text{if } f(0) \oplus f(1) = 1   
+    \end{cases}
+$$
+
+Que simplificando la expresión, finalmente nos queda:
+
+$$
+C= (-1)^{f(0)}|-\rangle |f(0) \oplus f(1)\rangle = (-1)^{f(0)}|-\rangle \otimes |f(0) \oplus f(1)\rangle 
+$$
+
+
+![Aplicar la puerta Hadamard al qubit de la derecha](imgs/C.svg){#fig-paso3}
+
+
+
+Finalmente, aplicamos la **medición** sobre el qubit de la derecha, $|f(0) \oplus f(1)\rangle$ , que es el que está representado en el circuito.
+¿Qué puede pasar?
+
+- Que $f$ sea **constante** y por tanto, $|f(0) \oplus f(1)\rangle = |0\rangle$ y, que al medir $|0\rangle$ sale el valor 0 con una probabilidad del 100%. Obteniendo **la salida** esperada para cuando $f$ es constante.
+- Que $f$ sea **balanceada** y por tanto, $|f(0) \oplus f(1)\rangle = |1\rangle$ y, que al medir $|1\rangle$ sale el valor 1 con una probabilidad del 100%. Obteniendo **la salida** esperada para cuando $f$ es balanceada.
+
+
+**Desarrollando así, un algoritmo capaz de detectar la paridad de una función, únicamente haciendo una consulta a la misma**. En contraposición de los algoritmos clásicos que necesitan 2 consultas.
+
